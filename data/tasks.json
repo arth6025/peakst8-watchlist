@@ -167,11 +167,26 @@
       "last_activity": "2026-11-27",
       "next": "Close Shravan's ~25-item review list, post test results, publish the backend product note in the repo.",
       "gaps": [
-        "Feature list shared 19 Nov; build started 24 Nov for a 26 Nov QR launch. Design saw the scope the same day.",
-        "~25 issues found the night before the QR went live; which ones were fixed is not confirmed.",
-        "No test sign-off posted.",
-        "No numbers yet: QR scans, page visits, waitlist sign-ups, Noida bookings.",
-        "Product note for the backend asked on 25 Nov, not published."
+        {
+          "q": "The feature list landed on 19 Nov but the build started on 24 Nov for a 26 Nov launch. How do we give design and engineering more lead time on the next launch?",
+          "fix": "Lock scope and share it with Hansel and the engineers at least a week before any fixed date."
+        },
+        {
+          "q": "Which of the ~25 review items were fixed before the QR went live, and which are still open?",
+          "fix": "Shravan and Jithin mark each item fixed or open in the review thread, with owners for what's left."
+        },
+        {
+          "q": "Has the flow been tested end to end?",
+          "fix": "Post test results in Team Platform before the next package goes live."
+        },
+        {
+          "q": "How many people scanned the QR, visited the page, joined the waitlist or booked Noida?",
+          "fix": "Add a Metabase view for the passport funnel and share the link here."
+        },
+        {
+          "q": "Where is the product note for the passport backend?",
+          "fix": "Jithin and Shravan publish it in the product-notes repo."
+        }
       ],
       "timeline": [
         {
@@ -261,7 +276,10 @@
       "last_activity": "2026-11-27",
       "next": "Ship multi-currency; Ironman Amdavad poster still owed to Jithin.",
       "gaps": [
-        "Ironman Amdavad poster not sent to Jithin."
+        {
+          "q": "Who is sending Jithin the Ironman Amdavad poster?",
+          "fix": "Shravan shares it in the passport thread."
+        }
       ],
       "timeline": [
         {
@@ -300,11 +318,26 @@
       "last_activity": "2026-11-28",
       "next": "Confirm the fix-list items (what to expect, can't-edit note, Anushka alignment) and post test results.",
       "gaps": [
-        "Walkthrough slipped 25 → 26 Nov; go-live slipped 26 → 28 Nov.",
-        "Creatives landed at the 5 PM deadline on 27 Nov.",
-        "Test-case sheet shared; no results posted before or after go-live.",
-        "Go-live not announced — Shravan had to ask \"did we go live?\".",
-        "Edit-after-lock contradiction (Shoumik: edit exists; Hansel: not allowed) not confirmed fixed."
+        {
+          "q": "The walkthrough moved from 25 to 26 Nov and go-live from 26 to 28 Nov. What held it up?",
+          "fix": "Note the cause in the thread so the next launch plans around it."
+        },
+        {
+          "q": "Creatives arrived at the 5 PM deadline on 27 Nov. Can content be locked earlier?",
+          "fix": "Agree a content-freeze 24 hours before any go-live."
+        },
+        {
+          "q": "Were the test cases run?",
+          "fix": "Hansel posts the test-case results, including slotting."
+        },
+        {
+          "q": "How will everyone know when something goes live?",
+          "fix": "Post a go-live note in the festival channel with the link and time."
+        },
+        {
+          "q": "Can attendees edit their experiences after slots are locked?",
+          "fix": "Confirm the build matches the decision (no edits once locked)."
+        }
       ],
       "timeline": [
         {
@@ -375,7 +408,10 @@
       "last_activity": "2026-11-29",
       "next": "Decide the graphic (socials called the current one AI-slop) and ship before 30 Nov.",
       "gaps": [
-        "Due 30 Nov; design not agreed on 29 Nov."
+        {
+          "q": "The thank-you screen is due 30 Nov. Which design are we going with, given the socials feedback?",
+          "fix": "Hansel and Arvind agree a version today so it can ship."
+        }
       ],
       "timeline": [
         {
@@ -448,7 +484,10 @@
       "last_activity": "2026-11-27",
       "next": "Write the product note.",
       "gaps": [
-        "No product note."
+        {
+          "q": "Is there a product note for the festival admin tools?",
+          "fix": "Shoumik drafts one in the product-notes repo."
+        }
       ],
       "timeline": [
         {
@@ -480,7 +519,10 @@
       "last_activity": "2026-11-26",
       "next": "Post call notes and a plan per ask in the Founders Peak thread.",
       "gaps": [
-        "Thread opened 18 Nov; call didn't happen 19 Nov; no plan posted since 20 Nov."
+        {
+          "q": "What came out of the 26 Nov call with Jayanti, and what's the plan for each of her six asks?",
+          "fix": "Hansel posts the notes and a plan per ask in the Founders Peak thread."
+        }
       ],
       "timeline": [
         {
@@ -524,7 +566,10 @@
       "last_activity": "2026-11-27",
       "next": "Finish the fix; post the root-cause write-up (asked 27 Nov).",
       "gaps": [
-        "Root-cause write-up asked 27 Nov, not posted."
+        {
+          "q": "What caused the clone bug, and how do we stop it recurring?",
+          "fix": "Shoumik shares the root-cause write-up asked for on 27 Nov."
+        }
       ],
       "timeline": [
         {
@@ -600,9 +645,18 @@
       "last_activity": "2026-11-24",
       "next": "Name the first 5 clubs; decide who builds the HTC spec (Shoumik or Jithin); start the progress meter.",
       "gaps": [
-        "No update from Shoumik on HTC since 17 Nov.",
-        "First 5 clubs asked 19 Nov — no list.",
-        "Progress meter not started."
+        {
+          "q": "Is there anything blocking the HTC onboarding work since 17 Nov?",
+          "fix": "Shoumik shares where it stands in Team Platform."
+        },
+        {
+          "q": "Which 5 clubs do we onboard first?",
+          "fix": "Mahiyar and Shoumik share the list."
+        },
+        {
+          "q": "How will we track clubs onboarded and activated?",
+          "fix": "Agree an owner for the progress meter."
+        }
       ],
       "timeline": [
         {
@@ -673,9 +727,14 @@
       "last_activity": "2026-11-27",
       "next": "Share the plan with the team, add a dated checklist, start this week.",
       "gaps": [
-        "Plan artifact (19 Nov) not shared in the channel.",
-        "No checklist (asked 27 Nov).",
-        "Target: everything on the peakst8 backend before January."
+        {
+          "q": "Can everyone see the migration plan?",
+          "fix": "Rohit shares the plan link in Team Platform with view access for the team."
+        },
+        {
+          "q": "What are the steps and dates to finish before January?",
+          "fix": "Rohit adds a dated checklist to the plan."
+        }
       ],
       "timeline": [
         {
@@ -726,7 +785,10 @@
       "last_activity": "2026-11-29",
       "next": "Confirm live.",
       "gaps": [
-        "\"Have we taken this live?\" (29 Nov) unanswered."
+        {
+          "q": "Is the club championship leaderboard live now?",
+          "fix": "Jijin or Shoumik confirm in the thread."
+        }
       ],
       "timeline": [
         {
@@ -931,7 +993,10 @@
       "last_activity": "2026-11-19",
       "next": "End-to-end test; publish the help doc.",
       "gaps": [
-        "Built 16 Nov; e2e test and go-live date with Shravan not confirmed."
+        {
+          "q": "Has multi-organiser onboarding been tested end to end, and when does it go live?",
+          "fix": "Jithin and Shravan agree a test date and go-live date, and publish the help doc."
+        }
       ],
       "timeline": [
         {

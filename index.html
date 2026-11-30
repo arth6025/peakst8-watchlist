@@ -51,6 +51,7 @@
   .facts { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--muted); margin-bottom:10px; }
   .gaps { border-left:3px solid #e0a100; padding:6px 12px; margin:0 0 12px; } .gaps .k { font-size:12px; font-weight:600; color:#ffcf73; text-transform:uppercase; letter-spacing:.04em; }
   .gaps ul { margin:4px 0 0; padding-left:18px; }
+  ol.gq { margin:6px 0 0; padding-left:20px; } ol.gq li { margin:0 0 8px; } ol.gq .q { font-weight:600; } ol.gq .fix { color:var(--muted); font-size:13px; margin-top:2px; } ol.gq .fix b { color:var(--fg); font-weight:600; }
   details.hist { margin-top:4px; border-top:1px solid var(--line); padding-top:8px; }
   details.hist summary { cursor:pointer; font-weight:600; font-size:13px; list-style:none; display:flex; gap:8px; align-items:center; padding:4px 0; }
   details.hist summary::-webkit-details-marker { display:none; }
@@ -75,7 +76,7 @@
 <body>
 <div class="wrap">
   <h1>peakst8 Watchlist</h1>
-  <div class="meta"><span class="tagline">If it isn’t here, it didn’t ship.</span> <span id="meta">Reading Mattermost so you don’t have to…</span></div>
+  <div class="meta"><span class="tagline">What’s moving, what’s stuck, and how we unblock it.</span> <span id="meta">Loading the latest from Mattermost…</span></div>
   <div class="crew" id="crew"></div>
 
   <div class="hero" id="hero"></div>
@@ -89,20 +90,21 @@
     <div class="seg" id="types">
       <button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="feature">Features</button><button aria-pressed="false" data-t="bug">Bugs</button><button aria-pressed="false" data-t="improvement">Improvements</button>
     </div>
-    <div class="seg" id="hist"><button aria-pressed="true" data-h="0">Trails folded</button><button aria-pressed="false" data-h="1">Unfold every trail</button></div>
-    <input id="q" placeholder="Find a task, a person, a PS-…" aria-label="Search">
+    <div class="seg" id="hist"><button aria-pressed="true" data-h="0">History collapsed</button><button aria-pressed="false" data-h="1">Expand all history</button></div>
+    <input id="q" placeholder="Search tasks, people or PS IDs" aria-label="Search">
   </div>
   <div id="out"></div>
 
-<pre>The road to shipped
+<pre>How work moves
   Requested → Product note → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
-  Skipping a stage doesn't make it faster. It makes it a bug later.
+  Each stage helps us catch issues early, when they are cheaper to fix.
 
-Talk so it tracks you
-  Raise it with #feature, #bug or #improve. Tag the ID in every update: "PS-07: slots in, testing tomorrow."
-  Shipped means live, tested and announced. "It's on staging" is a mood, not a status.
+Keeping it up to date
+  Raise new work with #feature, #bug or #improve, and add the task ID to updates: "PS-07: slots added, testing tomorrow."
+  A task is shipped once it is live, tested and announced in the channel.
 
-Stalled = quiet for 3+ working days · At risk = past its date or a gap flagged · We read Mattermost at 9 PM, weekdays</pre>
+Gaps are listed as questions with a suggested fix, so we can agree the next step together.
+Stalled = no update for 3+ working days · At risk = past its target date or a gap is open · Updated from Mattermost at 9 PM on weekdays</pre>
 </div>
 
 <script>
@@ -141,7 +143,7 @@ function row(t) {
   const live = ['Building', 'Testing'].includes(t.stage) && s !== 'shipped';
   return `<tr class="t ${s === 'shipped' ? 'shipped' : ''}" data-id="${t.id}">
     <td><code>${t.id}</code></td>
-    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note (yet)</span>'}</div><div class="sub">Next → ${esc(t.next)}</div></td>
+    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note yet</span>'}</div><div class="sub">Next step: ${esc(t.next)}</div></td>
     <td class="hide-sm">${t.owners.map(who).join(', ')}</td>
     <td class="hide-sm"><div class="${live ? 'live' : ''}" style="font-weight:600">${live ? '<span class="dot" style="color:var(--link)"></span>' : ''}${t.stage}</div><div class="steps">${D.stages.map((x, i) => `<i class="${i <= si ? 'd' : ''}" title="${x}"></i>`).join('')}</div></td>
     <td>${pill(s)}<div class="sub">${ago(t.last_activity)}</div></td>
@@ -150,13 +152,13 @@ function row(t) {
 function history(t) {
   const tl = [...t.timeline].sort((a, b) => (a.date < b.date ? -1 : 1)), last = tl[tl.length - 1];
   const g = tl.filter((e) => e.flag === 'gap').length;
-  return `<details class="hist" ${histAll ? 'open' : ''}><summary>The paper trail <span class="sub">${tl.length} update${tl.length === 1 ? '' : 's'}${g ? ` · ${g} gap${g === 1 ? '' : 's'}` : ''}${last ? ` · last word ${fmt(last.date)}, ${esc(who(last.who))}` : ''}</span></summary>
+  return `<details class="hist" ${histAll ? 'open' : ''}><summary>Work history <span class="sub">${tl.length} update${tl.length === 1 ? '' : 's'}${g ? ` · ${g} gap${g === 1 ? '' : 's'}` : ''}${last ? ` · latest ${fmt(last.date)}, ${esc(who(last.who))}` : ''}</span></summary>
     <ol class="tl">${tl.map((e) => `<li class="${e.flag || ''}"><span class="d">${fmt(e.date)}</span><span class="w">${esc(who(e.who))}</span><span>${e.link ? `<a href="${D.mm + e.link}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)}</span></li>`).join('')}</ol></details>`;
 }
 function more(t) {
   return `<tr class="more" data-for="${t.id}"><td colspan="5">
     <div class="facts"><span>Requested ${fmt(t.requested)} · ${days(t.requested, t.shipped || D.updated)}d ${t.shipped ? 'to ship' : 'open'}</span><span>Target ${fmt(t.target)}</span><span>Shipped ${fmt(t.shipped)}</span><span>Stage ${t.stage}</span><span>Review: ${t.reviewers.map(who).join(', ')}</span>${t.product_note ? `<a href="${esc(t.product_note)}" target="_blank" rel="noopener">Product note</a>` : ''}</div>
-    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Where it slipped</div><ul>${t.gaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Gaps to close · ${t.gaps.length}</div><ol class="gq">${t.gaps.map((g) => typeof g === 'string' ? `<li><div class="q">${esc(g)}</div></li>` : `<li><div class="q">${esc(g.q)}</div>${g.fix ? `<div class="fix"><b>How we fix it:</b> ${esc(g.fix)}</div>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${history(t)}
   </td></tr>`;
 }
@@ -167,8 +169,8 @@ function header() {
   $('#meta').textContent = `· last read ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
   const worst = att.length ? att.reduce((a, b) => (wdays(a.last_activity, D.updated) >= wdays(b.last_activity, D.updated) ? a : b)) : null;
   $('#hero').innerHTML = att.length
-    ? `<span class="pill amber">Needs a nudge</span><div><div class="big">${att.length} of ${open.length} open tasks have gone quiet or are running late</div><div class="why">Loudest silence: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a>, no word since ${fmt(worst.last_activity)}.</div></div>`
-    : `<span class="pill green">All clear</span><div><div class="big">Everything moved this week. Suspicious, but we’ll take it.</div><div class="why">${open.length} in flight.</div></div>`;
+    ? `<span class="pill amber">Needs attention</span><div><div class="big">${att.length} of ${open.length} open tasks need attention</div><div class="why">Longest without an update: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a> (last update ${fmt(worst.last_activity)}). What’s blocking it, and who can help?</div></div>`
+    : `<span class="pill green">All clear</span><div><div class="big">Every open task has an update in the last 3 working days.</div><div class="why">${open.length} in flight.</div></div>`;
   $('#crew').innerHTML = (D.team || []).map((m) => { const o = all.filter((t) => t.owners.includes(m.user) && status(t) !== 'shipped'), n = o.filter(attention).length;
     return `<button class="mate" data-p="${m.user}" title="${esc(m.role)}" aria-pressed="${person === m.user}"><span class="e">${m.emoji || '👤'}</span>${esc(m.name)} <small class="${n ? 'hot' : ''}">${o.length}${n ? ` · ${n}⚠` : ''}</small></button>`; }).join('');
   document.querySelectorAll('.mate').forEach((b) => (b.onclick = () => { person = person === b.dataset.p ? '' : b.dataset.p; setView(person ? 'team' : view); }));
@@ -191,13 +193,13 @@ function render() {
     for (const p of [...tm, ...extra]) { if (person && p !== person) continue;
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
-      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need a nudge</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
-      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">All quiet. Post your work with a PS ID, or it never happened.</div>`;
+      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need attention</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
+      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">No tasks tracked yet. Share what you’re working on with a PS ID so it shows up here.</div>`;
     }
   } else {
     h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}"><code>${t.id}</code> ${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
   }
-  $('#out').innerHTML = h || '<div class="empty">Nothing here. Fewer words, maybe?</div>';
+  $('#out').innerHTML = h || '<div class="empty">No tasks match. Try another word or clear the filters.</div>';
   document.querySelectorAll('tr.t').forEach((r) => (r.onclick = () => toggle(r.dataset.id)));
   if (histAll) document.querySelectorAll('tr.t').forEach((r) => r.insertAdjacentHTML('afterend', more(D.tasks.find((t) => t.id === r.dataset.id))));
   document.querySelectorAll('[data-go]').forEach((m) => (m.onclick = () => go(m.dataset.go)));
@@ -219,7 +221,7 @@ document.querySelectorAll('#hist button').forEach((b) => (b.onclick = () => { hi
 $('#q').oninput = render;
 window.addEventListener('hashchange', () => location.hash && go(location.hash.slice(1)));
 fetch('data/tasks.json', { cache: 'no-store' }).then((r) => r.json()).then((j) => { D = j; render(); if (location.hash) go(location.hash.slice(1)); })
-  .catch(() => { $('#meta').textContent = 'Couldn’t load the data. Even trackers have off days.'; });
+  .catch(() => { $('#meta').textContent = 'Couldn’t load the data. Please refresh, or let Arvind know.'; });
 </script>
 </body>
 </html>
