@@ -30,5 +30,5 @@ should be refused.
 
 ## 3. Daily update
 
-The `peakst8-watch` Claude skill runs as a scheduled task at 9 PM on weekdays on Arvind's Mac, reads Mattermost,
+The `peakst8-watch` Claude skill runs as a scheduled task every day at 9 PM on Arvind's Mac, reads Mattermost,
 updates `data/tasks.json` and pushes. If the Mac is off, the next run catches up from the last `updated` time.

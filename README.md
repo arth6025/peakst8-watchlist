@@ -1,7 +1,7 @@
 # peakst8 Watchlist
 
 One page that shows every piece of work the team is building: what it is, who owns it, which stage it's at,
-when it was asked for, and where it's stuck. It is rebuilt from Mattermost every weekday at 9 PM, so nobody has
+when it was asked for, and where it's stuck. It is rebuilt from Mattermost every day at 9 PM, so nobody has
 to update it by hand, and nobody gets caught off guard on launch day.
 
 Built for the **platform team**: Arvind, Shravan, Hansel, Jithin, Jijin, Shoumik, Mahiyar, and Rohit (Yoska,
