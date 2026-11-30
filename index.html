@@ -63,7 +63,7 @@
   .workology .w { display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(10px); transition:opacity .6s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1), filter .7s; transition-delay:calc(var(--i) * 70ms); }
   .workology.on .w { opacity:1; transform:none; filter:none; }
   .workology .lede { font:500 15px/1.45 Inter, sans-serif; color:#55544f; max-width:620px; margin:0 0 22px; position:relative; z-index:1; }
-  .workology .rules { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; position:relative; z-index:1; }
+  .workology .rules { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; position:relative; z-index:1; }
   .workology .rule { background:var(--card); border-radius:18px; padding:18px 18px 20px; box-shadow:0 6px 0 rgba(20,20,20,.18);
     opacity:0; transform:translateY(14px); transition:opacity .6s, transform .7s cubic-bezier(.2,.7,.1,1); transition-delay:calc(.45s + var(--i) * 120ms); }
   .workology.on .rule { opacity:1; transform:none; }
@@ -77,6 +77,10 @@
   .workology .try code { font:600 12.5px/1.4 ui-monospace, Menlo, monospace; background:var(--grey); color:var(--ink); padding:3px 7px; border-radius:6px; display:inline-block; white-space:normal; }
   .workology .rule.dark .try code { background:#2a2a2a; color:var(--card); }
   .workology .iter { position:relative; z-index:1; margin:18px 0 0; font:500 13px/1.4 Inter, sans-serif; color:#55544f; }
+  .workology .metric { position:relative; z-index:1; background:#141414; color:#FAFAF7; border-radius:18px; padding:18px 20px; margin:0 0 18px; box-shadow:0 6px 0 rgba(20,20,20,.18); }
+  .workology .metric .mk { font:700 11px/1 Inter, sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--stone); }
+  .workology .metric .mv { font:800 34px/1.05 Archivo, sans-serif; font-variation-settings:"wdth" 78; letter-spacing:-.02em; margin:8px 0 6px; }
+  .workology .metric p { margin:0; font:500 14px/1.5 Inter, sans-serif; color:#d6d5cf; max-width:640px; }
   .workology .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
   .workology .chip { font:700 12px/1 Inter, sans-serif; border-radius:999px; padding:6px 10px; background:var(--grey); color:var(--ink); }
   .workology .rule.dark .chip { background:#2a2a2a; color:var(--card); }
@@ -168,14 +172,20 @@
     <button class="tg wk-tg" data-tg="workology" aria-label="Show or hide Workology"></button>
     <h2 id="wkh">How we <em>win</em> together</h2>
     <div class="wk-body">
-    <p class="lede">Four small habits, each with one thing to try today. Small habits, big momentum. 💪</p>
-    <div class="rules">
-      <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Share in public channels so everyone can learn, jump in and help. Keep DMs for anything sensitive or personal.</p><div class="try"><b>Try it today</b>Ask your next work question in a public channel, not a DM.</div></div>
-      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Share your day</h3><p>One quick post in the daily thread: the project you're on, tagged <b>#feature</b>, <b>#bug</b> or <b>#improve</b>. Small wins count too!</p><div class="try"><b>Try it today</b><code>Festival #feature: done slots · next testing · need help with copy</code></div></div>
-      <div class="rule" style="--i:2"><div class="n">03</div><h3>Stuck? Give a shout</h3><p>No clarity or blocked? Say so early. It's the fastest way to get unstuck, and nobody minds.</p><div class="try"><b>Try it today</b><code>Shout: Passport, stuck on pricing, need a call with Shravan</code></div></div>
-      <div class="rule" style="--i:3"><div class="n">04</div><h3>Lift each other up</h3><p>Ask early, help generously and cheer every ship. We move fastest when we move together.</p><div class="try"><b>Try it today</b>Reply to one teammate's update with help, an answer or a 🙌.</div></div>
+    <p class="lede">Keep it simple. Five habits, one metric. 💪</p>
+    <div class="metric">
+      <div class="mk">🚢 The one metric</div>
+      <div class="mv">How much we ship.</div>
+      <p>Ship the outcome, not just your part of it. Being a feature factory is fine, as long as the features reach people. Every week, ship a little more than the last.</p>
     </div>
-    <p class="iter">Workology v1 · 30 Nov. It grows with us: suggest a change in Team Platform and we'll refresh it every Monday.</p>
+    <div class="rules">
+      <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Chat in public channels. DMs only for sensitive or personal things.</p><div class="try"><b>Try it today</b>Ask your next work question in a public channel.</div></div>
+      <div class="rule" style="--i:1"><div class="n">02</div><h3>Keep the discipline</h3><p>Post what you're working on, every day: the project, the tag and the link.</p><div class="try"><b>Try it today</b><code>Festival #feature: slots live · next testing · PR: &lt;link&gt;</code></div></div>
+      <div class="rule" style="--i:2"><div class="n">03</div><h3>Stuck? Give a shout</h3><p>No clarity or blocked? Say it early. Nobody minds, everyone helps.</p><div class="try"><b>Try it today</b><code>Shout: Passport, need pricing from Shravan</code></div></div>
+      <div class="rule" style="--i:3"><div class="n">04</div><h3>Always upskill</h3><p>Moving fast is the only mode now, and the tools are open to all of us. Learn something, then share it.</p><div class="try"><b>Try it today</b>Share one tool, trick or prompt that saved you time.</div></div>
+      <div class="rule" style="--i:4"><div class="n">05</div><h3>Help each other</h3><p>We move fastest when we move together. Unblock someone before you're asked.</p><div class="try"><b>Try it today</b>Reply to one teammate's update with help or a 🙌.</div></div>
+    </div>
+    <p class="iter">Workology v2 · 30 Nov. It grows with us: suggest a change in Team Platform and we'll refresh it every Monday.</p>
     <div class="owners"><span class="owner">Product &amp; design → run it by<b>🛂 Shravan</b></span><span class="owner">GTM &amp; outreach → run it by<b>🧭 Arvind</b></span><span class="owner">Published every day at<b>9 PM</b></span></div>
     </div>
   </section>
