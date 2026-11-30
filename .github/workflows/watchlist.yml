@@ -64,6 +64,8 @@ jobs:
         run: |
           set -uo pipefail
           mode=rules
+          # Tokens copied from a terminal often wrap onto two lines; drop any whitespace.
+          KEY=$(printf %s "$KEY" | tr -d '[:space:]'); OAUTH=$(printf %s "$OAUTH" | tr -d '[:space:]')
           if [ -n "$KEY$OAUTH" ]; then
             if [ -n "$KEY" ]; then export ANTHROPIC_API_KEY="$KEY"; fi
             if [ -n "$OAUTH" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$OAUTH"; fi
