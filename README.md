@@ -36,12 +36,31 @@ backend support). Visible only to people signed in with a **@peakst8.club** emai
 - Start every update with the project name: `Festival: slots added, testing tomorrow`.
 - Post test results and the go-live announcement in the channel. Without them, it isn't shipped.
 
+## Run it (two scheduled Claude tasks)
+
+| When | Task | What it does |
+|---|---|---|
+| 10 AM, weekdays | [`scheduler/daily-nudge.md`](scheduler/daily-nudge.md) | Posts the watchlist tracker in #team-platform: what to post, today's numbers, the longest-quiet task, the link. |
+| 9 PM, every day | [`scheduler/watchlist-update.md`](scheduler/watchlist-update.md) | Reads the day's work channels, updates `data/tasks.json`, pushes. The page redeploys. |
+
+Setup on the machine that runs them (Claude desktop app, Code tab):
+
+1. Clone this repo and install the skill: `cp skill/SKILL.md ~/.claude/skills/peakst8-watch/SKILL.md`.
+2. Connect the **Mattermost** connector (`https://mattermost.ps8.in/plugins/mattermost-ai/mcp-server/mcp`), signed in
+   as a team member who is in the work channels.
+3. Create the two scheduled tasks from the prompts in `scheduler/` (Claude → Scheduled → New task, or ask Claude
+   "create a scheduled task from scheduler/daily-nudge.md").
+4. Give the machine push access to this repo.
+
+Only one machine should run them, so the nudge isn't posted twice.
+
 ## Files
 
 ```
 index.html        the page (static, no build step)
 data/tasks.json   all tasks — the only thing the daily run changes
 skill/SKILL.md    the Claude skill that does the daily update (installed at ~/.claude/skills/peakst8-watch)
+scheduler/        the two scheduled-task prompts: 10 AM nudge, 9 PM update
 DEPLOY.md         Cloudflare Pages + Access setup (team-only link)
 ```
 
