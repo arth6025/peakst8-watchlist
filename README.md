@@ -24,8 +24,8 @@ Both run on **GitHub Actions**. No server, no laptop.
 
 ## Set it up (about 20 minutes)
 
-### 1. Put the repo where the team lives
-- Push this repo to `peakst8-Basecamp/peakst8-watchlist`. Keep it **private**.
+### 1. The repo
+- It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
 - Move `ops/workflows/watchlist.yml` to `.github/workflows/watchlist.yml`, then commit and push.
