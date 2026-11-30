@@ -15,10 +15,22 @@
   .wrap { max-width:1180px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; } .tagline { color:var(--fg); font-weight:600; margin-right:6px; }
   .byline { color:var(--muted); font-size:13px; margin:2px 0 6px; } .byline b { color:var(--fg); font-weight:600; }
+  .tg { all:unset; cursor:pointer; flex:none; width:26px; height:26px; border-radius:7px; border:1px solid var(--line); display:inline-grid; place-items:center; color:var(--muted); font-size:15px; line-height:1; margin-left:auto; }
+  .tg:hover, .tg:focus-visible { color:var(--fg); border-color:var(--muted); }
+  .tg::before, details.hist summary .arrow::before { content:""; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(2px) rotate(225deg); }
+  .closed > .ghead .tg::before, .closed .wk-tg::before { transform:translateY(-2px) rotate(45deg); }
+  .grp > .ghead { display:flex; align-items:center; gap:10px; margin:22px 0 2px; } .grp > .ghead h2 { margin:0; }
+  .grp.closed > .gbody { display:none; } .grp.closed > .ghead { margin-bottom:8px; }
+  .how { margin-top:24px; border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  .how > .ghead { display:flex; align-items:center; gap:10px; } .how h2 { margin:0; font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .how pre { margin:10px 0 2px; border:0; padding:0; } .how.closed pre { display:none; }
   /* Workology: editorial paper card (styled after the artifact: ink, paper, Archivo, hard shadows) */
   .workology { --ink:#141414; --paper:#F4F3EF; --card:#FAFAF7; --stone:#8E8E8A; --grey:#D9D8D2;
     background:var(--paper); color:var(--ink); border-radius:22px; padding:30px 30px 34px; margin:4px 0 22px; position:relative; overflow:hidden; }
   .workology::after { content:"W"; position:absolute; right:-18px; bottom:-64px; font:900 260px/1 Archivo, sans-serif; font-variation-settings:"wdth" 70; color:#E6E4DD; pointer-events:none; }
+  .workology .wk-tg { position:absolute; top:22px; right:22px; z-index:2; border-color:#cfcdc6; color:#55544f; margin:0; }
+  .workology .wk-tg:hover { color:#141414; border-color:#141414; }
+  .workology.closed { padding-bottom:22px; } .workology.closed .wk-body { display:none; } .workology.closed::after { display:none; }
   .workology .eyebrow { font:600 12px/1 Inter, sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--stone); position:relative; z-index:1; }
   .workology h2 { font:800 44px/1.02 Archivo, sans-serif; font-variation-settings:"wdth" 78; letter-spacing:-.025em; margin:12px 0 6px; position:relative; z-index:1; }
   .workology h2 em { font-style:normal; color:var(--stone); }
@@ -87,7 +99,7 @@
   details.hist summary::-webkit-details-marker { display:none; }
   details.hist summary .arrow { margin-left:auto; width:26px; height:26px; border-radius:7px; border:1px solid var(--line); display:inline-grid; place-items:center; color:var(--muted); font-size:15px; line-height:1; }
   details.hist summary:hover .arrow { color:var(--fg); border-color:var(--muted); }
-  details.hist summary .arrow::before { content:"▾"; } details.hist[open] summary .arrow::before { content:"▴"; }
+  details.hist:not([open]) summary .arrow::before { transform:translateY(-2px) rotate(45deg); }
   details.hist summary .sub { margin:0; font-weight:500; }
   details.hist ol.tl { margin-top:6px; }
   .nextline { font-size:13px; margin-bottom:10px; } .nextline b { font-weight:600; }
@@ -112,7 +124,9 @@
 
   <section class="workology" id="workology" aria-label="Workology">
     <div class="eyebrow">Workology · peakst8 platform team</div>
+    <button class="tg wk-tg" data-tg="workology" aria-label="Show or hide Workology"></button>
     <h2 id="wkh">How we <em>win</em> together</h2>
+    <div class="wk-body">
     <p class="lede">Small habits, big momentum. When we share openly and back each other up, every launch gets a little easier. 💪</p>
     <div class="rules">
       <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Share in public channels so everyone can learn, jump in and help. Keep DMs for anything sensitive or personal.</p><div class="tagrow"><span class="chip"># open by default</span><span class="chip">Everyone can help</span></div></div>
@@ -120,6 +134,7 @@
       <div class="rule" style="--i:2"><div class="n">03</div><h3>Lift each other up</h3><p>Ask early, help generously and cheer every ship. We move fastest when we move together.</p><div class="tagrow"><span class="chip">Ask early</span><span class="chip">Help generously</span><span class="chip">Ship together 🚀</span></div></div>
     </div>
     <div class="owners"><span class="owner">Product &amp; design → run it by<b>🛂 Shravan</b></span><span class="owner">GTM &amp; outreach → run it by<b>🧭 Arvind</b></span><span class="owner">Published every day at<b>9 PM</b></span></div>
+    </div>
   </section>
   <div class="hero" id="hero"></div>
 
@@ -136,8 +151,7 @@
   </div>
   <div id="out"></div>
 
-<pre>How work moves
-  Requested → Product note → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
+<section class="how" data-key="how"><div class="ghead"><h2>How work moves</h2><button class="tg" data-tg="how" aria-label="Show or hide How work moves"></button></div><pre>  Requested → Product note → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
   Each stage is a chance to catch things early, together.
 
 Keeping it up to date
@@ -145,7 +159,7 @@ Keeping it up to date
   A task is shipped once it is live, tested and announced in the channel.
 
 Gaps are written as questions with a suggested fix. They are there to help, never to blame.
-Stalled = no update for 3+ working days · At risk = past its target date or a gap is open · Updated from Mattermost every day at 9 PM</pre>
+Stalled = no update for 3+ working days · At risk = past its target date or a gap is open · Updated from Mattermost every day at 9 PM</pre></section>
 </div>
 
 <script>
@@ -157,6 +171,14 @@ const days = (a, b) => Math.round((day(b) - day(a)) / 864e5);
 const wdays = (a, b) => { let n = 0; const d = day(a), e = day(b); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) n++; } return n; };
 const fmt = (d) => (d ? day(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—');
 const who = (u) => D.people[u] || u;
+let closed = new Set(); try { closed = new Set(JSON.parse(localStorage.getItem('wl-closed') || '[]')); } catch (e) {}
+const saveClosed = () => { try { localStorage.setItem('wl-closed', JSON.stringify([...closed])); } catch (e) {} };
+const grp = (key, head, body) => `<section class="grp ${closed.has(key) ? 'closed' : ''}" data-key="${key}"><div class="ghead"><h2>${head}</h2><button class="tg" data-tg="${key}" aria-label="Show or hide section" aria-expanded="${!closed.has(key)}"></button></div><div class="gbody">${body}</div></section>`;
+function applyStatic() { for (const k of ['workology', 'how']) { const el = k === 'workology' ? document.getElementById('workology') : document.querySelector('.how'); if (el) el.classList.toggle('closed', closed.has(k)); } }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-tg]'); if (!b) return; const k = b.dataset.tg;
+  closed.has(k) ? closed.delete(k) : closed.add(k); saveClosed();
+  const el = k === 'workology' ? document.getElementById('workology') : k === 'how' ? document.querySelector('.how') : document.querySelector(`.grp[data-key="${CSS.escape(k)}"]`);
+  if (el) el.classList.toggle('closed', closed.has(k)); b.setAttribute('aria-expanded', !closed.has(k)); });
 const emo = (u) => { const m = (D.team || []).find((x) => x.user === u); return m && m.emoji ? m.emoji + ' ' : ''; };
 const ago = (d) => { const n = days(d, D.updated); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n}d ago`; };
 
@@ -226,7 +248,7 @@ function render() {
   if (view === 'ws') {
     for (const w of D.workstreams) {
       const ts = L.filter((t) => t.workstream === w.id); if (!ts.length) continue;
-      h += `<h2>${esc(w.name)}<span class="count">${ts.length}</span></h2><div class="lead">${w.kind} · leads ${w.leads.map(who).join(', ')}</div>${table(ts)}`;
+      h += grp(`ws:${w.id}`, `${esc(w.name)}<span class="count">${ts.length}</span>`, `<div class="lead">${w.kind} · leads ${w.leads.map(who).join(', ')}</div>${table(ts)}`);
     }
   } else if (view === 'team') {
     const team = D.team || [], tm = team.map((x) => x.user);
@@ -234,8 +256,8 @@ function render() {
     for (const p of [...tm, ...extra]) { if (person && p !== person) continue;
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
-      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} could use a hand</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
-      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked yet. Share what you’re working on with a PS ID and it’ll show up here, so the team can cheer you on.</div>`;
+      h += grp(`team:${p}`, `${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} could use a hand</span>` : ''}</span>`,
+        `<div class="lead">${esc(role)}</div>` + (ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked yet. Share what you’re working on with a PS ID and it’ll show up here, so the team can cheer you on.</div>`));
     }
   } else {
     h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}"><code>${t.id}</code> ${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
@@ -259,6 +281,7 @@ document.querySelectorAll('#tabs button').forEach((b) => (b.onclick = () => setV
 document.querySelectorAll('#types button').forEach((b) => (b.onclick = () => { type = b.dataset.t; document.querySelectorAll('#types button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
 $('#q').oninput = render;
 window.addEventListener('hashchange', () => location.hash && go(location.hash.slice(1)));
+applyStatic();
 (() => { const h = document.getElementById('wkh'); let i = 0;
   h.innerHTML = h.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter((x) => x && x.trim()).map((w) => `<span class="w" style="--i:${i++}">${w}</span>`).join(' ');
   const sec = document.getElementById('workology');
