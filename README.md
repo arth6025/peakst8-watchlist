@@ -51,6 +51,7 @@ Both run on **GitHub Actions**. No server, no laptop.
   | Type | Name | Value |
   |---|---|---|
   | Secret | `MM_TOKEN` | the bot token from step 3 |
+  | Secret | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` | lets Claude do the nightly update (without it, the rules-based crawler runs) |
   | Variable | `MM_URL` | `https://mattermost.ps8.in` |
   | Variable | `NUDGE_CHANNEL_ID` | `pusqgktcqffypmfwaqcbk7w8ch` (#team-platform) |
   | Variable | `WATCHLIST_URL` | `https://watch.ps8.in` |
@@ -93,7 +94,17 @@ Both run on **GitHub Actions**. No server, no laptop.
 - **Stages:** `#requested` → `#note` → `#review` → `#techreview` → `#assigned` → `#building` → `#testing` → `#shipped`
 - **Links count as proof:** GitHub PRs, Figma, Google Docs or Sheets, Notion and Claude artifacts show up as buttons on the task.
 
-## How `collect` reads a post
+## How `collect` works
+
+1. **Fetch:** `scripts/fetch.mjs` reads every new post in the work channels into `inbox/posts.json` (not committed). Amounts, phone numbers, emails, Meet links and signed URLs are removed here, before anything else sees the text.
+2. **Claude updates:** Claude reads those posts with [claude/collect-prompt.md](claude/collect-prompt.md) and edits `data/tasks.json`: it adds timeline entries, moves stages, writes `next` and gaps, and creates tasks. It can't run commands, use the web or edit any other file.
+3. **Check:** `scripts/check.mjs` rejects the edit if settings or the team changed, a task or entry was removed, an entry isn't a fetched post, or a link wasn't in a post. Then it sets `updated` and the thread map.
+4. **Fallback:** if Claude isn't set up, fails or is rejected, the rules-based `scripts/collect.mjs` below runs instead.
+5. **Commit:** `watch: <date> · <n> updates, <n> new, <n> moved`, and the page redeploys.
+
+Claude needs one secret: `ANTHROPIC_API_KEY` (API billing) or `CLAUDE_CODE_OAUTH_TOKEN` (a Claude subscription; create it with `claude setup-token`). Optional variable `CLAUDE_MODEL`, default `claude-opus-5-5`.
+
+### The rules-based fallback
 
 1. **A reply in a thread** goes to the same task as the thread.
 2. **A post with a type tag and no matching task** becomes a new task: owner = poster, stage Requested.
@@ -115,11 +126,14 @@ Everything is in `data/tasks.json`:
 ```
 index.html               the page (static, no build)
 data/tasks.json          tasks + config: the only file the cron changes
-scripts/collect.mjs      21:00 job: Mattermost → tasks.json
+scripts/fetch.mjs        21:00 job, step 1: new posts → inbox/posts.json (redacted)
+claude/collect-prompt.md 21:00 job, step 2: Claude's instructions for updating tasks.json
+scripts/check.mjs        21:00 job, step 3: reject a bad edit, stamp `updated`
+scripts/collect.mjs      21:00 fallback: rules-based Mattermost → tasks.json
 scripts/nudge.mjs        10:00 job: daily tracker post
-scripts/lib.mjs          shared helpers (API, IST dates, status rules)
+scripts/lib.mjs          shared helpers (API, IST dates, redaction, status rules)
 .github/workflows/       GitHub Actions workflow (10:00 nudge, 21:00 collect)
-claude/                  optional: the same jobs as Claude skills, for richer summaries
+claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 
 Questions: 🧭 Arvind (GTM & outreach) · 🛂 Shravan (product & design) · ⚙️ Jithin (runs it).

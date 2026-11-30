@@ -1,6 +1,6 @@
 // 9 PM job: read new posts from the work channels and fold them into data/tasks.json.
 // Usage: MM_TOKEN=… node scripts/collect.mjs [--dry]
-import { load, save, mm, istDate, nowIso } from './lib.mjs';
+import { load, save, mm, istDate, nowIso, URL_RE, refsOf, clean } from './lib.mjs';
 
 const DRY = process.argv.includes('--dry');
 const d = load();
@@ -14,33 +14,7 @@ const TYPES = { '#feature': 'feature', '#bug': 'bug', '#improve': 'improvement',
 const STAGES = { '#requested': 'Requested', '#note': 'Product note', '#review': 'Product review', '#techreview': 'Tech review',
   '#assigned': 'Assigned', '#building': 'Building', '#testing': 'Testing', '#shipped': 'Shipped' };
 
-// --- message parsing ---------------------------------------------------------
-const URL_RE = /https?:\/\/[^\s)>\]]+/g;
-function refsOf(text) {
-  const out = [];
-  for (const url of text.match(URL_RE) || []) {
-    let label = null;
-    if (/github\.com\/.+\/pull\/(\d+)/.test(url)) label = 'PR #' + url.match(/pull\/(\d+)/)[1];
-    else if (/github\.com\/.+\/issues\/(\d+)/.test(url)) label = 'Issue #' + url.match(/issues\/(\d+)/)[1];
-    else if (/github\.(com|io)/.test(url)) label = /product-notes/.test(url) ? 'Product note' : 'GitHub';
-    else if (/figma\.com/.test(url)) label = 'Figma';
-    else if (/docs\.google\.com\/spreadsheets/.test(url)) label = 'Sheet';
-    else if (/docs\.google\.com|drive\.google\.com/.test(url)) label = 'Doc';
-    else if (/notion\.(so|site)/.test(url)) label = 'Notion';
-    else if (/claude\.ai\/(artifact|code\/artifact)/.test(url)) label = 'Artifact';
-    else if (/meet\.google|zoom\.us|calendar\./.test(url) || /[?&](sig|token|X-Amz)/i.test(url)) continue; // never keep these
-    else label = 'Link';
-    out.push({ label, url });
-  }
-  return out;
-}
-const clean = (text) => text
-  .replace(URL_RE, '')
-  .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')                 // emails
-  .replace(/(\+?\d[\d\s-]{8,}\d)/g, '')                    // phone numbers
-  .replace(/(₹|rs\.?|inr)\s?[\d,.]+\s?(k|l|lakh|cr)?/gi, '') // money
-  .replace(/[*_`>#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
-
+// --- message parsing (refsOf / clean live in lib.mjs) -------------------------
 const lc = (s) => s.toLowerCase();
 function projectOf(text) {
   // "Festival: …" / "Shout: Passport, …" → the leading project words

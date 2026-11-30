@@ -34,22 +34,67 @@ jobs:
           NUDGE_CHANNEL_ID: ${{ vars.NUDGE_CHANNEL_ID }}
           WATCHLIST_URL: ${{ vars.WATCHLIST_URL }}
 
+  # 21:00 IST: fetch every new post → Claude updates data/tasks.json → a script checks the edit → commit.
+  # If Claude isn't set up, fails, or its edit breaks a rule, the rules-based scripts/collect.mjs runs instead.
   collect:
     if: github.event.schedule == '30 15 * * *' || inputs.job == 'collect'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MM_URL: ${{ vars.MM_URL }}
+      MM_TOKEN: ${{ secrets.MM_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Keep the push token out of .git/config, so nothing Claude reads can contain it.
+          persist-credentials: false
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: node scripts/collect.mjs
+        with: { node-version: 22 }
+
+      - name: Fetch new posts from the work channels
+        id: fetch
+        run: node scripts/fetch.mjs
+
+      - name: Update the watchlist (Claude, rules-based fallback)
+        if: steps.fetch.outputs.count != '0'
         env:
-          MM_URL: ${{ vars.MM_URL }}
-          MM_TOKEN: ${{ secrets.MM_TOKEN }}
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OAUTH: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          MODEL: ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+        run: |
+          set -uo pipefail
+          mode=rules
+          if [ -n "$KEY$OAUTH" ]; then
+            if [ -n "$KEY" ]; then export ANTHROPIC_API_KEY="$KEY"; fi
+            if [ -n "$OAUTH" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$OAUTH"; fi
+            npm install -g --silent @anthropic-ai/claude-code
+            # Claude may read the repo and edit data/tasks.json only: no shell, no web, no other files.
+            if timeout 20m claude -p --model "$MODEL" --max-turns 80 \
+                 --allowedTools "Read" "Edit(data/tasks.json)" \
+                 --disallowedTools "Bash" "Write" "WebFetch" "WebSearch" "Read(.git/**)" \
+                 < claude/collect-prompt.md | tee inbox/claude.txt \
+               && node scripts/check.mjs; then
+              mode=claude
+            else
+              echo "::warning::Claude's update failed or was rejected (see log above); using the rules-based crawler."
+              git checkout -- data/tasks.json
+            fi
+          else
+            echo "::notice::No ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN secret; using the rules-based crawler."
+          fi
+          if [ "$mode" = rules ]; then
+            node scripts/collect.mjs | tee inbox/commit.txt
+          fi
+
       - name: Commit the updated watchlist
+        if: steps.fetch.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "peakst8-watchlist"
           git config user.email "watchlist@users.noreply.github.com"
           git add data/tasks.json
           git diff --cached --quiet && echo "no changes" && exit 0
-          git commit -m "watch: $(TZ=Asia/Kolkata date +'%a %d %b')"
-          git push
+          { echo "watch: $(TZ=Asia/Kolkata date +'%a %d %b') · $(head -1 inbox/commit.txt)"; tail -n +2 inbox/commit.txt; } > inbox/msg.txt
+          git commit -F inbox/msg.txt
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:${GITHUB_REF_NAME}
