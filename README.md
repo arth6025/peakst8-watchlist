@@ -6,7 +6,6 @@ stage, link and gap, in one place. Nobody updates it by hand.
 
 ```
 Mattermost posts ──► crawler (21:00 IST, daily) ──► data/tasks.json ──► watchlist page
-                     daily nudge (10:00 IST) ──► #team-platform: "post your update + link"
 ```
 
 - **Always current:** it re-reads everything posted since its last run, so no update is missed, even if a run is skipped.
@@ -15,10 +14,12 @@ Mattermost posts ──► crawler (21:00 IST, daily) ──► data/tasks.json 
 
 | When | Job | What it does |
 |---|---|---|
-| **10:00 IST**, Mon–Fri | `nudge` | Posts the daily update prompt in #team-platform, with today's watchlist numbers and the link. |
 | **21:00 IST**, every day | `collect` | Reads the day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 
-Both run on **GitHub Actions**. No server, no laptop.
+It runs on **GitHub Actions**. No server, no laptop.
+
+The morning "Daily Updates" prompt in #team-platform is not posted from here: it's owned by the
+`peakst8-mattermost` repo (`.github/workflows/daily-update.yml`), and its message links to this watchlist.
 
 ---
 
@@ -35,7 +36,7 @@ Both run on **GitHub Actions**. No server, no laptop.
 - Go to System Console → **Integrations → Bot Accounts → Add Bot Account**.
   - Username `watchlist`, display name `🧠 Watchlist`, role **Member**.
 - Copy the **access token**. You only see it once.
-- Add `@watchlist` to every channel it reads (it posts only in #team-platform):
+- Add `@watchlist` to every channel it reads (it only reads, never posts):
   - `team-platform`
   - `project-founders-peak`
   - `project-peakst8-festival-2027`
@@ -53,18 +54,11 @@ Both run on **GitHub Actions**. No server, no laptop.
   | Secret | `MM_TOKEN` | the bot token from step 3 |
   | Secret | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` | lets Claude do the nightly update (without it, the rules-based crawler runs) |
   | Variable | `MM_URL` | `https://mattermost.ps8.in` |
-  | Variable | `NUDGE_CHANNEL_ID` | `pusqgktcqffypmfwaqcbk7w8ch` (#team-platform) |
-  | Variable | `WATCHLIST_URL` | `https://watch.ps8.in` |
 
 ### 5. Test it
-- Go to **Actions → watchlist → Run workflow**.
-  - Pick `nudge`. The post shows up in #team-platform. It won't post twice on the same day.
-  - Pick `collect`. A `watch: <date>` commit appears with the updated `data/tasks.json`.
-- To preview without posting or writing anything:
-  ```bash
-  node scripts/nudge.mjs --dry
-  MM_TOKEN=<token> node scripts/collect.mjs --dry
-  ```
+- Post a work update in #team-platform (e.g. `Passport #testing: booking flow on staging`).
+- Go to **Actions → watchlist → Run workflow**. A `watch: <date> · … (Claude)` commit appears with the updated `data/tasks.json`.
+- To preview the rules-based crawler without writing anything: `MM_TOKEN=<token> node scripts/collect.mjs --dry`
 
 ### 6. Host the page (team-only)
 - Go to Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** and pick this repo.
@@ -130,9 +124,8 @@ scripts/fetch.mjs        21:00 job, step 1: new posts → inbox/posts.json (reda
 claude/collect-prompt.md 21:00 job, step 2: Claude's instructions for updating tasks.json
 scripts/check.mjs        21:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/collect.mjs      21:00 fallback: rules-based Mattermost → tasks.json
-scripts/nudge.mjs        10:00 job: daily tracker post
 scripts/lib.mjs          shared helpers (API, IST dates, redaction, status rules)
-.github/workflows/       GitHub Actions workflow (10:00 nudge, 21:00 collect)
+.github/workflows/       GitHub Actions workflow (21:00 collect)
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 
