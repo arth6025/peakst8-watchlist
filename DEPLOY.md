@@ -19,6 +19,9 @@ Every push to `main` (the daily run) redeploys in about a minute.
 2. Application domain: `watch.ps8.in`. Also add the `*.peakst8-watchlist.pages.dev` preview domain so the raw
    Pages URL is locked too.
 3. **Policy:** Action *Allow* · Include → **Emails ending in** `@peakst8.club`.
+   The whole platform team, Rohit included, has @peakst8.club addresses. To limit it to the team only, use
+   Include → **Emails** instead and list: arvind@, shravan@, hansel@, jithin@, jijin@, shoumik@, mahiyar@,
+   rohit.sharma@ (all @peakst8.club).
 4. **Login methods:** One-time PIN (works with any inbox) and, if set up, Google Workspace.
 5. Session duration: 1 week.
 

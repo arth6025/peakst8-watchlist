@@ -5,6 +5,11 @@ description: End-of-day update of the peakst8 Watchlist. Reads the day's Matterm
 
 # peakst8 Watch: daily watchlist update
 
+It tracks the **platform team** listed in the file's `team` array (Arvind, Shravan, Hansel, Jithin, Jijin,
+Shoumik, Mahiyar, and Rohit from Yoska on backend support). Tasks are owned by team members; people outside
+the team (Jayanti, Sagar, Aisha, Anushka…) appear only as requesters or reviewers. If someone outside the team
+is named as owner, keep them but add the team member who's actually building it.
+
 The watchlist is one JSON file, `~/peakst8-watchlist/data/tasks.json`, rendered by `index.html` and served at the
 team-only link (Cloudflare Access, @peakst8.club emails only). This skill keeps that file honest. It **never posts
 to Mattermost**; it only reads it and writes the file.

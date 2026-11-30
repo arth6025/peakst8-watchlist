@@ -4,7 +4,8 @@ One page that shows every piece of work the team is building: what it is, who ow
 when it was asked for, and where it's stuck. It is rebuilt from Mattermost every weekday at 9 PM, so nobody has
 to update it by hand, and nobody gets caught off guard on launch day.
 
-Visible only to people signed in with a **@peakst8.club** email (Cloudflare Access).
+Built for the **platform team**: Arvind, Shravan, Hansel, Jithin, Jijin, Shoumik, Mahiyar, and Rohit (Yoska,
+backend support). Visible only to people signed in with a **@peakst8.club** email (Cloudflare Access).
 
 ## What's in it
 
@@ -12,7 +13,8 @@ Visible only to people signed in with a **@peakst8.club** email (Cloudflare Acce
   Platform & infra (horizontals); peakst8 Festival and Founders Peak (servicing).
 - **Every task** has an ID (`PS-07`), a type (feature / bug / improvement), owners, reviewers, a stage, a status,
   dates, the next action, its gaps and a timeline where each line links back to the Mattermost message.
-- **Views:** by workstream, by person (who has what open today), and a pipeline board by stage.
+- **Views:** by workstream, by team member (all eight listed, with what each has open and what needs
+  attention, including anyone with nothing tracked), and a pipeline board by stage.
 - **Top numbers:** in flight, shipped, at risk, stalled (3+ days without an update), blocked, no product note.
 
 ## How work moves

@@ -58,9 +58,10 @@ input{min-width:180px;flex:1}
   <div><h1>peakst8 <b>Watchlist</b></h1><div class="sub" id="upd">Loading…</div></div>
   <div class="sub">Single source of truth for what's being built · updated every weekday 9 PM from Mattermost</div>
 </header>
+<div class="sub" id="team" style="margin-top:6px"></div>
 <div class="kpis" id="kpis"></div>
 <div class="bar">
-  <div class="tabs" id="tabs"><button data-v="ws" class="on">Workstreams</button><button data-v="people">People</button><button data-v="board">Pipeline</button></div>
+  <div class="tabs" id="tabs"><button data-v="ws" class="on">Workstreams</button><button data-v="people">Team</button><button data-v="board">Pipeline</button></div>
   <select id="ftype"><option value="">All types</option><option value="feature">Features</option><option value="bug">Bugs</option><option value="improvement">Improvements</option></select>
   <input id="q" placeholder="Search tasks, owners, IDs…">
 </div>
@@ -106,15 +107,18 @@ function kpis(){const c=s=>D.tasks.filter(t=>status(t)===s).length,open=D.tasks.
 function render(){kpis();const L=list();let h='';
  if(view==='ws'){for(const w of D.workstreams){const ts=L.filter(t=>t.workstream===w.id);if(!ts.length)continue;
    h+=`<div class="group"><h2>${esc(w.name)} <small>${w.kind} · ${ts.length}</small></h2><div class="ghead">Leads: ${w.leads.map(who).join(', ')}</div>${ts.map(card).join('')}</div>`}}
- else if(view==='people'){const ppl=[...new Set(L.flatMap(t=>t.owners))].sort((a,b)=>who(a).localeCompare(who(b)));
-   for(const p of ppl){const ts=L.filter(t=>t.owners.includes(p)),open=ts.filter(t=>status(t)!=='shipped');
-   h+=`<div class="group"><h2>${esc(who(p))} <small>${open.length} open · ${ts.length-open.length} shipped</small></h2>${ts.map(card).join('')}</div>`}}
+ else if(view==='people'){const team=D.team||[];const tm=team.map(x=>x.user);
+   const others=[...new Set(L.flatMap(t=>t.owners))].filter(u=>!tm.includes(u)).sort((a,b)=>who(a).localeCompare(who(b)));
+   for(const p of [...tm,...others]){const ts=L.filter(t=>t.owners.includes(p)),open=ts.filter(t=>status(t)!=='shipped');
+   const role=(team.find(x=>x.user===p)||{}).role||'Outside the platform team';
+   const late=open.filter(t=>['stalled','at-risk','blocked'].includes(status(t))).length;
+   h+=`<div class="group"><h2>${esc(who(p))} <small>${esc(role)} · ${open.length} open${late?` · <span style="color:var(--risk)">${late} need attention</span>`:''} · ${ts.length-open.length} shipped</small></h2>${ts.length?ts.map(card).join(''):'<p class="sub">No tasks tracked yet. If you are working on something, post it with a PS ID or a #feature / #bug / #improve tag.</p>'}</div>`}}
  else{h=`<div class="board">${D.stages.map(s=>`<div class="col"><h3>${s} · ${L.filter(t=>t.stage===s).length}</h3>${L.filter(t=>t.stage===s).map(t=>{const st=status(t);return`<div class="mini" onclick="go('${t.id}')"><span class="id">${t.id}</span> <span class="st s-${st}">${SL[st]}</span><div>${esc(t.title)}</div><div style="color:var(--fg3)">${t.owners.map(who).join(', ')}</div></div>`}).join('')}</div>`).join('')}</div>`}
  $('#out').innerHTML=h||'<p class="sub">Nothing matches.</p>'}
 function go(id){view='ws';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='ws'));render();const e=document.getElementById(id);if(e){e.classList.add('open');e.scrollIntoView({behavior:'smooth',block:'center'})}}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
 $('#q').oninput=render;$('#ftype').onchange=render;
-fetch('data/tasks.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('#upd').textContent='Last updated '+new Date(D.updated).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});render();if(location.hash)go(location.hash.slice(1))})
+fetch('data/tasks.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('#team').innerHTML='<b style="color:var(--fg)">Platform team</b> · '+(D.team||[]).map(x=>`<span title="${esc(x.role)}">${esc(x.name)}</span>`).join(' · ');$('#upd').textContent='Last updated '+new Date(D.updated).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});render();if(location.hash)go(location.hash.slice(1))})
 .catch(()=>{$('#upd').textContent='Could not load data/tasks.json'});
 </script>
 </body>
