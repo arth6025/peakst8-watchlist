@@ -1,67 +1,115 @@
-# peakst8 Watchlist
+# 🧠 peakst8 Watchlist
 
-One page that shows every piece of work the team is building: what it is, who owns it, which stage it's at,
-when it was asked for, and where it's stuck. It is rebuilt from Mattermost every day at 9 PM, so nobody has
-to update it by hand, and nobody gets caught off guard on launch day.
+The brain of **#team-platform**. People post their work in Mattermost, and this repo turns it into one page:
+every task, owner, stage, link and gap, so nothing gets lost in the mix.
 
-Built for the **platform team**: Arvind, Shravan, Hansel, Jithin, Jijin, Shoumik, Mahiyar, and Rohit (Yoska,
-backend support). Visible only to people signed in with a **@peakst8.club** email (Cloudflare Access).
-
-## What's in it
-
-- **Workstreams:** Club onboarding, peakst8 Circle, peakst8 passport (business objectives); GTM & community and
-  Platform & infra (horizontals); peakst8 Festival and Founders Peak (servicing).
-- **Every task** belongs to a project (passport, Festival, Founders Peak…) and has a type (feature / bug / improvement), owners, reviewers, a stage, a status,
-  dates, the next action, its gaps and a timeline where each line links back to the Mattermost message.
-- **Views:** by workstream, by team member (all eight listed, with what each has open and what needs
-  attention, including anyone with nothing tracked), and a pipeline board by stage.
-- **Top numbers:** in flight, shipped, at risk, stalled (3+ days without an update), blocked, no product note.
-
-## How work moves
-
-| Stage | Done when |
-|---|---|
-| Requested | Someone asks for it in Mattermost. |
-| Product note | A note exists in [product-notes](https://github.com/peakst8-Basecamp/product-notes). |
-| Product review | Arvind or Shravan has reviewed it. |
-| Tech review | An engineer has looked at the approach. |
-| Assigned | An engineer owns it. |
-| Building | Work has started (branch, PR, staging). |
-| Testing | Test results are posted. |
-| Shipped | It's live **and** announced in the channel. |
-
-## How to talk so it tracks you
-
-- Start a request with `#feature`, `#bug` or `#improve`. It becomes a task with the next ID.
-- Start every update with the project name: `Festival: slots added, testing tomorrow`.
-- Post test results and the go-live announcement in the channel. Without them, it isn't shipped.
-
-## Run it (two scheduled Claude tasks)
-
-| When | Task | What it does |
+| When | Job | What it does |
 |---|---|---|
-| 10 AM, weekdays | [`scheduler/daily-nudge.md`](scheduler/daily-nudge.md) | Posts the watchlist tracker in #team-platform: what to post, today's numbers, the longest-quiet task, the link. |
-| 9 PM, every day | [`scheduler/watchlist-update.md`](scheduler/watchlist-update.md) | Reads the day's work channels, updates `data/tasks.json`, pushes. The page redeploys. |
+| **10:00 IST**, Mon–Fri | `nudge` | Posts the daily update prompt in #team-platform, with today's watchlist numbers and the link. |
+| **21:00 IST**, every day | `collect` | Reads the day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 
-Setup on the machine that runs them (Claude desktop app, Code tab):
+Both run on **GitHub Actions**. No server, no laptop.
 
-1. Clone this repo and install the skill: `cp skill/SKILL.md ~/.claude/skills/peakst8-watch/SKILL.md`.
-2. Connect the **Mattermost** connector (`https://mattermost.ps8.in/plugins/mattermost-ai/mcp-server/mcp`), signed in
-   as a team member who is in the work channels.
-3. Create the two scheduled tasks from the prompts in `scheduler/` (Claude → Scheduled → New task, or ask Claude
-   "create a scheduled task from scheduler/daily-nudge.md").
-4. Give the machine push access to this repo.
+---
 
-Only one machine should run them, so the nudge isn't posted twice.
+## Set it up (about 20 minutes)
+
+### 1. Put the repo where the team lives
+- Push this repo to `peakst8-Basecamp/peakst8-watchlist`. Keep it **private**.
+
+### 2. Turn on the cron
+- Move `ops/workflows/watchlist.yml` to `.github/workflows/watchlist.yml`, then commit and push.
+  - It lives in `ops/` only because the token that built this couldn't push workflow files.
+
+### 3. Create the Mattermost bot
+- Go to System Console → **Integrations → Bot Accounts → Add Bot Account**.
+  - Username `watchlist`, display name `🧠 Watchlist`, role **Member**.
+- Copy the **access token**. You only see it once.
+- Add `@watchlist` to every channel it reads (it posts only in #team-platform):
+  - `team-platform`
+  - `project-founders-peak`
+  - `project-peakst8-festival-2027`
+  - `peakst8-festival--operations`
+  - `peakst8-passport`
+  - `project-pumap3`
+  - `marketing--content`
+  - `community--event-listing`
+
+### 4. Add the settings to the repo
+- Go to repo → **Settings → Secrets and variables → Actions**.
+
+  | Type | Name | Value |
+  |---|---|---|
+  | Secret | `MM_TOKEN` | the bot token from step 3 |
+  | Variable | `MM_URL` | `https://mattermost.ps8.in` |
+  | Variable | `NUDGE_CHANNEL_ID` | `pusqgktcqffypmfwaqcbk7w8ch` (#team-platform) |
+  | Variable | `WATCHLIST_URL` | `https://watch.ps8.in` |
+
+### 5. Test it
+- Go to **Actions → watchlist → Run workflow**.
+  - Pick `nudge`. The post shows up in #team-platform. It won't post twice on the same day.
+  - Pick `collect`. A `watch: <date>` commit appears with the updated `data/tasks.json`.
+- To preview without posting or writing anything:
+  ```bash
+  node scripts/nudge.mjs --dry
+  MM_TOKEN=<token> node scripts/collect.mjs --dry
+  ```
+
+### 6. Host the page (team-only)
+- Go to Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** and pick this repo.
+  - Framework **None**, build command empty, output directory `/`.
+  - Custom domain: `watch.ps8.in`.
+- Go to Cloudflare **Zero Trust → Access → Applications → Add → Self-hosted**.
+  - Domain: `watch.ps8.in`, plus the `*.pages.dev` preview URL.
+  - Policy: **Allow** · Include → **Emails ending in** `@peakst8.club`.
+  - Login: One-time PIN (and Google, if set up).
+- Every `collect` commit redeploys the page in about a minute.
+
+### 7. Switch off the old version
+- Ask Arvind to turn off his two Claude scheduled tasks, `team-platform-daily-update` and `peakst8-watchlist-daily`, so nothing posts twice.
+
+---
+
+## How the team posts
+
+| What | How | Example |
+|---|---|---|
+| New work | Start with the project and one of three tags | `Passport #feature: multi-currency checkout` |
+| Daily update | Reply in the 🧠 thread: project, done, next, link | `Festival: slots live · next testing · PR: <link>` |
+| Stuck | Start with **Shout:** | `Shout: Passport, stuck on pricing, need Shravan` |
+| Move a stage | Add a stage tag | `#building` `#testing` `#shipped` |
+
+- **Tags:** `#feature` something new · `#bug` something broken · `#improve` make it better
+- **Stages:** `#requested` → `#note` → `#review` → `#techreview` → `#assigned` → `#building` → `#testing` → `#shipped`
+- **Links count as proof:** GitHub PRs, Figma, Google Docs or Sheets, Notion and Claude artifacts show up as buttons on the task.
+
+## How `collect` reads a post
+
+1. **A reply in a thread** goes to the same task as the thread.
+2. **A post with a type tag and no matching task** becomes a new task: owner = poster, stage Requested.
+3. **A post that names a project** ("Festival: …") goes to the best-matching task in that project, using `keywords`.
+4. **Short chatter** ("ok", "lunch?") and posts that name no project are skipped.
+5. **Shout:** marks the task *At risk* and adds a gap: *What does X need to get unstuck?*
+6. **Cleaned before saving:** amounts, phone numbers and emails are removed. Meet and calendar links and signed URLs are never stored.
+
+## Change things
+
+Everything is in `data/tasks.json`:
+- `config.channels`: which channels are read, and each channel's default project.
+- `config.aliases`: the words that name each project ("fp", "founders peak", …).
+- `team`: the eight people, with emoji and roles.
+- `tasks[].keywords`: helps route posts to the right task.
 
 ## Files
 
 ```
-index.html        the page (static, no build step)
-data/tasks.json   all tasks — the only thing the daily run changes
-skill/SKILL.md    the Claude skill that does the daily update (installed at ~/.claude/skills/peakst8-watch)
-scheduler/        the two scheduled-task prompts: 10 AM nudge, 9 PM update
-DEPLOY.md         Cloudflare Pages + Access setup (team-only link)
+index.html               the page (static, no build)
+data/tasks.json          tasks + config: the only file the cron changes
+scripts/collect.mjs      21:00 job: Mattermost → tasks.json
+scripts/nudge.mjs        10:00 job: daily tracker post
+scripts/lib.mjs          shared helpers (API, IST dates, status rules)
+ops/workflows/           GitHub Actions workflow (move to .github/workflows)
+claude/                  optional: the same jobs as Claude skills, for richer summaries
 ```
 
-Run locally: `python3 -m http.server 8080` in this folder, then open http://localhost:8080.
+Questions: 🧭 Arvind (GTM & outreach) · 🛂 Shravan (product & design) · ⚙️ Jithin (runs it).

@@ -1,0 +1,56 @@
+# Move this file to .github/workflows/watchlist.yml (see README, step 2).
+name: watchlist
+
+on:
+  schedule:
+    - cron: "30 4 * * 1-5"   # 10:00 IST, weekdays  → daily nudge in #team-platform
+    - cron: "30 15 * * *"    # 21:00 IST, every day → collect the day's posts into data/tasks.json
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Which job to run"
+        type: choice
+        options: [collect, nudge]
+        default: collect
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watchlist
+  cancel-in-progress: false
+
+jobs:
+  nudge:
+    if: github.event.schedule == '30 4 * * 1-5' || inputs.job == 'nudge'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/nudge.mjs
+        env:
+          MM_URL: ${{ vars.MM_URL }}
+          MM_TOKEN: ${{ secrets.MM_TOKEN }}
+          NUDGE_CHANNEL_ID: ${{ vars.NUDGE_CHANNEL_ID }}
+          WATCHLIST_URL: ${{ vars.WATCHLIST_URL }}
+
+  collect:
+    if: github.event.schedule == '30 15 * * *' || inputs.job == 'collect'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/collect.mjs
+        env:
+          MM_URL: ${{ vars.MM_URL }}
+          MM_TOKEN: ${{ secrets.MM_TOKEN }}
+      - name: Commit the updated watchlist
+        run: |
+          git config user.name "peakst8-watchlist"
+          git config user.email "watchlist@users.noreply.github.com"
+          git add data/tasks.json
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "watch: $(TZ=Asia/Kolkata date +'%a %d %b')"
+          git push

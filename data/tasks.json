@@ -1,4 +1,113 @@
 {
+  "config": {
+    "mm_url": "https://mattermost.ps8.in",
+    "team": "peakst8",
+    "nudge_channel": "pusqgktcqffypmfwaqcbk7w8ch",
+    "channels": [
+      {
+        "id": "pusqgktcqffypmfwaqcbk7w8ch",
+        "name": "team-platform",
+        "workstream": "platform"
+      },
+      {
+        "id": "poxuhwdd7fd53pnr88cs6nny9y",
+        "name": "project-founders-peak",
+        "workstream": "fp"
+      },
+      {
+        "id": "qdfn63dwsjfr5qpt8o67rxj1qo",
+        "name": "project-peakst8-festival-2027",
+        "workstream": "festival"
+      },
+      {
+        "id": "6q7uwwa4jigd3xfhf7rsmye88w",
+        "name": "peakst8-festival--operations",
+        "workstream": "festival"
+      },
+      {
+        "id": "8wmkgz6kb3878ngmzrmxuq5y9c",
+        "name": "peakst8-passport",
+        "workstream": "passport"
+      },
+      {
+        "id": "u8odachoxjb4dqr5qq7g6gw7yw",
+        "name": "project-pumap3",
+        "workstream": "platform"
+      },
+      {
+        "id": "5ed8imtx6py4m8iqbczf4a9hhr",
+        "name": "marketing--content",
+        "workstream": "gtm"
+      },
+      {
+        "id": "gjqqpdnspbyx8xdo3p6ubrr45e",
+        "name": "community--event-listing",
+        "workstream": "clubs"
+      }
+    ],
+    "aliases": {
+      "passport": [
+        "passport",
+        "noida package",
+        "packages"
+      ],
+      "festival": [
+        "festival",
+        "slot",
+        "slots",
+        "experience",
+        "thank-you screen",
+        "poster"
+      ],
+      "fp": [
+        "founders peak",
+        "fp",
+        "biopeak",
+        "invictus",
+        "jayanti"
+      ],
+      "clubs": [
+        "htc",
+        "club onboarding",
+        "clubs",
+        "gyms",
+        "cubbon",
+        "konfhub"
+      ],
+      "circle": [
+        "circle",
+        "cava",
+        "stride",
+        "winter arc",
+        "shakeout",
+        "recovery party"
+      ],
+      "gtm": [
+        "razorpay",
+        "commerce",
+        "gtm",
+        "walkathon"
+      ],
+      "platform": [
+        "migration",
+        "backend",
+        "leaderboard",
+        "championship",
+        "healthkit",
+        "health connect",
+        "health",
+        "release note",
+        "multi-org",
+        "multi organisation",
+        "multi-organisation",
+        "embedded ticketing",
+        "ticketing",
+        "sdk",
+        "athlete os"
+      ]
+    },
+    "watchlist_url": "https://watch.ps8.in"
+  },
   "updated": "2026-11-30T21:00:00+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
@@ -254,6 +363,11 @@
           "text": "Landing sends people to the packages tab. Socials waiting on Shreyans' branding.",
           "link": "afe7kddz6pr5tkrbpbz5gjqbbr"
         }
+      ],
+      "keywords": [
+        "passport",
+        "landing",
+        "booking"
       ]
     },
     {
@@ -295,6 +409,13 @@
           "text": "Focus: November release note, passport product note, multi-currency.",
           "link": "cgkugw9pt3dmtjgjh3adma9iwo"
         }
+      ],
+      "keywords": [
+        "currency",
+        "multi-currency",
+        "prefill",
+        "pre-fill",
+        "sort"
       ]
     },
     {
@@ -387,6 +508,11 @@
           "link": "nqzz75osr3d4m8zpupg6j1ouih",
           "flag": "done"
         }
+      ],
+      "keywords": [
+        "registration",
+        "slotting",
+        "slot"
       ]
     },
     {
@@ -428,6 +554,12 @@
           "link": "p9xdd9xsbtf6uk73era78n6mye",
           "flag": "gap"
         }
+      ],
+      "keywords": [
+        "poster",
+        "thank-you",
+        "share",
+        "story"
       ]
     },
     {
@@ -463,6 +595,11 @@
           "text": "Venue zones are in the design; not yet in the DB.",
           "link": "tpbfysscc78y7jjax8o4iid98w"
         }
+      ],
+      "keywords": [
+        "email",
+        "confirmation",
+        "venue"
       ]
     },
     {
@@ -497,6 +634,11 @@
           "text": "\"Let's productise this whole piece… CRUD across images/text/slots/capacity per slot.\"",
           "link": "pqngm8yespri3qj4qqkr9zdw7h"
         }
+      ],
+      "keywords": [
+        "admin",
+        "capacity",
+        "crud"
       ]
     },
     {
@@ -545,6 +687,13 @@
           "text": "Took Hansel through the gaps on a call.",
           "link": "e7icirk36pbs5b99o18fzr3hoh"
         }
+      ],
+      "keywords": [
+        "jayanti",
+        "asks",
+        "conversion",
+        "biopeak",
+        "curation"
       ]
     },
     {
@@ -592,6 +741,11 @@
           "link": "dgqadw7qjtb1zdn15i8yupd7rh",
           "flag": "gap"
         }
+      ],
+      "keywords": [
+        "clone",
+        "bug",
+        "rca"
       ]
     },
     {
@@ -621,6 +775,9 @@
           "text": "Jayanti wants Founders Peak featured; agreed to list 2 upcoming.",
           "link": "mr556sp74t8c5d3c7fc6txicuo"
         }
+      ],
+      "keywords": [
+        "featured"
       ]
     },
     {
@@ -704,6 +861,12 @@
           "text": "HTC onboarding tech spec jam with Shoumik + Jithin.",
           "link": "5p8cujmi6fnetec45pf8ttzszh"
         }
+      ],
+      "keywords": [
+        "htc",
+        "clubs",
+        "gyms",
+        "first 5"
       ]
     },
     {
@@ -763,6 +926,12 @@
           "link": "ohd3t1tfhbncxgfcwpms9b349h",
           "flag": "gap"
         }
+      ],
+      "keywords": [
+        "migration",
+        "yoska",
+        "backend",
+        "rohit"
       ]
     },
     {
@@ -811,6 +980,10 @@
           "link": "3z9kzd8gzigydjjwy6uwfikiro",
           "flag": "gap"
         }
+      ],
+      "keywords": [
+        "championship",
+        "leaderboard"
       ]
     },
     {
@@ -846,6 +1019,10 @@
           "text": "Custom confirmation emails shipped; migration postponed to first week of Dec.",
           "link": "xoytcaqwyjghbmyoszof6uqgcc"
         }
+      ],
+      "keywords": [
+        "cubbon",
+        "konfhub"
       ]
     },
     {
@@ -881,6 +1058,12 @@
           "text": "\"Can we pick that up?\"",
           "link": "185jkgwjhbbtdbt7uddm4iaiee"
         }
+      ],
+      "keywords": [
+        "embedded",
+        "ticketing",
+        "sdk",
+        "iframe"
       ]
     },
     {
@@ -936,6 +1119,12 @@
           "text": "Happy to sync with Harsha whenever it suits; Harsha to reach out after their day.",
           "link": null
         }
+      ],
+      "keywords": [
+        "healthkit",
+        "health connect",
+        "health",
+        "ftw"
       ]
     },
     {
@@ -972,6 +1161,11 @@
           "text": "Asked FTW to prototype the commerce backend and the wedding walkathon app with Jithin.",
           "link": null
         }
+      ],
+      "keywords": [
+        "razorpay",
+        "commerce",
+        "walkathon"
       ]
     },
     {
@@ -1003,6 +1197,12 @@
           "link": "dtmixa4q93fs7j83gep1id53bc",
           "flag": "done"
         }
+      ],
+      "keywords": [
+        "circle",
+        "cava",
+        "stride",
+        "winter arc"
       ]
     },
     {
@@ -1043,6 +1243,12 @@
           "text": "Asked for a help doc like release.ps8.in.",
           "link": "11gmfhy5iiyrum9ye75iswi4pw"
         }
+      ],
+      "keywords": [
+        "multi-org",
+        "multi organisation",
+        "multi-organisation",
+        "help doc"
       ]
     },
     {
@@ -1072,7 +1278,12 @@
           "text": "Update release.ps8.in for November; get details from everyone.",
           "link": "iiyjw13aqbdwukm89krgwuh8xc"
         }
+      ],
+      "keywords": [
+        "release note",
+        "release"
       ]
     }
-  ]
+  ],
+  "threads": {}
 }
