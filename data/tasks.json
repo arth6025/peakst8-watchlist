@@ -140,7 +140,8 @@
     "aishasayed": "Aisha",
     "anushka": "Anushka",
     "shreyans": "Shreyans",
-    "goutham": "Goutham"
+    "goutham": "Goutham",
+    "ftw": "FTW team (Harsha)"
   },
   "tasks": [
     {
@@ -884,7 +885,7 @@
     },
     {
       "id": "PS-15",
-      "title": "Apple HealthKit + Google Health Connect integration",
+      "title": "Apple HealthKit + Google Health Connect integration (built by FTW on the peakst8 account)",
       "type": "feature",
       "workstream": "platform",
       "owners": [
@@ -894,21 +895,46 @@
       "reviewers": [
         "shravan"
       ],
-      "stage": "Tech review",
+      "stage": "Assigned",
       "status": "on-track",
       "requested": "2026-11-27",
       "target": null,
       "shipped": null,
       "product_note": null,
       "last_activity": "2026-11-27",
-      "next": "Jithin briefs the FTW team; architecture with Arvind.",
-      "gaps": [],
+      "next": "Jithin and Arvind set FTW up on peakst8's Apple developer and Google Play accounts, walk Harsha through our connectors, and agree the first milestone.",
+      "gaps": [
+        {
+          "q": "Does FTW have access to the peakst8 Apple developer and Google Play accounts yet?",
+          "fix": "Jithin adds Harsha's team with the right roles and confirms in Team Platform."
+        },
+        {
+          "q": "What does done look like for this integration, and by when?",
+          "fix": "Arvind and Harsha agree scope and a first milestone, and post it here."
+        },
+        {
+          "q": "Is there a product note for the health integration?",
+          "fix": "Jithin drafts one in the product-notes repo, covering consent and the data we read."
+        }
+      ],
       "timeline": [
         {
           "date": "2026-11-27",
           "who": "arth",
           "text": "Jithin to share research with FTW; Arvind facilitating the architecture.",
           "link": "qh74wtjhbt8t7bk4bsb8h87ajw"
+        },
+        {
+          "date": "2026-11-27",
+          "who": "arth",
+          "text": "Looped Jithin in with Harsha (FTW) on WhatsApp: FTW to build HealthKit + Health Connect on the peakst8 account; Jithin to brief them on our connectors.",
+          "link": null
+        },
+        {
+          "date": "2026-11-27",
+          "who": "jithinksunil",
+          "text": "Happy to sync with Harsha whenever it suits; Harsha to reach out after their day.",
+          "link": null
         }
       ]
     },
@@ -930,7 +956,7 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-26",
+      "last_activity": "2026-11-27",
       "next": "Product note; Dilip parked the business model until after December.",
       "gaps": [],
       "timeline": [
@@ -939,6 +965,12 @@
           "who": "arth",
           "text": "Integrate with Razorpay and figure the backend.",
           "link": "9ywftzpe5fn7xddcn169he1f3o"
+        },
+        {
+          "date": "2026-11-27",
+          "who": "arth",
+          "text": "Asked FTW to prototype the commerce backend and the wedding walkathon app with Jithin.",
+          "link": null
         }
       ]
     },
