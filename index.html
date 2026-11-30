@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>peakst8 Watchlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; --bg:#000; --fg:#f5f5f7; --muted:#98989d; --line:#262628; --row:#111113; --link:#6ea8ff; }
   * { box-sizing:border-box; }
@@ -12,9 +15,32 @@
   .wrap { max-width:1180px; margin:0 auto; }
   h1 { font-size:20px; margin:0 0 4px; } .tagline { color:var(--fg); font-weight:600; margin-right:6px; }
   .byline { color:var(--muted); font-size:13px; margin:2px 0 6px; } .byline b { color:var(--fg); font-weight:600; }
-  .workology { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:16px; }
-  .workology .wk { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
-  .workology ol { margin:6px 0 0; padding-left:20px; } .workology li { margin:3px 0; } .workology li b { font-weight:600; }
+  /* Workology: editorial paper card (styled after the artifact: ink, paper, Archivo, hard shadows) */
+  .workology { --ink:#141414; --paper:#F4F3EF; --card:#FAFAF7; --stone:#8E8E8A; --grey:#D9D8D2;
+    background:var(--paper); color:var(--ink); border-radius:22px; padding:30px 30px 34px; margin:4px 0 22px; position:relative; overflow:hidden; }
+  .workology::after { content:"W"; position:absolute; right:-18px; bottom:-64px; font:900 260px/1 Archivo, sans-serif; font-variation-settings:"wdth" 70; color:#E6E4DD; pointer-events:none; }
+  .workology .eyebrow { font:600 12px/1 Inter, sans-serif; letter-spacing:.16em; text-transform:uppercase; color:var(--stone); position:relative; z-index:1; }
+  .workology h2 { font:800 44px/1.02 Archivo, sans-serif; font-variation-settings:"wdth" 78; letter-spacing:-.025em; margin:12px 0 6px; position:relative; z-index:1; }
+  .workology h2 em { font-style:normal; color:var(--stone); }
+  .workology .w { display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(10px); transition:opacity .6s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1), filter .7s; transition-delay:calc(var(--i) * 70ms); }
+  .workology.on .w { opacity:1; transform:none; filter:none; }
+  .workology .lede { font:500 15px/1.45 Inter, sans-serif; color:#55544f; max-width:620px; margin:0 0 22px; position:relative; z-index:1; }
+  .workology .rules { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; position:relative; z-index:1; }
+  .workology .rule { background:var(--card); border-radius:18px; padding:18px 18px 20px; box-shadow:0 6px 0 rgba(20,20,20,.18);
+    opacity:0; transform:translateY(14px); transition:opacity .6s, transform .7s cubic-bezier(.2,.7,.1,1); transition-delay:calc(.45s + var(--i) * 120ms); }
+  .workology.on .rule { opacity:1; transform:none; }
+  .workology .rule.dark { background:var(--ink); color:var(--card); }
+  .workology .n { font:800 40px/1 Archivo, sans-serif; font-variation-settings:"wdth" 80; color:var(--stone); }
+  .workology .rule h3 { font:800 22px/1.08 Archivo, sans-serif; font-variation-settings:"wdth" 80; letter-spacing:-.01em; margin:10px 0 8px; }
+  .workology .rule p { font:500 14px/1.45 Inter, sans-serif; margin:0; opacity:.82; }
+  .workology .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .workology .chip { font:700 12px/1 Inter, sans-serif; border-radius:999px; padding:6px 10px; background:var(--grey); color:var(--ink); }
+  .workology .rule.dark .chip { background:#2a2a2a; color:var(--card); }
+  .workology .owners { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; position:relative; z-index:1; }
+  .workology .owner { background:var(--ink); color:var(--card); border-radius:14px; padding:10px 14px; font:600 13px/1.3 Inter, sans-serif; box-shadow:0 4px 0 rgba(20,20,20,.18); }
+  .workology .owner b { font:800 16px/1 Archivo, sans-serif; font-variation-settings:"wdth" 80; color:#fff; margin-left:4px; }
+  @media (max-width:820px) { .workology { padding:22px 18px 24px; } .workology h2 { font-size:32px; } .workology .rules { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { .workology .w, .workology .rule { transition:none; opacity:1; transform:none; filter:none; } }
   .crew { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
   .mate { font:inherit; font-size:13px; color:inherit; background:var(--row); border:1px solid var(--line); border-radius:999px; padding:5px 12px 5px 8px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
   .mate:hover { border-color:var(--muted); } .mate[aria-pressed="true"] { border-color:var(--link); }
@@ -81,17 +107,19 @@
 <body>
 <div class="wrap">
   <h1>peakst8 Watchlist</h1>
-  <div class="byline">Product &amp; design → run it by <b>🛂 Shravan</b> · GTM &amp; outreach → run it by <b>🧭 Arvind</b> · Published every day at 9 PM</div>
   <div class="meta"><span class="tagline">What’s moving, what’s stuck, and how we unblock it.</span> <span id="meta">Loading the latest from Mattermost…</span></div>
   <div class="crew" id="crew"></div>
 
-  <section class="workology" aria-label="Workology">
-    <div class="wk">Workology · how we work together</div>
-    <ol>
-      <li><b>Talk in public channels.</b> Use DMs only for sensitive or personal matters.</li>
-      <li><b>Share your day on Mattermost.</b> Post what you’re working on, and say where you could use a hand.</li>
-      <li><b>Use the channel to enable each other.</b> Ask early, help quickly, and unblock one another so we move faster.</li>
-    </ol>
+  <section class="workology" id="workology" aria-label="Workology">
+    <div class="eyebrow">Workology · peakst8 platform team</div>
+    <h2 id="wkh">How we <em>work</em> together</h2>
+    <p class="lede">Three habits that keep work visible, help close to hand, and every launch on time.</p>
+    <div class="rules">
+      <div class="rule" style="--i:0"><div class="n">01</div><h3>Talk in public channels</h3><p>Keep work conversations where the team can see and help. Use DMs only for sensitive or personal matters.</p><div class="tagrow"><span class="chip"># public by default</span><span class="chip">DMs for personal</span></div></div>
+      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Share your day on Mattermost</h3><p>Post what you're working on in the daily thread, tag the PS ID, and say where you could use a hand.</p><div class="tagrow"><span class="chip">Daily thread</span><span class="chip">PS-07: …</span><span class="chip">#feature · #bug · #improve</span></div></div>
+      <div class="rule" style="--i:2"><div class="n">03</div><h3>Enable each other</h3><p>Ask early, help quickly and unblock one another. The channel is how we move faster, together.</p><div class="tagrow"><span class="chip">Ask early</span><span class="chip">Help fast</span><span class="chip">Ship together</span></div></div>
+    </div>
+    <div class="owners"><span class="owner">Product &amp; design → run it by<b>🛂 Shravan</b></span><span class="owner">GTM &amp; outreach → run it by<b>🧭 Arvind</b></span><span class="owner">Published every day at<b>9 PM</b></span></div>
   </section>
   <div class="hero" id="hero"></div>
 
@@ -231,6 +259,11 @@ document.querySelectorAll('#tabs button').forEach((b) => (b.onclick = () => setV
 document.querySelectorAll('#types button').forEach((b) => (b.onclick = () => { type = b.dataset.t; document.querySelectorAll('#types button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
 $('#q').oninput = render;
 window.addEventListener('hashchange', () => location.hash && go(location.hash.slice(1)));
+(() => { const h = document.getElementById('wkh'); let i = 0;
+  h.innerHTML = h.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter((x) => x && x.trim()).map((w) => `<span class="w" style="--i:${i++}">${w}</span>`).join(' ');
+  const sec = document.getElementById('workology');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { sec.classList.add('on'); io.disconnect(); } }), { threshold: .25 });
+  io.observe(sec); })();
 fetch('data/tasks.json', { cache: 'no-store' }).then((r) => r.json()).then((j) => { D = j; render(); if (location.hash) go(location.hash.slice(1)); })
   .catch(() => { $('#meta').textContent = 'Couldn’t load the data. Please refresh, or let Arvind know.'; });
 </script>
