@@ -37,7 +37,7 @@
   .workology .w { display:inline-block; opacity:0; transform:translateY(.45em); filter:blur(10px); transition:opacity .6s cubic-bezier(.2,.7,.1,1), transform .8s cubic-bezier(.2,.7,.1,1), filter .7s; transition-delay:calc(var(--i) * 70ms); }
   .workology.on .w { opacity:1; transform:none; filter:none; }
   .workology .lede { font:500 15px/1.45 Inter, sans-serif; color:#55544f; max-width:620px; margin:0 0 22px; position:relative; z-index:1; }
-  .workology .rules { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; position:relative; z-index:1; }
+  .workology .rules { display:grid; grid-template-columns:repeat(2, 1fr); gap:16px; position:relative; z-index:1; }
   .workology .rule { background:var(--card); border-radius:18px; padding:18px 18px 20px; box-shadow:0 6px 0 rgba(20,20,20,.18);
     opacity:0; transform:translateY(14px); transition:opacity .6s, transform .7s cubic-bezier(.2,.7,.1,1); transition-delay:calc(.45s + var(--i) * 120ms); }
   .workology.on .rule { opacity:1; transform:none; }
@@ -45,6 +45,12 @@
   .workology .n { font:800 40px/1 Archivo, sans-serif; font-variation-settings:"wdth" 80; color:var(--stone); }
   .workology .rule h3 { font:800 22px/1.08 Archivo, sans-serif; font-variation-settings:"wdth" 80; letter-spacing:-.01em; margin:10px 0 8px; }
   .workology .rule p { font:500 14px/1.45 Inter, sans-serif; margin:0; opacity:.82; }
+  .workology .try { margin-top:14px; padding-top:12px; border-top:1px dashed #cfcdc6; font:500 13.5px/1.45 Inter, sans-serif; }
+  .workology .rule.dark .try { border-top-color:#3a3a3a; }
+  .workology .try b { display:block; font:700 11px/1 Inter, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--stone); margin-bottom:6px; }
+  .workology .try code { font:600 12.5px/1.4 ui-monospace, Menlo, monospace; background:var(--grey); color:var(--ink); padding:3px 7px; border-radius:6px; display:inline-block; white-space:normal; }
+  .workology .rule.dark .try code { background:#2a2a2a; color:var(--card); }
+  .workology .iter { position:relative; z-index:1; margin:18px 0 0; font:500 13px/1.4 Inter, sans-serif; color:#55544f; }
   .workology .tagrow { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
   .workology .chip { font:700 12px/1 Inter, sans-serif; border-radius:999px; padding:6px 10px; background:var(--grey); color:var(--ink); }
   .workology .rule.dark .chip { background:#2a2a2a; color:var(--card); }
@@ -127,12 +133,14 @@
     <button class="tg wk-tg" data-tg="workology" aria-label="Show or hide Workology"></button>
     <h2 id="wkh">How we <em>win</em> together</h2>
     <div class="wk-body">
-    <p class="lede">Small habits, big momentum. When we share openly and back each other up, every launch gets a little easier. 💪</p>
+    <p class="lede">Four small habits, each with one thing to try today. Small habits, big momentum. 💪</p>
     <div class="rules">
-      <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Share in public channels so everyone can learn, jump in and help. Keep DMs for anything sensitive or personal.</p><div class="tagrow"><span class="chip"># open by default</span><span class="chip">Everyone can help</span></div></div>
-      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Show your progress, every day</h3><p>Drop a quick update in the daily thread, tag the PS ID, and shout when you'd like a hand. Small wins count too!</p><div class="tagrow"><span class="chip">Daily thread</span><span class="chip">PS-07: …</span><span class="chip">Small wins count 🎉</span></div></div>
-      <div class="rule" style="--i:2"><div class="n">03</div><h3>Lift each other up</h3><p>Ask early, help generously and cheer every ship. We move fastest when we move together.</p><div class="tagrow"><span class="chip">Ask early</span><span class="chip">Help generously</span><span class="chip">Ship together 🚀</span></div></div>
+      <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Share in public channels so everyone can learn, jump in and help. Keep DMs for anything sensitive or personal.</p><div class="try"><b>Try it today</b>Ask your next work question in a public channel, not a DM.</div></div>
+      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Share your day</h3><p>One quick post in the daily thread, starting with the project you're on. Small wins count too!</p><div class="try"><b>Try it today</b><code>Festival: done slots · next testing · need help with copy</code></div></div>
+      <div class="rule" style="--i:2"><div class="n">03</div><h3>Stuck? Give a shout</h3><p>No clarity or blocked? Say so early. It's the fastest way to get unstuck, and nobody minds.</p><div class="try"><b>Try it today</b><code>Shout: Passport, stuck on pricing, need a call with Shravan</code></div></div>
+      <div class="rule" style="--i:3"><div class="n">04</div><h3>Lift each other up</h3><p>Ask early, help generously and cheer every ship. We move fastest when we move together.</p><div class="try"><b>Try it today</b>Reply to one teammate's update with help, an answer or a 🙌.</div></div>
     </div>
+    <p class="iter">Workology v1 · 30 Nov. It grows with us: suggest a change in Team Platform and we'll refresh it every Monday.</p>
     <div class="owners"><span class="owner">Product &amp; design → run it by<b>🛂 Shravan</b></span><span class="owner">GTM &amp; outreach → run it by<b>🧭 Arvind</b></span><span class="owner">Published every day at<b>9 PM</b></span></div>
     </div>
   </section>
@@ -147,7 +155,7 @@
     <div class="seg" id="types">
       <button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="feature">Features</button><button aria-pressed="false" data-t="bug">Bugs</button><button aria-pressed="false" data-t="improvement">Improvements</button>
     </div>
-    <input id="q" placeholder="Search tasks, people or PS IDs" aria-label="Search">
+    <input id="q" placeholder="Search projects, tasks or people" aria-label="Search">
   </div>
   <div id="out"></div>
 
@@ -155,7 +163,7 @@
   Each stage is a chance to catch things early, together.
 
 Keeping it up to date
-  Raise new work with #feature, #bug or #improve, and add the task ID to updates: "PS-07: slots added, testing tomorrow."
+  Raise new work with #feature, #bug or #improve, and start updates with the project name: "Festival: slots added, testing tomorrow."
   A task is shipped once it is live, tested and announced in the channel.
 
 Gaps are written as questions with a suggested fix. They are there to help, never to blame.
@@ -205,7 +213,6 @@ function row(t) {
   const s = status(t), si = D.stages.indexOf(t.stage), ws = D.workstreams.find((w) => w.id === t.workstream);
   const live = ['Building', 'Testing'].includes(t.stage) && s !== 'shipped';
   return `<tr class="t ${s === 'shipped' ? 'shipped' : ''}" data-id="${t.id}">
-    <td><code>${t.id}</code></td>
     <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note yet</span>'}</div><div class="sub">Next step: ${esc(t.next)}</div></td>
     <td class="hide-sm">${t.owners.map(who).join(', ')}</td>
     <td class="hide-sm"><div class="${live ? 'live' : ''}" style="font-weight:600">${live ? '<span class="dot" style="color:var(--link)"></span>' : ''}${t.stage}</div><div class="steps">${D.stages.map((x, i) => `<i class="${i <= si ? 'd' : ''}" title="${x}"></i>`).join('')}</div></td>
@@ -219,20 +226,20 @@ function history(t) {
     <ol class="tl">${tl.map((e) => `<li class="${e.flag || ''}"><span class="d">${fmt(e.date)}</span><span class="w">${esc(who(e.who))}</span><span>${e.link ? `<a href="${D.mm + e.link}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)}</span></li>`).join('')}</ol></details>`;
 }
 function more(t) {
-  return `<tr class="more" data-for="${t.id}"><td colspan="5">
+  return `<tr class="more" data-for="${t.id}"><td colspan="4">
     <div class="facts"><span>Requested ${fmt(t.requested)} · ${days(t.requested, t.shipped || D.updated)}d ${t.shipped ? 'to ship' : 'open'}</span><span>Target ${fmt(t.target)}</span><span>Shipped ${fmt(t.shipped)}</span><span>Stage ${t.stage}</span><span>Review: ${t.reviewers.map(who).join(', ')}</span>${t.product_note ? `<a href="${esc(t.product_note)}" target="_blank" rel="noopener">Product note</a>` : ''}</div>
     ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Let’s close these together · ${t.gaps.length}</div><ol class="gq">${t.gaps.map((g) => typeof g === 'string' ? `<li><div class="q">${esc(g)}</div></li>` : `<li><div class="q">${esc(g.q)}</div>${g.fix ? `<div class="fix"><b>How we fix it:</b> ${esc(g.fix)}</div>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${history(t)}
   </td></tr>`;
 }
-const table = (ts) => `<table><thead><tr><th>ID</th><th>Task</th><th class="hide-sm">Owners</th><th class="hide-sm">Stage</th><th>Status</th></tr></thead><tbody>${ts.map(row).join('')}</tbody></table>`;
+const table = (ts) => `<table><thead><tr><th>Task</th><th class="hide-sm">Owners</th><th class="hide-sm">Stage</th><th>Status</th></tr></thead><tbody>${ts.map(row).join('')}</tbody></table>`;
 
 function header() {
   const all = D.tasks, open = all.filter((t) => status(t) !== 'shipped'), att = open.filter(attention);
   $('#meta').textContent = `· last read ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
   const worst = att.length ? att.reduce((a, b) => (wdays(a.last_activity, D.updated) >= wdays(b.last_activity, D.updated) ? a : b)) : null;
   $('#hero').innerHTML = att.length
-    ? `<span class="pill amber">Could use a hand</span><div><div class="big">${att.length} of ${open.length} open tasks could use a hand</div><div class="why">Longest since an update: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a> (last update ${fmt(worst.last_activity)}). Let’s check in and see how we can help.</div></div>`
+    ? `<span class="pill amber">Could use a hand</span><div><div class="big">${att.length} of ${open.length} open tasks could use a hand</div><div class="why">Longest since an update: <a href="#${worst.id}">${esc(worst.title)}</a> (last update ${fmt(worst.last_activity)}). Let’s check in and see how we can help.</div></div>`
     : `<span class="pill green">All clear</span><div><div class="big">Every open task moved in the last 3 working days. Great momentum, team! 🙌</div><div class="why">${open.length} in flight.</div></div>`;
   $('#crew').innerHTML = (D.team || []).map((m) => { const o = all.filter((t) => t.owners.includes(m.user) && status(t) !== 'shipped'), n = o.filter(attention).length;
     return `<button class="mate" data-p="${m.user}" title="${esc(m.role)}" aria-pressed="${person === m.user}"><span class="e">${m.emoji || '👤'}</span>${esc(m.name)} <small class="${n ? 'hot' : ''}">${o.length}${n ? ` · ${n}⚠` : ''}</small></button>`; }).join('');
@@ -257,10 +264,10 @@ function render() {
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
       h += grp(`team:${p}`, `${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} could use a hand</span>` : ''}</span>`,
-        `<div class="lead">${esc(role)}</div>` + (ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked yet. Share what you’re working on with a PS ID and it’ll show up here, so the team can cheer you on.</div>`));
+        `<div class="lead">${esc(role)}</div>` + (ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked yet. Share what you’re working on, with the project name, and it’ll show up here, so the team can cheer you on.</div>`));
     }
   } else {
-    h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}"><code>${t.id}</code> ${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
+    h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}">${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
   }
   $('#out').innerHTML = h || '<div class="empty">No tasks match. Try another word or clear the filters.</div>';
   document.querySelectorAll('tr.t').forEach((r) => (r.onclick = () => toggle(r.dataset.id)));

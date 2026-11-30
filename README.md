@@ -11,7 +11,7 @@ backend support). Visible only to people signed in with a **@peakst8.club** emai
 
 - **Workstreams:** Club onboarding, peakst8 Circle, peakst8 passport (business objectives); GTM & community and
   Platform & infra (horizontals); peakst8 Festival and Founders Peak (servicing).
-- **Every task** has an ID (`PS-07`), a type (feature / bug / improvement), owners, reviewers, a stage, a status,
+- **Every task** belongs to a project (passport, Festival, Founders Peak…) and has a type (feature / bug / improvement), owners, reviewers, a stage, a status,
   dates, the next action, its gaps and a timeline where each line links back to the Mattermost message.
 - **Views:** by workstream, by team member (all eight listed, with what each has open and what needs
   attention, including anyone with nothing tracked), and a pipeline board by stage.
@@ -33,7 +33,7 @@ backend support). Visible only to people signed in with a **@peakst8.club** emai
 ## How to talk so it tracks you
 
 - Start a request with `#feature`, `#bug` or `#improve`. It becomes a task with the next ID.
-- Mention the task ID in every update: `PS-07: slots added, testing tomorrow`.
+- Start every update with the project name: `Festival: slots added, testing tomorrow`.
 - Post test results and the go-live announcement in the channel. Without them, it isn't shipped.
 
 ## Files
