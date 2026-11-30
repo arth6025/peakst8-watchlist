@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>peakst8 Watchlist</title>
 <style>
-  :root { color-scheme: light dark; --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --row:#fafafa; --link:#0a66d8; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#161617; --fg:#f5f5f7; --muted:#98989d; --line:#2c2c2e; --row:#1c1c1e; --link:#6ea8ff; } }
+  :root { color-scheme: dark; --bg:#000; --fg:#f5f5f7; --muted:#98989d; --line:#262628; --row:#111113; --link:#6ea8ff; }
   * { box-sizing:border-box; }
   body { margin:0; padding:28px 32px; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   .wrap { max-width:1180px; margin:0 auto; }
@@ -41,9 +40,7 @@
   .title { font-weight:600; } .sub { color:var(--muted); font-size:12px; margin-top:3px; }
   code { font-size:12px; color:var(--muted); white-space:nowrap; }
   .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
-  .blue { background:#e3efff; color:#0a4fa8; } .amber { background:#fff1d6; color:#8a5300; } .green { background:#dcf5e3; color:#16683a; }
-  .grey { background:#ececf0; color:#55555c; } .red { background:#fde2e1; color:#a1201b; } .violet { background:#efe7ff; color:#5b2fb0; }
-  @media (prefers-color-scheme: dark) { .blue{background:#0d2a4d;color:#9cc7ff} .amber{background:#3d2a05;color:#ffcf73} .green{background:#0f3320;color:#8ce0a8} .grey{background:#2c2c2e;color:#b0b0b5} .red{background:#3d1210;color:#ff9a94} .violet{background:#2a1d47;color:#c8b2ff} }
+  .blue{background:#0d2a4d;color:#9cc7ff} .amber{background:#3d2a05;color:#ffcf73} .green{background:#0f3320;color:#8ce0a8} .grey{background:#2c2c2e;color:#b0b0b5} .red{background:#3d1210;color:#ff9a94} .violet{background:#2a1d47;color:#c8b2ff}
   .dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px; background:currentColor; }
   .live .dot { animation:pulse 1.2s ease-in-out infinite; } @keyframes pulse { 50% { opacity:.3 } }
   @media (prefers-reduced-motion: reduce) { .live .dot { animation:none } }
@@ -52,8 +49,7 @@
 
   tr.more td { background:var(--row); padding:14px 16px 16px; }
   .facts { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--muted); margin-bottom:10px; }
-  .gaps { border-left:3px solid #e0a100; padding:6px 12px; margin:0 0 12px; } .gaps .k { font-size:12px; font-weight:600; color:#8a5300; text-transform:uppercase; letter-spacing:.04em; }
-  @media (prefers-color-scheme: dark) { .gaps .k { color:#ffcf73 } }
+  .gaps { border-left:3px solid #e0a100; padding:6px 12px; margin:0 0 12px; } .gaps .k { font-size:12px; font-weight:600; color:#ffcf73; text-transform:uppercase; letter-spacing:.04em; }
   .gaps ul { margin:4px 0 0; padding-left:18px; }
   details.hist { margin-top:4px; border-top:1px solid var(--line); padding-top:8px; }
   details.hist summary { cursor:pointer; font-weight:600; font-size:13px; list-style:none; display:flex; gap:8px; align-items:center; padding:4px 0; }
@@ -143,7 +139,7 @@ function row(t) {
   const live = ['Building', 'Testing'].includes(t.stage) && s !== 'shipped';
   return `<tr class="t ${s === 'shipped' ? 'shipped' : ''}" data-id="${t.id}">
     <td><code>${t.id}</code></td>
-    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#a1201b">no product note</span>'}</div><div class="sub">Next: ${esc(t.next)}</div></td>
+    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note</span>'}</div><div class="sub">Next: ${esc(t.next)}</div></td>
     <td class="hide-sm">${t.owners.map(who).join(', ')}</td>
     <td class="hide-sm"><div class="${live ? 'live' : ''}" style="font-weight:600">${live ? '<span class="dot" style="color:var(--link)"></span>' : ''}${t.stage}</div><div class="steps">${D.stages.map((x, i) => `<i class="${i <= si ? 'd' : ''}" title="${x}"></i>`).join('')}</div></td>
     <td>${pill(s)}<div class="sub">${ago(t.last_activity)}</div></td>
@@ -194,7 +190,7 @@ function render() {
     for (const p of [...tm, ...extra]) {
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
-      h += `<h2>${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#a1201b">${n} need attention</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
+      h += `<h2>${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need attention</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
       h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked. Post your work with a PS ID or #feature / #bug / #improve.</div>`;
     }
   } else {
