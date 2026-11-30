@@ -1,0 +1,262 @@
+{
+  "updated": "2026-11-30T21:00:00+05:30",
+  "mm": "https://mattermost.ps8.in/peakst8/pl/",
+  "stages": ["Requested", "Product note", "Product review", "Tech review", "Assigned", "Building", "Testing", "Shipped"],
+  "workstreams": [
+    { "id": "clubs", "name": "Club onboarding", "kind": "Business objective", "leads": ["arth", "mahiyar", "shoumik"] },
+    { "id": "circle", "name": "peakst8 Circle", "kind": "Business objective", "leads": ["arth", "mahiyar"] },
+    { "id": "passport", "name": "peakst8 passport", "kind": "Business objective", "leads": ["shravan"] },
+    { "id": "gtm", "name": "GTM & community", "kind": "Horizontal", "leads": ["arth", "sagar"] },
+    { "id": "festival", "name": "peakst8 Festival", "kind": "Servicing", "leads": ["hansel", "shoumik"] },
+    { "id": "fp", "name": "Founders Peak", "kind": "Servicing", "leads": ["hansel", "jayanti"] },
+    { "id": "platform", "name": "Platform & infra", "kind": "Horizontal", "leads": ["jithinksunil", "rohitsharma"] }
+  ],
+  "people": {
+    "arth": "Arvind", "shravan": "Shravan", "jithinksunil": "Jithin", "jijin_vj": "Jijin", "hansel": "Hansel",
+    "shoumik": "Shoumik", "rohitsharma": "Rohit", "mahiyar": "Mahiyar", "sagar": "Sagar", "jayanti": "Jayanti",
+    "aishasayed": "Aisha", "anushka": "Anushka", "shreyans": "Shreyans", "goutham": "Goutham"
+  },
+  "tasks": [
+    {
+      "id": "PS-01", "title": "peakst8 passport v1: landing page, packages, booking flow",
+      "type": "feature", "workstream": "passport", "owners": ["shravan", "jithinksunil", "jijin_vj", "hansel"], "reviewers": ["shravan", "arth"],
+      "stage": "Testing", "status": "at-risk", "requested": "2026-11-09", "target": "2026-11-26", "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27",
+      "next": "Close Shravan's ~25-item review list, post test results, publish the backend product note in the repo.",
+      "gaps": [
+        "Feature list shared 19 Nov; build started 24 Nov for a 26 Nov QR launch. Design saw the scope the same day.",
+        "~25 issues found the night before the QR went live; which ones were fixed is not confirmed.",
+        "No test sign-off posted.",
+        "No numbers yet: QR scans, page visits, waitlist sign-ups, Noida bookings.",
+        "Product note for the backend asked on 25 Nov, not published."
+      ],
+      "timeline": [
+        { "date": "2026-11-09", "who": "arth", "text": "P0: passport + selling existing inventory, owned by Shravan.", "link": "s9g89jbkkfyninohu9pf736jec" },
+        { "date": "2026-11-18", "who": "shravan", "text": "2 HYROX Noida packages, brand guidelines, 3-month GTM plan + hypotheses.", "link": "7i76wdxdnjfjjxzfk3jcogt3sr" },
+        { "date": "2026-11-19", "who": "shravan", "text": "Feature list for the create-event (passport) flow shared with Hansel + Jithin.", "link": "i9a3hwy7y3djdjxfbif7gcxyjy" },
+        { "date": "2026-11-19", "who": "sagar", "text": "\"We're cutting it too fine… target Noida HYROX next.\"", "link": "p17szhdkupyc9pe7cyr83dbhby", "flag": "gap" },
+        { "date": "2026-11-24", "who": "shravan", "text": "\"Get the passport piece live today. The poster goes live Thursday!\"", "link": "3z5bgo7k9bbt3d5q6sjm1wkyhw", "flag": "gap" },
+        { "date": "2026-11-24", "who": "hansel", "text": "\"Landing page? This is a website for Passport?\" — scope new to design that day.", "link": "zmn1rgrrqtrbbqcj7bzii9o19o", "flag": "gap" },
+        { "date": "2026-11-25", "who": "arth", "text": "Asked for a product note in the repo for the passport backend.", "link": "hxp8e5fq5frjmxertog9iwxsxr" },
+        { "date": "2026-11-25", "who": "shravan", "text": "Review thread: ~25 issues (mobile hero, form length, DOB 18+, exclusions, FAQs…).", "link": "m4rei44o67dgudo7d1pofnraca", "flag": "gap" },
+        { "date": "2026-11-26", "who": "jithinksunil", "text": "Fixing the passport flow end to end (Jithin + Jijin). QR live at HYROX Gujarat.", "link": "1mjufsy8cjnjfk9ydyuzckh3xa" },
+        { "date": "2026-11-27", "who": "shravan", "text": "Landing sends people to the packages tab. Socials waiting on Shreyans' branding.", "link": "afe7kddz6pr5tkrbpbz5gjqbbr" }
+      ]
+    },
+    {
+      "id": "PS-02", "title": "Passport: multiple currencies, sort races by date, pre-fill for signed-in users",
+      "type": "improvement", "workstream": "passport", "owners": ["jithinksunil", "jijin_vj"], "reviewers": ["shravan"],
+      "stage": "Building", "status": "on-track", "requested": "2026-11-27", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27",
+      "next": "Ship multi-currency; Ironman Amdavad poster still owed to Jithin.",
+      "gaps": ["Ironman Amdavad poster not sent to Jithin."],
+      "timeline": [
+        { "date": "2026-11-27", "who": "shravan", "text": "Sort races by date; pre-fill the form; add currency today.", "link": "q5e3brbcqpb3bpn73oz5g3wx7h" },
+        { "date": "2026-11-27", "who": "jithinksunil", "text": "Focus: November release note, passport product note, multi-currency.", "link": "cgkugw9pt3dmtjgjh3adma9iwo" }
+      ]
+    },
+    {
+      "id": "PS-03", "title": "Festival registration + experience slotting flow",
+      "type": "feature", "workstream": "festival", "owners": ["hansel", "shoumik"], "reviewers": ["arth", "shravan"],
+      "stage": "Shipped", "status": "shipped", "requested": "2026-11-09", "target": "2026-11-27", "shipped": "2026-11-28",
+      "product_note": null, "last_activity": "2026-11-28",
+      "next": "Confirm the fix-list items (what to expect, can't-edit note, Anushka alignment) and post test results.",
+      "gaps": [
+        "Walkthrough slipped 25 → 26 Nov; go-live slipped 26 → 28 Nov.",
+        "Creatives landed at the 5 PM deadline on 27 Nov.",
+        "Test-case sheet shared; no results posted before or after go-live.",
+        "Go-live not announced — Shravan had to ask \"did we go live?\".",
+        "Edit-after-lock contradiction (Shoumik: edit exists; Hansel: not allowed) not confirmed fixed."
+      ],
+      "timeline": [
+        { "date": "2026-11-11", "who": "arth", "text": "\"@hansel to wrap up the design for the peakst8 festival.\"", "link": "r4sgqp4aw7rg9b141r74ou77co" },
+        { "date": "2026-11-24", "who": "arth", "text": "Walkthrough planned for 25 Nov so early access opens 27 Nov.", "link": "cz5o7umukpdmtxdco1io5xxa5h" },
+        { "date": "2026-11-25", "who": "arth", "text": "Walkthrough slipped a day: \"last minute tech glitches\".", "link": "cb45xxoin3dgipuhdxefbii76a", "flag": "gap" },
+        { "date": "2026-11-26", "who": "shoumik", "text": "Live on staging. Posters all look the same colour.", "link": "xdr67nxss3neugj8ksfu5nmxoc", "flag": "gap" },
+        { "date": "2026-11-27", "who": "arth", "text": "\"Slotting piece also needs to be tested\" + test-case sheet.", "link": "3wa79m98epfjxk4wfssntsbjza" },
+        { "date": "2026-11-27", "who": "arth", "text": "Fix list. \"Ideally we should have finished all of this and been ready at 6PM today!\"", "link": "pqngm8yespri3qj4qqkr9zdw7h", "flag": "gap" },
+        { "date": "2026-11-28", "who": "mahiyar", "text": "Live (confirmed only after Shravan asked). Metabase slot dashboard shared.", "link": "nqzz75osr3d4m8zpupg6j1ouih", "flag": "done" }
+      ]
+    },
+    {
+      "id": "PS-04", "title": "Festival: shareable \"I'm in\" Story poster + thank-you screen",
+      "type": "feature", "workstream": "festival", "owners": ["hansel"], "reviewers": ["arth"],
+      "stage": "Building", "status": "at-risk", "requested": "2026-11-27", "target": "2026-11-30", "shipped": null,
+      "product_note": null, "last_activity": "2026-11-29",
+      "next": "Decide the graphic (socials called the current one AI-slop) and ship before 30 Nov.",
+      "gaps": ["Due 30 Nov; design not agreed on 29 Nov."],
+      "timeline": [
+        { "date": "2026-11-29", "who": "hansel", "text": "Proposed the Story poster shown full screen after payment.", "link": "ky8yr9tx4tbhxpc85srfx9k9ja" },
+        { "date": "2026-11-29", "who": "arth", "text": "Feedback from socials: low engagement, looked a tad AI slop.", "link": "p9xdd9xsbtf6uk73era78n6mye", "flag": "gap" }
+      ]
+    },
+    {
+      "id": "PS-05", "title": "Festival confirmation email: activities, slots, venue zone, arrival note",
+      "type": "improvement", "workstream": "festival", "owners": ["shoumik"], "reviewers": ["mahiyar"],
+      "stage": "Requested", "status": "on-track", "requested": "2026-11-26", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-26",
+      "next": "Add venues to the DB, then the email content.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-26", "who": "mahiyar", "text": "Add selected activities, time slots and the arrival note to the email.", "link": "qriaoean6prszeka8raposg4kc" },
+        { "date": "2026-11-26", "who": "shoumik", "text": "Venue zones are in the design; not yet in the DB.", "link": "tpbfysscc78y7jjax8o4iid98w" }
+      ]
+    },
+    {
+      "id": "PS-06", "title": "Festival admin: add/edit/remove images, text, slots and capacity",
+      "type": "improvement", "workstream": "festival", "owners": ["shoumik"], "reviewers": ["arth"],
+      "stage": "Requested", "status": "on-track", "requested": "2026-11-27", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27",
+      "next": "Write the product note.", "gaps": ["No product note."],
+      "timeline": [
+        { "date": "2026-11-27", "who": "arth", "text": "\"Let's productise this whole piece… CRUD across images/text/slots/capacity per slot.\"", "link": "pqngm8yespri3qj4qqkr9zdw7h" }
+      ]
+    },
+    {
+      "id": "PS-07", "title": "Founders Peak: Jayanti's 6 product asks (conversion, Biopeak options, curation, self-serve, dashboard, bulk)",
+      "type": "feature", "workstream": "fp", "owners": ["hansel"], "reviewers": ["jayanti", "arth"],
+      "stage": "Assigned", "status": "stalled", "requested": "2026-10-28", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-26",
+      "next": "Post call notes and a plan per ask in the Founders Peak thread.",
+      "gaps": ["Thread opened 18 Nov; call didn't happen 19 Nov; no plan posted since 20 Nov."],
+      "timeline": [
+        { "date": "2026-11-18", "who": "arth", "text": "Opened the product-asks thread for Hansel + Jayanti.", "link": "ci5tjspiaiyb7qkxzmq89gpasa" },
+        { "date": "2026-11-20", "who": "hansel", "text": "\"Call did not happen. Jayanti will be calling today.\"", "link": "4t39te6wofyppnphd9o6b3ddyo", "flag": "gap" },
+        { "date": "2026-11-26", "who": "jayanti", "text": "Took Hansel through the gaps on a call.", "link": "e7icirk36pbs5b99o18fzr3hoh" }
+      ]
+    },
+    {
+      "id": "PS-08", "title": "Clone event breaks after the custom-URL flow",
+      "type": "bug", "workstream": "fp", "owners": ["shoumik"], "reviewers": ["hansel"],
+      "stage": "Building", "status": "at-risk", "requested": "2026-11-25", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27",
+      "next": "Finish the fix; post the root-cause write-up (asked 27 Nov).",
+      "gaps": ["Root-cause write-up asked 27 Nov, not posted."],
+      "timeline": [
+        { "date": "2026-11-25", "who": "jayanti", "text": "Cloned a session; many things didn't duplicate.", "link": "rub4f1abq7guf8a7j375fh4pxc" },
+        { "date": "2026-11-26", "who": "shoumik", "text": "Backend issues with posters, registration questions, media; fixed some.", "link": "p3geitet3j8dxc98hmiexr7wue" },
+        { "date": "2026-11-27", "who": "arth", "text": "Asked for an RCA: what went wrong, the fix, how it won't recur.", "link": "dgqadw7qjtb1zdn15i8yupd7rh", "flag": "gap" }
+      ]
+    },
+    {
+      "id": "PS-09", "title": "Founders Peak as a featured event (2 upcoming sessions)",
+      "type": "improvement", "workstream": "fp", "owners": ["jithinksunil"], "reviewers": ["hansel"],
+      "stage": "Assigned", "status": "on-track", "requested": "2026-11-27", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27", "next": "Build and confirm in the channel.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-27", "who": "hansel", "text": "Jayanti wants Founders Peak featured; agreed to list 2 upcoming.", "link": "mr556sp74t8c5d3c7fc6txicuo" }
+      ]
+    },
+    {
+      "id": "PS-10", "title": "HTC + Ironman club onboarding: product, first 5 clubs, progress meter",
+      "type": "feature", "workstream": "clubs", "owners": ["shoumik", "mahiyar", "arth"], "reviewers": ["arth", "shravan"],
+      "stage": "Product review", "status": "stalled", "requested": "2026-11-09", "target": null, "shipped": null,
+      "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/", "last_activity": "2026-11-24",
+      "next": "Name the first 5 clubs; decide who builds the HTC spec (Shoumik or Jithin); start the progress meter.",
+      "gaps": ["No update from Shoumik on HTC since 17 Nov.", "First 5 clubs asked 19 Nov — no list.", "Progress meter not started."],
+      "timeline": [
+        { "date": "2026-11-09", "who": "arth", "text": "Plan onboarding HYROX + Ironman clubs with Raghav and Neil.", "link": "e8fooekr4ty4xqjih14bqzziwe" },
+        { "date": "2026-11-17", "who": "arth", "text": "Shoumik to compare prototype vs production for hybrid locations + gyms.", "link": "5r174nbxo7ywt8c1horh7swfsc" },
+        { "date": "2026-11-17", "who": "shoumik", "text": "Shared the gap list + implementation plan (artifact).", "link": "9hd7a58m9ir39j17jespb8rpsy" },
+        { "date": "2026-11-18", "who": "arth", "text": "Product note: onboarding clubs.", "link": "pb74neqcuib3z894upj1gkhfgc" },
+        { "date": "2026-11-19", "who": "arth", "text": "Asked for the first 5 clubs to onboard.", "link": "3m8t63mr1iy6mq8mrkduk3nuoh", "flag": "gap" },
+        { "date": "2026-11-23", "who": "arth", "text": "\"@shoumik did we start working on the artifact?\"", "link": "6aagmnaor783mkbx8ck65msoto", "flag": "gap" },
+        { "date": "2026-11-24", "who": "arth", "text": "HTC onboarding tech spec jam with Shoumik + Jithin.", "link": "5p8cujmi6fnetec45pf8ttzszh" }
+      ]
+    },
+    {
+      "id": "PS-11", "title": "Backend migration: Yoska → unified peakst8 backend",
+      "type": "improvement", "workstream": "platform", "owners": ["rohitsharma"], "reviewers": ["jithinksunil", "shravan", "arth"],
+      "stage": "Product review", "status": "at-risk", "requested": "2026-11-09", "target": "2026-12-31", "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27",
+      "next": "Share the plan with the team, add a dated checklist, start this week.",
+      "gaps": ["Plan artifact (19 Nov) not shared in the channel.", "No checklist (asked 27 Nov).", "Target: everything on the peakst8 backend before January."],
+      "timeline": [
+        { "date": "2026-11-09", "who": "arth", "text": "\"Figure the backend and dashboard migration\" — Jithin + Rohit.", "link": "e8fooekr4ty4xqjih14bqzziwe" },
+        { "date": "2026-11-17", "who": "arth", "text": "Rohit to share a migration flow to a unified backend.", "link": "5r174nbxo7ywt8c1horh7swfsc" },
+        { "date": "2026-11-19", "who": "rohitsharma", "text": "Shared the migration plan artifact by DM.", "link": "tdst6hkb9i8cjja8zj5ssxk3qc" },
+        { "date": "2026-11-27", "who": "rohitsharma", "text": "Bandwidth for migration from the coming week (after HYROX weekend).", "link": "ohd3t1tfhbncxgfcwpms9b349h", "flag": "gap" }
+      ]
+    },
+    {
+      "id": "PS-12", "title": "Club championship page: leaderboard tab broken",
+      "type": "bug", "workstream": "platform", "owners": ["jijin_vj", "shoumik"], "reviewers": ["arth"],
+      "stage": "Building", "status": "at-risk", "requested": "2026-11-27", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-29", "next": "Confirm live.",
+      "gaps": ["\"Have we taken this live?\" (29 Nov) unanswered."],
+      "timeline": [
+        { "date": "2026-11-27", "who": "arth", "text": "peakst8.club/club-championship — leaderboard tab.", "link": "yh1y9xo3m7ntzxdyjw917h5che" },
+        { "date": "2026-11-27", "who": "jijin_vj", "text": "Not migrated from React yet; rebuilding the page.", "link": "hih9rcytdpr5jmg8npw5beqt5y" },
+        { "date": "2026-11-29", "who": "arth", "text": "\"Have we taken this live?\"", "link": "3z9kzd8gzigydjjwy6uwfikiro", "flag": "gap" }
+      ]
+    },
+    {
+      "id": "PS-13", "title": "Cubbon Classic: move from Konfhub to peakst8 ticketing",
+      "type": "feature", "workstream": "clubs", "owners": ["jithinksunil"], "reviewers": ["arth"],
+      "stage": "Building", "status": "on-track", "requested": "2026-11-09", "target": "2026-12-07", "shipped": null,
+      "product_note": "https://github.com/peakst8-Basecamp/product-notes/tree/main/athlete-os-cubbon-classic", "last_activity": "2026-11-24",
+      "next": "Go live first week of December, after Konfhub coupons expire 30 Nov.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-19", "who": "arth", "text": "Onboard Cubbon Classic; seamless handoff from Konfhub.", "link": "3m8t63mr1iy6mq8mrkduk3nuoh" },
+        { "date": "2026-11-24", "who": "jithinksunil", "text": "Custom confirmation emails shipped; migration postponed to first week of Dec.", "link": "xoytcaqwyjghbmyoszof6uqgcc" }
+      ]
+    },
+    {
+      "id": "PS-14", "title": "Embedded ticketing: new organiser-friendly UX",
+      "type": "improvement", "workstream": "platform", "owners": ["jithinksunil"], "reviewers": ["arth"],
+      "stage": "Tech review", "status": "on-track", "requested": "2026-11-23", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27", "next": "Feasibility → build.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-23", "who": "jithinksunil", "text": "Feasibility study; organisers want their own branding and email.", "link": "cw5367cxt3ybzmi1tq4fdazuea" },
+        { "date": "2026-11-27", "who": "arth", "text": "\"Can we pick that up?\"", "link": "185jkgwjhbbtdbt7uddm4iaiee" }
+      ]
+    },
+    {
+      "id": "PS-15", "title": "Apple HealthKit + Google Health Connect integration",
+      "type": "feature", "workstream": "platform", "owners": ["jithinksunil", "arth"], "reviewers": ["shravan"],
+      "stage": "Tech review", "status": "on-track", "requested": "2026-11-27", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27", "next": "Jithin briefs the FTW team; architecture with Arvind.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-27", "who": "arth", "text": "Jithin to share research with FTW; Arvind facilitating the architecture.", "link": "qh74wtjhbt8t7bk4bsb8h87ajw" }
+      ]
+    },
+    {
+      "id": "PS-16", "title": "Commerce: Razorpay integration + backend",
+      "type": "feature", "workstream": "gtm", "owners": ["arth", "jithinksunil"], "reviewers": ["shravan"],
+      "stage": "Requested", "status": "on-track", "requested": "2026-11-26", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-26", "next": "Product note; Dilip parked the business model until after December.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-26", "who": "arth", "text": "Integrate with Razorpay and figure the backend.", "link": "9ywftzpe5fn7xddcn169he1f3o" }
+      ]
+    },
+    {
+      "id": "PS-17", "title": "peakst8 Circle ed. 2 — Winter Arc: Cava × Stride (4–5 Dec)",
+      "type": "feature", "workstream": "circle", "owners": ["mahiyar", "arth"], "reviewers": ["arth"],
+      "stage": "Shipped", "status": "shipped", "requested": "2026-11-23", "target": "2026-11-27", "shipped": "2026-11-27",
+      "product_note": "https://claude.ai/artifact/CZMza7PNf6f9KBYKxRtd3D", "last_activity": "2026-11-27",
+      "next": "Run the event; measure take rate and acquisition.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-27", "who": "arth", "text": "Live and sold out in under 48 hrs: 42 paid + 8 creators.", "link": "dtmixa4q93fs7j83gep1id53bc", "flag": "done" }
+      ]
+    },
+    {
+      "id": "PS-18", "title": "Multi-organiser onboarding (Athlete OS) + help doc",
+      "type": "feature", "workstream": "platform", "owners": ["jithinksunil"], "reviewers": ["shravan"],
+      "stage": "Testing", "status": "at-risk", "requested": "2026-11-11", "target": null, "shipped": null,
+      "product_note": null, "last_activity": "2026-11-19", "next": "End-to-end test; publish the help doc.",
+      "gaps": ["Built 16 Nov; e2e test and go-live date with Shravan not confirmed."],
+      "timeline": [
+        { "date": "2026-11-16", "who": "jithinksunil", "text": "Completed; e2e testing needed so the legacy flow doesn't break.", "link": "a6kcsay1r3deznayxg6ez6fywr" },
+        { "date": "2026-11-19", "who": "arth", "text": "Asked for a help doc like release.ps8.in.", "link": "11gmfhy5iiyrum9ye75iswi4pw" }
+      ]
+    },
+    {
+      "id": "PS-19", "title": "November release note (release.ps8.in)",
+      "type": "improvement", "workstream": "platform", "owners": ["jithinksunil"], "reviewers": ["arth"],
+      "stage": "Building", "status": "at-risk", "requested": "2026-11-24", "target": "2026-11-30", "shipped": null,
+      "product_note": null, "last_activity": "2026-11-27", "next": "Collect from everyone and publish.", "gaps": [],
+      "timeline": [
+        { "date": "2026-11-24", "who": "arth", "text": "Update release.ps8.in for November; get details from everyone.", "link": "iiyjw13aqbdwukm89krgwuh8xc" }
+      ]
+    }
+  ]
+}

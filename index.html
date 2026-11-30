@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>peakst8 Watchlist</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#17171a;--fg2:#55555e;--fg3:#8a8a93;--line:#e6e4df;--accent:#EC4A2B;
+--ok:#1f8a4c;--risk:#c77700;--bad:#c62f2f;--stall:#7a52c7;--ship:#2563eb;--chip:#f0eee9;}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f11;--card:#18181b;--fg:#f2f2f3;--fg2:#b4b4bc;--fg3:#7d7d87;--line:#2a2a2f;--chip:#232328;--ok:#3fbf73;--risk:#f0a43a;--bad:#ef5a5a;--stall:#a785ef;--ship:#6ea0ff}}
+:root[data-theme="dark"]{--bg:#0f0f11;--card:#18181b;--fg:#f2f2f3;--fg2:#b4b4bc;--fg3:#7d7d87;--line:#2a2a2f;--chip:#232328;--ok:#3fbf73;--risk:#f0a43a;--bad:#ef5a5a;--stall:#a785ef;--ship:#6ea0ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}h1 b{color:var(--accent)}.sub{color:var(--fg3);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.kpi .n{font-size:26px;font-weight:700}.kpi .l{color:var(--fg2);font-size:12.5px}.kpi.on{outline:2px solid var(--accent)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 16px}
+.tabs{display:flex;background:var(--chip);border-radius:10px;padding:3px}.tabs button{border:0;background:none;color:var(--fg2);padding:6px 12px;border-radius:8px;font:500 13px Inter;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px #0002}
+select,input{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px Inter}
+input{min-width:180px;flex:1}
+.group{margin:22px 0}.group h2{font-size:15px;margin:0 0 2px;display:flex;gap:8px;align-items:baseline}.group h2 small{color:var(--fg3);font-weight:500}
+.ghead{color:var(--fg3);font-size:12.5px;margin-bottom:8px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
+.trow{display:grid;grid-template-columns:auto 1fr auto;gap:10px 14px;padding:12px 14px;cursor:pointer;align-items:center}
+.id{font:600 12px ui-monospace,monospace;color:var(--fg3)}.title{font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center;font-size:12px;color:var(--fg2)}
+.chip{background:var(--chip);border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:500}
+.t-feature{color:var(--ship)}.t-bug{color:var(--bad)}.t-improvement{color:var(--ok)}
+.st{font-weight:600;font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.s-on-track{color:var(--ok)}.s-at-risk{color:var(--risk)}.s-blocked{color:var(--bad)}.s-stalled{color:var(--stall)}.s-shipped{color:var(--ship)}
+.pipe{display:flex;gap:3px;margin-top:6px}.pipe i{height:5px;flex:1;border-radius:3px;background:var(--line)}.pipe i.d{background:var(--accent)}
+.nn{grid-column:2/4;font-size:12.5px;color:var(--fg2)}.nn b{color:var(--fg)}
+.detail{display:none;border-top:1px solid var(--line);padding:12px 14px 14px;background:color-mix(in srgb,var(--card) 92%,var(--bg))}
+.task.open .detail{display:block}
+.gaps{margin:0 0 10px;padding:10px 12px;border-left:3px solid var(--risk);background:color-mix(in srgb,var(--risk) 9%,transparent);border-radius:6px}
+.gaps b{font-size:12px;color:var(--risk)}.gaps ul{margin:4px 0 0;padding-left:18px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:76px 80px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.tl li.gap{color:var(--risk)}.tl li.done{color:var(--ok)}.tl .d{color:var(--fg3);font-variant-numeric:tabular-nums}.tl a{text-decoration:none;border-bottom:1px dotted}
+.facts{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--fg2);margin-bottom:10px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(140px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--chip);border-radius:10px;padding:8px;min-height:120px}.col h3{font-size:12px;margin:2px 4px 8px;color:var(--fg2)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 8px;margin-bottom:6px;font-size:12px;cursor:pointer}
+.mini .st{font-size:10.5px;padding:0 6px}
+.rules{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:28px;font-size:13px;color:var(--fg2)}
+.rules ol{margin:6px 0 0;padding-left:18px}.rules code{background:var(--chip);padding:0 5px;border-radius:4px}
+@media (max-width:640px){.trow{grid-template-columns:1fr}.trow .st{justify-self:start}.nn{grid-column:auto}.tl li{grid-template-columns:62px 1fr}.tl li .w{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>peakst8 <b>Watchlist</b></h1><div class="sub" id="upd">Loading…</div></div>
+  <div class="sub">Single source of truth for what's being built · updated every weekday 9 PM from Mattermost</div>
+</header>
+<div class="kpis" id="kpis"></div>
+<div class="bar">
+  <div class="tabs" id="tabs"><button data-v="ws" class="on">Workstreams</button><button data-v="people">People</button><button data-v="board">Pipeline</button></div>
+  <select id="ftype"><option value="">All types</option><option value="feature">Features</option><option value="bug">Bugs</option><option value="improvement">Improvements</option></select>
+  <input id="q" placeholder="Search tasks, owners, IDs…">
+</div>
+<div id="out"></div>
+<div class="rules">
+  <b style="color:var(--fg)">How work moves</b>
+  <ol>
+    <li><b>Requested</b> → <b>Product note</b> on GitHub (product-notes repo) → <b>Product review</b> by Arvind or Shravan → <b>Tech review</b> → <b>Assigned</b> to an engineer → <b>Building</b> → <b>Testing</b> (results posted) → <b>Shipped</b> (announced in the channel).</li>
+    <li>Every task is a <code>#feature</code>, <code>#bug</code> or <code>#improve</code>, with an ID like <code>PS-07</code>. Mention the ID in Mattermost and the watchlist links it automatically.</li>
+    <li><b>Stalled</b> = no update for 3+ working days. <b>At risk</b> = past target or a gap flagged. Nothing is shipped until it's tested and announced.</li>
+  </ol>
+</div>
+</div>
+<script>
+let D,view='ws',flt='';const $=s=>document.querySelector(s);
+const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+const wdays=(a,b)=>{let n=0,d=new Date(a.slice(0,10)),e=new Date(b.slice(0,10));while(d<e){d.setDate(d.getDate()+1);const w=d.getDay();if(w&&w<6)n++}return n};
+const fmt=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function status(t){if(t.status==='shipped')return'shipped';if(t.status==='blocked')return'blocked';
+  const idle=wdays(t.last_activity,D.updated);if(t.status==='stalled'||idle>=3)return'stalled';
+  if(t.status==='at-risk'||(t.target&&days(t.target,D.updated)>0))return'at-risk';return'on-track'}
+const SL={'on-track':'On track','at-risk':'At risk','stalled':'Stalled','blocked':'Blocked','shipped':'Shipped'};
+const who=u=>D.people[u]||u;
+function card(t){const s=status(t),si=D.stages.indexOf(t.stage),idle=days(t.last_activity,D.updated);
+ const ws=D.workstreams.find(w=>w.id===t.workstream);
+ return `<div class="task" id="${t.id}"><div class="trow" onclick="this.parentNode.classList.toggle('open')">
+ <span class="id">${t.id}</span><div><div class="title">${esc(t.title)}</div>
+ <div class="meta"><span class="chip t-${t.type}">${t.type==='improvement'?'improve':t.type}</span><span class="chip">${esc(ws?ws.name:'')}</span>
+ <span>👤 ${t.owners.map(who).join(', ')}</span><span>· ${t.stage}</span><span>· ${idle===0?'updated today':`last update ${idle}d ago`}</span>${t.product_note?'':'<span class="chip" style="color:var(--risk)">no product note</span>'}</div>
+ <div class="pipe">${D.stages.map((x,i)=>`<i class="${i<=si?'d':''}" title="${x}"></i>`).join('')}</div></div>
+ <span class="st s-${s}">${SL[s]}</span>
+ <div class="nn"><b>Next:</b> ${esc(t.next)}</div></div>
+ <div class="detail"><div class="facts"><span>Requested ${fmt(t.requested)} (${days(t.requested,t.shipped||D.updated)}d ${t.shipped?'to ship':'open'})</span><span>Target ${fmt(t.target)}</span><span>Shipped ${fmt(t.shipped)}</span><span>Review: ${t.reviewers.map(who).join(', ')}</span>${t.product_note?`<a href="${esc(t.product_note)}" target="_blank">Product note ↗</a>`:''}</div>
+ ${t.gaps&&t.gaps.length?`<div class="gaps"><b>GAPS</b><ul>${t.gaps.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>`:''}
+ <ul class="tl">${[...t.timeline].sort((a,b)=>a.date<b.date?-1:1).map(e=>`<li class="${e.flag||''}"><span class="d">${fmt(e.date)}</span><span class="w">${esc(who(e.who))}</span><span>${e.link?`<a href="${D.mm+e.link}" target="_blank">${esc(e.text)}</a>`:esc(e.text)}</span></li>`).join('')}</ul></div></div>`}
+function list(){const q=$('#q').value.toLowerCase(),ty=$('#ftype').value;
+ return D.tasks.filter(t=>(!ty||t.type===ty)&&(!flt||status(t)===flt||(flt==='nonote'&&!t.product_note&&t.status!=='shipped'))&&(!q||JSON.stringify(t).toLowerCase().includes(q)||t.owners.some(o=>who(o).toLowerCase().includes(q))))}
+function kpis(){const c=s=>D.tasks.filter(t=>status(t)===s).length,open=D.tasks.filter(t=>status(t)!=='shipped').length;
+ const k=[['','In flight',open],['shipped','Shipped',c('shipped')],['at-risk','At risk',c('at-risk')],['stalled','Stalled (3+ working days)',c('stalled')],['blocked','Blocked',c('blocked')],['nonote','No product note',D.tasks.filter(t=>!t.product_note&&t.status!=='shipped').length]];
+ $('#kpis').innerHTML=k.map(([f,l,n])=>`<div class="kpi ${flt===f&&f?'on':''}" data-f="${f}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+ document.querySelectorAll('.kpi').forEach(e=>e.onclick=()=>{flt=flt===e.dataset.f?'':e.dataset.f;render()})}
+function render(){kpis();const L=list();let h='';
+ if(view==='ws'){for(const w of D.workstreams){const ts=L.filter(t=>t.workstream===w.id);if(!ts.length)continue;
+   h+=`<div class="group"><h2>${esc(w.name)} <small>${w.kind} · ${ts.length}</small></h2><div class="ghead">Leads: ${w.leads.map(who).join(', ')}</div>${ts.map(card).join('')}</div>`}}
+ else if(view==='people'){const ppl=[...new Set(L.flatMap(t=>t.owners))].sort((a,b)=>who(a).localeCompare(who(b)));
+   for(const p of ppl){const ts=L.filter(t=>t.owners.includes(p)),open=ts.filter(t=>status(t)!=='shipped');
+   h+=`<div class="group"><h2>${esc(who(p))} <small>${open.length} open · ${ts.length-open.length} shipped</small></h2>${ts.map(card).join('')}</div>`}}
+ else{h=`<div class="board">${D.stages.map(s=>`<div class="col"><h3>${s} · ${L.filter(t=>t.stage===s).length}</h3>${L.filter(t=>t.stage===s).map(t=>{const st=status(t);return`<div class="mini" onclick="go('${t.id}')"><span class="id">${t.id}</span> <span class="st s-${st}">${SL[st]}</span><div>${esc(t.title)}</div><div style="color:var(--fg3)">${t.owners.map(who).join(', ')}</div></div>`}).join('')}</div>`).join('')}</div>`}
+ $('#out').innerHTML=h||'<p class="sub">Nothing matches.</p>'}
+function go(id){view='ws';document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='ws'));render();const e=document.getElementById(id);if(e){e.classList.add('open');e.scrollIntoView({behavior:'smooth',block:'center'})}}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').oninput=render;$('#ftype').onchange=render;
+fetch('data/tasks.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;$('#upd').textContent='Last updated '+new Date(D.updated).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});render();if(location.hash)go(location.hash.slice(1))})
+.catch(()=>{$('#upd').textContent='Could not load data/tasks.json'});
+</script>
+</body>
+</html>
