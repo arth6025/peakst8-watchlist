@@ -1,4 +1,3 @@
-# Move this file to .github/workflows/watchlist.yml (see README, step 2).
 name: watchlist
 
 on:

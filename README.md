@@ -28,8 +28,8 @@ Both run on **GitHub Actions**. No server, no laptop.
 - It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
-- Move `ops/workflows/watchlist.yml` to `.github/workflows/watchlist.yml`, then commit and push.
-  - It lives in `ops/` only because the token that built this couldn't push workflow files.
+- The workflow is at `.github/workflows/watchlist.yml`. It starts running once it's pushed to `main`.
+  - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
 
 ### 3. Create the Mattermost bot
 - Go to System Console → **Integrations → Bot Accounts → Add Bot Account**.
@@ -118,7 +118,7 @@ data/tasks.json          tasks + config: the only file the cron changes
 scripts/collect.mjs      21:00 job: Mattermost → tasks.json
 scripts/nudge.mjs        10:00 job: daily tracker post
 scripts/lib.mjs          shared helpers (API, IST dates, status rules)
-ops/workflows/           GitHub Actions workflow (move to .github/workflows)
+.github/workflows/       GitHub Actions workflow (10:00 nudge, 21:00 collect)
 claude/                  optional: the same jobs as Claude skills, for richer summaries
 ```
 
