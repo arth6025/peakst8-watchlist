@@ -16,10 +16,6 @@
   .hero { display:flex; align-items:center; gap:14px; padding:18px 20px; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; }
   .hero .big { font-size:22px; font-weight:700; } .hero .why { color:var(--muted); }
   .hero .pill { font-size:13px; padding:4px 12px; }
-  .cards { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:22px; }
-  .card { border:1px solid var(--line); border-radius:10px; padding:12px 14px; cursor:pointer; background:none; color:inherit; font:inherit; text-align:left; }
-  .card:hover { background:var(--row); } .card[aria-pressed="true"] { box-shadow:0 0 0 2px var(--link); }
-  .card .k { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; } .card .v { font-size:20px; font-weight:600; margin-top:4px; }
 
   .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:14px; flex-wrap:wrap; }
   .tabs button { font:inherit; font-weight:600; padding:8px 14px; border:0; background:none; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; }
@@ -69,7 +65,7 @@
 
   .empty { color:var(--muted); text-align:center; padding:40px; }
   pre { margin:24px 0 0; padding:12px 14px; border:1px solid var(--line); border-radius:10px; font-size:12px; overflow:auto; color:var(--muted); white-space:pre-wrap; }
-  @media (max-width:720px) { body { padding:18px 16px; } .hero { flex-direction:column; align-items:flex-start; gap:8px; } .hero .big { font-size:18px; } .cards { grid-template-columns:repeat(2, 1fr); gap:8px; } .card { padding:10px; } .card .v { font-size:17px; } .hide-sm { display:none; } th, td { padding:9px 6px; } ol.tl li { grid-template-columns:52px 1fr; } ol.tl .w { display:none; } }
+  @media (max-width:720px) { body { padding:18px 16px; } .hero { flex-direction:column; align-items:flex-start; gap:8px; } .hero .big { font-size:18px; } .hide-sm { display:none; } th, td { padding:9px 6px; } ol.tl li { grid-template-columns:52px 1fr; } ol.tl .w { display:none; } }
 </style>
 </head>
 <body>
@@ -78,7 +74,6 @@
   <div class="meta" id="meta">Loading…</div>
 
   <div class="hero" id="hero"></div>
-  <div class="cards" id="cards"></div>
 
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-v="ws" aria-selected="true">Workstreams</button>
@@ -162,15 +157,11 @@ const table = (ts) => `<table><thead><tr><th>ID</th><th>Task</th><th class="hide
 
 function header() {
   const all = D.tasks, open = all.filter((t) => status(t) !== 'shipped'), att = open.filter(attention);
-  const c = (s) => all.filter((t) => status(t) === s).length;
   $('#meta').textContent = `Platform team · ${(D.team || []).map((x) => x.name).join(', ')} · updated ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
   const worst = att.length ? att.reduce((a, b) => (wdays(a.last_activity, D.updated) >= wdays(b.last_activity, D.updated) ? a : b)) : null;
   $('#hero').innerHTML = att.length
     ? `<span class="pill amber">Needs attention</span><div><div class="big">${att.length} of ${open.length} open tasks are stalled or at risk</div><div class="why">Quietest: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a>, last update ${ago(worst.last_activity)}.</div></div>`
     : `<span class="pill green">All clear</span><div><div class="big">Every open task moved recently</div><div class="why">${open.length} in flight.</div></div>`;
-  const k = [['open', 'In flight', open.length], ['attn', 'Need attention', att.length], ['shipped', 'Shipped', c('shipped')], ['nonote', 'No product note', all.filter((t) => !t.product_note && t.status !== 'shipped').length]];
-  $('#cards').innerHTML = k.map(([f, l, n]) => `<button class="card" data-f="${f}" aria-pressed="${flt === f}"><div class="k">${l}</div><div class="v">${n}</div></button>`).join('');
-  document.querySelectorAll('.card').forEach((b) => (b.onclick = () => { flt = flt === b.dataset.f ? '' : b.dataset.f; render(); }));
   const dot = (ts) => (ts.some((t) => status(t) === 'blocked' || status(t) === 'stalled') ? 'bad' : ts.some((t) => status(t) === 'at-risk') ? 'warn' : 'ok');
   document.querySelectorAll('#tabs button').forEach((b) => { b.querySelector('.tabdot')?.remove(); if (b.dataset.v !== 'board') b.insertAdjacentHTML('beforeend', `<span class="tabdot ${dot(open)}"></span>`); });
 }
