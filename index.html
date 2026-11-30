@@ -112,12 +112,12 @@
 
   <section class="workology" id="workology" aria-label="Workology">
     <div class="eyebrow">Workology · peakst8 platform team</div>
-    <h2 id="wkh">How we <em>work</em> together</h2>
-    <p class="lede">Three habits that keep work visible, help close to hand, and every launch on time.</p>
+    <h2 id="wkh">How we <em>win</em> together</h2>
+    <p class="lede">Small habits, big momentum. When we share openly and back each other up, every launch gets a little easier. 💪</p>
     <div class="rules">
-      <div class="rule" style="--i:0"><div class="n">01</div><h3>Talk in public channels</h3><p>Keep work conversations where the team can see and help. Use DMs only for sensitive or personal matters.</p><div class="tagrow"><span class="chip"># public by default</span><span class="chip">DMs for personal</span></div></div>
-      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Share your day on Mattermost</h3><p>Post what you're working on in the daily thread, tag the PS ID, and say where you could use a hand.</p><div class="tagrow"><span class="chip">Daily thread</span><span class="chip">PS-07: …</span><span class="chip">#feature · #bug · #improve</span></div></div>
-      <div class="rule" style="--i:2"><div class="n">03</div><h3>Enable each other</h3><p>Ask early, help quickly and unblock one another. The channel is how we move faster, together.</p><div class="tagrow"><span class="chip">Ask early</span><span class="chip">Help fast</span><span class="chip">Ship together</span></div></div>
+      <div class="rule" style="--i:0"><div class="n">01</div><h3>Work out loud</h3><p>Share in public channels so everyone can learn, jump in and help. Keep DMs for anything sensitive or personal.</p><div class="tagrow"><span class="chip"># open by default</span><span class="chip">Everyone can help</span></div></div>
+      <div class="rule dark" style="--i:1"><div class="n">02</div><h3>Show your progress, every day</h3><p>Drop a quick update in the daily thread, tag the PS ID, and shout when you'd like a hand. Small wins count too!</p><div class="tagrow"><span class="chip">Daily thread</span><span class="chip">PS-07: …</span><span class="chip">Small wins count 🎉</span></div></div>
+      <div class="rule" style="--i:2"><div class="n">03</div><h3>Lift each other up</h3><p>Ask early, help generously and cheer every ship. We move fastest when we move together.</p><div class="tagrow"><span class="chip">Ask early</span><span class="chip">Help generously</span><span class="chip">Ship together 🚀</span></div></div>
     </div>
     <div class="owners"><span class="owner">Product &amp; design → run it by<b>🛂 Shravan</b></span><span class="owner">GTM &amp; outreach → run it by<b>🧭 Arvind</b></span><span class="owner">Published every day at<b>9 PM</b></span></div>
   </section>
@@ -138,13 +138,13 @@
 
 <pre>How work moves
   Requested → Product note → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
-  Each stage helps us catch issues early, when they are cheaper to fix.
+  Each stage is a chance to catch things early, together.
 
 Keeping it up to date
   Raise new work with #feature, #bug or #improve, and add the task ID to updates: "PS-07: slots added, testing tomorrow."
   A task is shipped once it is live, tested and announced in the channel.
 
-Gaps are listed as questions with a suggested fix, so we can agree the next step together.
+Gaps are written as questions with a suggested fix. They are there to help, never to blame.
 Stalled = no update for 3+ working days · At risk = past its target date or a gap is open · Updated from Mattermost every day at 9 PM</pre>
 </div>
 
@@ -199,7 +199,7 @@ function history(t) {
 function more(t) {
   return `<tr class="more" data-for="${t.id}"><td colspan="5">
     <div class="facts"><span>Requested ${fmt(t.requested)} · ${days(t.requested, t.shipped || D.updated)}d ${t.shipped ? 'to ship' : 'open'}</span><span>Target ${fmt(t.target)}</span><span>Shipped ${fmt(t.shipped)}</span><span>Stage ${t.stage}</span><span>Review: ${t.reviewers.map(who).join(', ')}</span>${t.product_note ? `<a href="${esc(t.product_note)}" target="_blank" rel="noopener">Product note</a>` : ''}</div>
-    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Gaps to close · ${t.gaps.length}</div><ol class="gq">${t.gaps.map((g) => typeof g === 'string' ? `<li><div class="q">${esc(g)}</div></li>` : `<li><div class="q">${esc(g.q)}</div>${g.fix ? `<div class="fix"><b>How we fix it:</b> ${esc(g.fix)}</div>` : ''}</li>`).join('')}</ol></div>` : ''}
+    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Let’s close these together · ${t.gaps.length}</div><ol class="gq">${t.gaps.map((g) => typeof g === 'string' ? `<li><div class="q">${esc(g)}</div></li>` : `<li><div class="q">${esc(g.q)}</div>${g.fix ? `<div class="fix"><b>How we fix it:</b> ${esc(g.fix)}</div>` : ''}</li>`).join('')}</ol></div>` : ''}
     ${history(t)}
   </td></tr>`;
 }
@@ -210,8 +210,8 @@ function header() {
   $('#meta').textContent = `· last read ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
   const worst = att.length ? att.reduce((a, b) => (wdays(a.last_activity, D.updated) >= wdays(b.last_activity, D.updated) ? a : b)) : null;
   $('#hero').innerHTML = att.length
-    ? `<span class="pill amber">Needs attention</span><div><div class="big">${att.length} of ${open.length} open tasks need attention</div><div class="why">Longest without an update: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a> (last update ${fmt(worst.last_activity)}). What’s blocking it, and who can help?</div></div>`
-    : `<span class="pill green">All clear</span><div><div class="big">Every open task has an update in the last 3 working days.</div><div class="why">${open.length} in flight.</div></div>`;
+    ? `<span class="pill amber">Could use a hand</span><div><div class="big">${att.length} of ${open.length} open tasks could use a hand</div><div class="why">Longest since an update: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a> (last update ${fmt(worst.last_activity)}). Let’s check in and see how we can help.</div></div>`
+    : `<span class="pill green">All clear</span><div><div class="big">Every open task moved in the last 3 working days. Great momentum, team! 🙌</div><div class="why">${open.length} in flight.</div></div>`;
   $('#crew').innerHTML = (D.team || []).map((m) => { const o = all.filter((t) => t.owners.includes(m.user) && status(t) !== 'shipped'), n = o.filter(attention).length;
     return `<button class="mate" data-p="${m.user}" title="${esc(m.role)}" aria-pressed="${person === m.user}"><span class="e">${m.emoji || '👤'}</span>${esc(m.name)} <small class="${n ? 'hot' : ''}">${o.length}${n ? ` · ${n}⚠` : ''}</small></button>`; }).join('');
   document.querySelectorAll('.mate').forEach((b) => (b.onclick = () => { person = person === b.dataset.p ? '' : b.dataset.p; setView(person ? 'team' : view); }));
@@ -234,8 +234,8 @@ function render() {
     for (const p of [...tm, ...extra]) { if (person && p !== person) continue;
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
-      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need attention</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
-      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">No tasks tracked yet. Share what you’re working on with a PS ID so it shows up here.</div>`;
+      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} could use a hand</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
+      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked yet. Share what you’re working on with a PS ID and it’ll show up here, so the team can cheer you on.</div>`;
     }
   } else {
     h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}"><code>${t.id}</code> ${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
