@@ -15,42 +15,50 @@
     {
       "user": "arth",
       "name": "Arvind",
-      "role": "Product · club onboarding, Circle, GTM"
+      "role": "Product · club onboarding, Circle, GTM",
+      "emoji": "🧭"
     },
     {
       "user": "shravan",
       "name": "Shravan",
-      "role": "Product · passport"
+      "role": "Product · passport",
+      "emoji": "🛂"
     },
     {
       "user": "hansel",
       "name": "Hansel",
-      "role": "Design · festival, Founders Peak"
+      "role": "Design · festival, Founders Peak",
+      "emoji": "🎨"
     },
     {
       "user": "jithinksunil",
       "name": "Jithin",
-      "role": "Engineering · backend, ticketing, integrations"
+      "role": "Engineering · backend, ticketing, integrations",
+      "emoji": "⚙️"
     },
     {
       "user": "jijin_vj",
       "name": "Jijin",
-      "role": "Engineering · frontend, website"
+      "role": "Engineering · frontend, website",
+      "emoji": "🖥️"
     },
     {
       "user": "shoumik",
       "name": "Shoumik",
-      "role": "Engineering · full stack, HTC onboarding"
+      "role": "Engineering · full stack, HTC onboarding",
+      "emoji": "🔧"
     },
     {
       "user": "mahiyar",
       "name": "Mahiyar",
-      "role": "Ops · club onboarding, Circle, comms"
+      "role": "Ops · club onboarding, Circle, comms",
+      "emoji": "📣"
     },
     {
       "user": "rohitsharma",
       "name": "Rohit",
-      "role": "Backend support (Yoska) · migration"
+      "role": "Backend support (Yoska) · migration",
+      "emoji": "🛠️"
     }
   ],
   "workstreams": [

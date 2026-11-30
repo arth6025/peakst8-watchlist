@@ -10,7 +10,11 @@
   * { box-sizing:border-box; }
   body { margin:0; padding:28px 32px; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
   .wrap { max-width:1180px; margin:0 auto; }
-  h1 { font-size:20px; margin:0 0 4px; } .meta { color:var(--muted); margin-bottom:14px; }
+  h1 { font-size:20px; margin:0 0 4px; } .tagline { color:var(--fg); font-weight:600; margin-right:6px; }
+  .crew { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  .mate { font:inherit; font-size:13px; color:inherit; background:var(--row); border:1px solid var(--line); border-radius:999px; padding:5px 12px 5px 8px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; }
+  .mate:hover { border-color:var(--muted); } .mate[aria-pressed="true"] { border-color:var(--link); }
+  .mate .e { font-size:15px; } .mate small { color:var(--muted); } .mate small.hot { color:#ffcf73; } .meta { color:var(--muted); margin-bottom:14px; }
   a { color:var(--link); text-decoration:none; } a:hover { text-decoration:underline; }
 
   .hero { display:flex; align-items:center; gap:14px; padding:18px 20px; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; }
@@ -71,7 +75,8 @@
 <body>
 <div class="wrap">
   <h1>peakst8 Watchlist</h1>
-  <div class="meta" id="meta">Loading…</div>
+  <div class="meta"><span class="tagline">If it isn’t here, it didn’t ship.</span> <span id="meta">Reading Mattermost so you don’t have to…</span></div>
+  <div class="crew" id="crew"></div>
 
   <div class="hero" id="hero"></div>
 
@@ -84,23 +89,24 @@
     <div class="seg" id="types">
       <button aria-pressed="true" data-t="">All</button><button aria-pressed="false" data-t="feature">Features</button><button aria-pressed="false" data-t="bug">Bugs</button><button aria-pressed="false" data-t="improvement">Improvements</button>
     </div>
-    <div class="seg" id="hist"><button aria-pressed="true" data-h="0">History hidden</button><button aria-pressed="false" data-h="1">Show all work history</button></div>
-    <input id="q" placeholder="Search tasks, people, PS IDs…" aria-label="Search">
+    <div class="seg" id="hist"><button aria-pressed="true" data-h="0">Trails folded</button><button aria-pressed="false" data-h="1">Unfold every trail</button></div>
+    <input id="q" placeholder="Find a task, a person, a PS-…" aria-label="Search">
   </div>
   <div id="out"></div>
 
-<pre>How work moves
-  Requested → Product note (GitHub) → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
+<pre>The road to shipped
+  Requested → Product note → Product review (Arvind / Shravan) → Tech review → Assigned → Building → Testing → Shipped
+  Skipping a stage doesn't make it faster. It makes it a bug later.
 
 Talk so it tracks you
-  #feature / #bug / #improve to raise it · mention the ID in every update ("PS-07: slots added, testing tomorrow")
-  Shipped = live + test results posted + announced in the channel
+  Raise it with #feature, #bug or #improve. Tag the ID in every update: "PS-07: slots in, testing tomorrow."
+  Shipped means live, tested and announced. "It's on staging" is a mood, not a status.
 
-Stalled = no update for 3+ working days · At risk = past target or a gap flagged · Updated every weekday at 9 PM from Mattermost</pre>
+Stalled = quiet for 3+ working days · At risk = past its date or a gap flagged · We read Mattermost at 9 PM, weekdays</pre>
 </div>
 
 <script>
-let D, view = 'ws', type = '', flt = '', histAll = false;
+let D, view = 'ws', type = '', flt = '', histAll = false, person = '';
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = (d) => new Date(String(d).slice(0, 10));
@@ -108,6 +114,7 @@ const days = (a, b) => Math.round((day(b) - day(a)) / 864e5);
 const wdays = (a, b) => { let n = 0; const d = day(a), e = day(b); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) n++; } return n; };
 const fmt = (d) => (d ? day(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—');
 const who = (u) => D.people[u] || u;
+const emo = (u) => { const m = (D.team || []).find((x) => x.user === u); return m && m.emoji ? m.emoji + ' ' : ''; };
 const ago = (d) => { const n = days(d, D.updated); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n}d ago`; };
 
 function status(t) {
@@ -134,7 +141,7 @@ function row(t) {
   const live = ['Building', 'Testing'].includes(t.stage) && s !== 'shipped';
   return `<tr class="t ${s === 'shipped' ? 'shipped' : ''}" data-id="${t.id}">
     <td><code>${t.id}</code></td>
-    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note</span>'}</div><div class="sub">Next: ${esc(t.next)}</div></td>
+    <td><div class="title">${esc(t.title)}</div><div class="sub"><span class="pill ${TYPE[t.type][0]}">${TYPE[t.type][1]}</span> ${esc(ws ? ws.name : '')}${t.product_note ? '' : ' · <span style="color:#ff9a94">no product note (yet)</span>'}</div><div class="sub">Next → ${esc(t.next)}</div></td>
     <td class="hide-sm">${t.owners.map(who).join(', ')}</td>
     <td class="hide-sm"><div class="${live ? 'live' : ''}" style="font-weight:600">${live ? '<span class="dot" style="color:var(--link)"></span>' : ''}${t.stage}</div><div class="steps">${D.stages.map((x, i) => `<i class="${i <= si ? 'd' : ''}" title="${x}"></i>`).join('')}</div></td>
     <td>${pill(s)}<div class="sub">${ago(t.last_activity)}</div></td>
@@ -143,13 +150,13 @@ function row(t) {
 function history(t) {
   const tl = [...t.timeline].sort((a, b) => (a.date < b.date ? -1 : 1)), last = tl[tl.length - 1];
   const g = tl.filter((e) => e.flag === 'gap').length;
-  return `<details class="hist" ${histAll ? 'open' : ''}><summary>Work history <span class="sub">${tl.length} update${tl.length === 1 ? '' : 's'}${g ? ` · ${g} gap${g === 1 ? '' : 's'}` : ''}${last ? ` · latest ${fmt(last.date)}, ${esc(who(last.who))}` : ''}</span></summary>
+  return `<details class="hist" ${histAll ? 'open' : ''}><summary>The paper trail <span class="sub">${tl.length} update${tl.length === 1 ? '' : 's'}${g ? ` · ${g} gap${g === 1 ? '' : 's'}` : ''}${last ? ` · last word ${fmt(last.date)}, ${esc(who(last.who))}` : ''}</span></summary>
     <ol class="tl">${tl.map((e) => `<li class="${e.flag || ''}"><span class="d">${fmt(e.date)}</span><span class="w">${esc(who(e.who))}</span><span>${e.link ? `<a href="${D.mm + e.link}" target="_blank" rel="noopener">${esc(e.text)}</a>` : esc(e.text)}</span></li>`).join('')}</ol></details>`;
 }
 function more(t) {
   return `<tr class="more" data-for="${t.id}"><td colspan="5">
     <div class="facts"><span>Requested ${fmt(t.requested)} · ${days(t.requested, t.shipped || D.updated)}d ${t.shipped ? 'to ship' : 'open'}</span><span>Target ${fmt(t.target)}</span><span>Shipped ${fmt(t.shipped)}</span><span>Stage ${t.stage}</span><span>Review: ${t.reviewers.map(who).join(', ')}</span>${t.product_note ? `<a href="${esc(t.product_note)}" target="_blank" rel="noopener">Product note</a>` : ''}</div>
-    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Gaps</div><ul>${t.gaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
+    ${t.gaps && t.gaps.length ? `<div class="gaps"><div class="k">Where it slipped</div><ul>${t.gaps.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>` : ''}
     ${history(t)}
   </td></tr>`;
 }
@@ -157,11 +164,14 @@ const table = (ts) => `<table><thead><tr><th>ID</th><th>Task</th><th class="hide
 
 function header() {
   const all = D.tasks, open = all.filter((t) => status(t) !== 'shipped'), att = open.filter(attention);
-  $('#meta').textContent = `Platform team · ${(D.team || []).map((x) => x.name).join(', ')} · updated ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
+  $('#meta').textContent = `· last read ${new Date(D.updated).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`;
   const worst = att.length ? att.reduce((a, b) => (wdays(a.last_activity, D.updated) >= wdays(b.last_activity, D.updated) ? a : b)) : null;
   $('#hero').innerHTML = att.length
-    ? `<span class="pill amber">Needs attention</span><div><div class="big">${att.length} of ${open.length} open tasks are stalled or at risk</div><div class="why">Quietest: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a>, last update ${ago(worst.last_activity)}.</div></div>`
-    : `<span class="pill green">All clear</span><div><div class="big">Every open task moved recently</div><div class="why">${open.length} in flight.</div></div>`;
+    ? `<span class="pill amber">Needs a nudge</span><div><div class="big">${att.length} of ${open.length} open tasks have gone quiet or are running late</div><div class="why">Loudest silence: <a href="#${worst.id}">${worst.id} · ${esc(worst.title)}</a>, no word since ${fmt(worst.last_activity)}.</div></div>`
+    : `<span class="pill green">All clear</span><div><div class="big">Everything moved this week. Suspicious, but we’ll take it.</div><div class="why">${open.length} in flight.</div></div>`;
+  $('#crew').innerHTML = (D.team || []).map((m) => { const o = all.filter((t) => t.owners.includes(m.user) && status(t) !== 'shipped'), n = o.filter(attention).length;
+    return `<button class="mate" data-p="${m.user}" title="${esc(m.role)}" aria-pressed="${person === m.user}"><span class="e">${m.emoji || '👤'}</span>${esc(m.name)} <small class="${n ? 'hot' : ''}">${o.length}${n ? ` · ${n}⚠` : ''}</small></button>`; }).join('');
+  document.querySelectorAll('.mate').forEach((b) => (b.onclick = () => { person = person === b.dataset.p ? '' : b.dataset.p; setView(person ? 'team' : view); }));
   const dot = (ts) => (ts.some((t) => status(t) === 'blocked' || status(t) === 'stalled') ? 'bad' : ts.some((t) => status(t) === 'at-risk') ? 'warn' : 'ok');
   document.querySelectorAll('#tabs button').forEach((b) => { b.querySelector('.tabdot')?.remove(); if (b.dataset.v !== 'board') b.insertAdjacentHTML('beforeend', `<span class="tabdot ${dot(open)}"></span>`); });
 }
@@ -178,16 +188,16 @@ function render() {
   } else if (view === 'team') {
     const team = D.team || [], tm = team.map((x) => x.user);
     const extra = [...new Set(L.flatMap((t) => t.owners))].filter((u) => !tm.includes(u));
-    for (const p of [...tm, ...extra]) {
+    for (const p of [...tm, ...extra]) { if (person && p !== person) continue;
       const ts = L.filter((t) => t.owners.includes(p)), open = ts.filter((t) => status(t) !== 'shipped'), n = open.filter(attention).length;
       const role = (team.find((x) => x.user === p) || {}).role || 'Outside the platform team';
-      h += `<h2>${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need attention</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
-      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">Nothing tracked. Post your work with a PS ID or #feature / #bug / #improve.</div>`;
+      h += `<h2>${emo(p)}${esc(who(p))}<span class="count">${open.length} open${n ? ` · <span style="color:#ff9a94">${n} need a nudge</span>` : ''}</span></h2><div class="lead">${esc(role)}</div>`;
+      h += ts.length ? table(ts) : `<div class="empty" style="padding:16px">All quiet. Post your work with a PS ID, or it never happened.</div>`;
     }
   } else {
     h = `<div class="board">${D.stages.map((s) => { const ts = L.filter((t) => t.stage === s); return `<div class="col"><div class="k">${s} · ${ts.length}</div>${ts.map((t) => `<div class="mini" data-go="${t.id}"><code>${t.id}</code> ${pill(status(t))}<div style="margin-top:4px">${esc(t.title)}</div><div class="sub">${t.owners.map(who).join(', ')}</div></div>`).join('')}</div>`; }).join('')}</div>`;
   }
-  $('#out').innerHTML = h || '<div class="empty">Nothing matches.</div>';
+  $('#out').innerHTML = h || '<div class="empty">Nothing here. Fewer words, maybe?</div>';
   document.querySelectorAll('tr.t').forEach((r) => (r.onclick = () => toggle(r.dataset.id)));
   if (histAll) document.querySelectorAll('tr.t').forEach((r) => r.insertAdjacentHTML('afterend', more(D.tasks.find((t) => t.id === r.dataset.id))));
   document.querySelectorAll('[data-go]').forEach((m) => (m.onclick = () => go(m.dataset.go)));
@@ -209,7 +219,7 @@ document.querySelectorAll('#hist button').forEach((b) => (b.onclick = () => { hi
 $('#q').oninput = render;
 window.addEventListener('hashchange', () => location.hash && go(location.hash.slice(1)));
 fetch('data/tasks.json', { cache: 'no-store' }).then((r) => r.json()).then((j) => { D = j; render(); if (location.hash) go(location.hash.slice(1)); })
-  .catch(() => { $('#meta').textContent = 'Could not load data/tasks.json'; });
+  .catch(() => { $('#meta').textContent = 'Couldn’t load the data. Even trackers have off days.'; });
 </script>
 </body>
 </html>
