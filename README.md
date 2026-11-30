@@ -1,7 +1,17 @@
-# 🧠 peakst8 Watchlist
+# 🧠 Internal Scheduler · peakst8 Watchlist
 
-The brain of **#team-platform**. People post their work in Mattermost, and this repo turns it into one page:
-every task, owner, stage, link and gap, so nothing gets lost in the mix.
+**A crawler for #team-platform.** It goes through every message the team posts in the work channels on Mattermost,
+works out which project and task each one belongs to, and keeps the watchlist up to date: every task, owner,
+stage, link and gap, in one place. Nobody updates it by hand.
+
+```
+Mattermost posts ──► crawler (21:00 IST, daily) ──► data/tasks.json ──► watchlist page
+                     daily nudge (10:00 IST) ──► #team-platform: "post your update + link"
+```
+
+- **Always current:** it re-reads everything posted since its last run, so no update is missed, even if a run is skipped.
+- **Links are proof:** PRs, Figma files and docs in a post show up as buttons on the task.
+- **Honest view:** what shipped, what's stuck and who could use a hand, straight from what was actually posted.
 
 | When | Job | What it does |
 |---|---|---|
