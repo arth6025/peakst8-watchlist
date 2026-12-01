@@ -39,7 +39,7 @@ export const EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 export const PHONE_RE = /(?<![\w-])\+?\d(?:[\s-]?\d){9,13}(?![\w-])/g;
 // "₹5,000", "Rs. 2 lakh", "INR 40k": the currency word must stand alone and be followed by a number, so words
 // ending in "rs" ("loaders, others") don't match.
-export const MONEY_RE = /(?:₹\s?|\b(?:rs\.?|inr)\s?)\d[\d,]*(?:\.\d+)?(?:\s?(?:k|l|lakhs?|cr|crores?)\b)?/gi;
+export const MONEY_RE = /(?:₹\s?|\b(?:rs\.?|inr)\s?)\d(?:[\d,]*\d)?(?:\.\d+)?(?:\s?(?:k|l|lakhs?|cr|crores?)\b)?/gi;
 
 // Work links in a message, labelled. Meet/calendar links and signed URLs are never kept.
 export function refsOf(text) {

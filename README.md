@@ -97,7 +97,7 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
    - **Small talk** ("ok", "thanks", …): ignored.
 
    It can't run commands, use the web or edit any other file.
-3. **Check:** `scripts/check.mjs` rejects the edit if settings or the team changed, a task or entry was removed, an entry isn't a fetched post, or a link wasn't in a post. Then it sets `updated` and the thread map. If Claude fails or the edit is rejected, the run fails and commits nothing; `updated` stays put, so the next run reads the same posts again.
+3. **Check:** `scripts/check.mjs` rejects the edit if settings or the team changed, a task or entry was removed, an entry isn't a fetched post, or a link wasn't in a post. An email, phone number or amount left in an entry is masked (`[email]`, `[phone]`, `[amount]`), not rejected. Then it sets `updated` and the thread map. If Claude fails or the edit is rejected, the run fails and commits nothing; `updated` stays put, so the next run reads the same posts again.
 4. **Commit:** `watch: <date> · <n> updates, <n> new, <n> moved`, and the page redeploys.
 
 Claude needs one secret: `ANTHROPIC_API_KEY` (API billing) or `CLAUDE_CODE_OAUTH_TOKEN` (a Claude subscription; create it with `claude setup-token`). Optional variable `CLAUDE_MODEL`, default `claude-opus-5-5`.
