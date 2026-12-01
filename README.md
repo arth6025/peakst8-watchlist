@@ -93,7 +93,7 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
 1. **Fetch:** `scripts/fetch.mjs` reads every new post in the work channels into `inbox/posts.json` (not committed). Amounts, phone numbers, emails, Meet links and signed URLs are removed here, before anything else sees the text.
 2. **Claude updates:** Claude reads each post with [claude/collect-prompt.md](claude/collect-prompt.md), works out what it means, and edits `data/tasks.json`:
    - **About an existing task:** adds it to that task's timeline and updates stage, status, `next` and gaps.
-   - **New work:** adds a new task, owned by the person the post says will do it (or the poster if nobody is named).
+   - **New work:** adds a new task, owned by the team member the post says will do it (or the poster if nobody is named). Only the eight people in `team` are ever owners; the check drops anyone else.
    - **Small talk** ("ok", "thanks", …): ignored.
 
    It can't run commands, use the web or edit any other file.
