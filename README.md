@@ -52,13 +52,12 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
   | Type | Name | Value |
   |---|---|---|
   | Secret | `MM_TOKEN` | the bot token from step 3 |
-  | Secret | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` | lets Claude do the nightly update (without it, the rules-based crawler runs) |
+  | Secret | `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` | lets Claude do the nightly update (required: without it the run fails) |
   | Variable | `MM_URL` | `https://mattermost.ps8.in` |
 
 ### 5. Test it
 - Post a work update in #team-platform (e.g. `Passport #testing: booking flow on staging`).
 - Go to **Actions → watchlist → Run workflow**. A `watch: <date> · … (Claude)` commit appears with the updated `data/tasks.json`.
-- To preview the rules-based crawler without writing anything: `MM_TOKEN=<token> node scripts/collect.mjs --dry`
 
 ### 6. Host the page (team-only)
 - Go to Cloudflare → **Workers & Pages → Create → Pages → Connect to Git** and pick this repo.
@@ -79,33 +78,29 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
 
 | What | How | Example |
 |---|---|---|
-| New work | Start with the project and one of three tags | `Passport #feature: multi-currency checkout` |
+| New work | Say what it is and who's doing it, in plain words | `Passport: need multi-currency checkout, Jithin will take it` |
 | Daily update | Reply in the 🧠 thread: project, done, next, link | `Festival: slots live · next testing · PR: <link>` |
 | Stuck | Start with **Shout:** | `Shout: Passport, stuck on pricing, need Shravan` |
 | Move a stage | Add a stage tag | `#building` `#testing` `#shipped` |
 
-- **Tags:** `#feature` something new · `#bug` something broken · `#improve` make it better
+- **Plain words work:** Claude reads what you mean, so tags are optional. They just make it unambiguous.
+- **Type tags:** `#feature` something new · `#bug` something broken · `#improve` make it better
 - **Stages:** `#requested` → `#note` → `#review` → `#techreview` → `#assigned` → `#building` → `#testing` → `#shipped`
 - **Links count as proof:** GitHub PRs, Figma, Google Docs or Sheets, Notion and Claude artifacts show up as buttons on the task.
 
 ## How `collect` works
 
 1. **Fetch:** `scripts/fetch.mjs` reads every new post in the work channels into `inbox/posts.json` (not committed). Amounts, phone numbers, emails, Meet links and signed URLs are removed here, before anything else sees the text.
-2. **Claude updates:** Claude reads those posts with [claude/collect-prompt.md](claude/collect-prompt.md) and edits `data/tasks.json`: it adds timeline entries, moves stages, writes `next` and gaps, and creates tasks. It can't run commands, use the web or edit any other file.
-3. **Check:** `scripts/check.mjs` rejects the edit if settings or the team changed, a task or entry was removed, an entry isn't a fetched post, or a link wasn't in a post. Then it sets `updated` and the thread map.
-4. **Fallback:** if Claude isn't set up, fails or is rejected, the rules-based `scripts/collect.mjs` below runs instead.
-5. **Commit:** `watch: <date> · <n> updates, <n> new, <n> moved`, and the page redeploys.
+2. **Claude updates:** Claude reads each post with [claude/collect-prompt.md](claude/collect-prompt.md), works out what it means, and edits `data/tasks.json`:
+   - **About an existing task:** adds it to that task's timeline and updates stage, status, `next` and gaps.
+   - **New work:** adds a new task, owned by the team member the post says will do it (or the poster if nobody is named). Only the eight people in `team` are ever owners; the check drops anyone else.
+   - **Small talk** ("ok", "thanks", …): ignored.
+
+   It can't run commands, use the web or edit any other file.
+3. **Check:** `scripts/check.mjs` rejects the edit if settings or the team changed, a task or entry was removed, an entry isn't a fetched post, or a link wasn't in a post. An email, phone number or amount left in an entry is masked (`[email]`, `[phone]`, `[amount]`), not rejected. Then it sets `updated` and the thread map. If Claude fails or the edit is rejected, the run fails and commits nothing; `updated` stays put, so the next run reads the same posts again.
+4. **Commit:** `watch: <date> · <n> updates, <n> new, <n> moved`, and the page redeploys.
 
 Claude needs one secret: `ANTHROPIC_API_KEY` (API billing) or `CLAUDE_CODE_OAUTH_TOKEN` (a Claude subscription; create it with `claude setup-token`). Optional variable `CLAUDE_MODEL`, default `claude-opus-5-5`.
-
-### The rules-based fallback
-
-1. **A reply in a thread** goes to the same task as the thread.
-2. **A post with a type tag and no matching task** becomes a new task: owner = poster, stage Requested.
-3. **A post that names a project** ("Festival: …") goes to the best-matching task in that project, using `keywords`.
-4. **Short chatter** ("ok", "lunch?") and posts that name no project are skipped.
-5. **Shout:** marks the task *At risk* and adds a gap: *What does X need to get unstuck?*
-6. **Cleaned before saving:** amounts, phone numbers and emails are removed. Meet and calendar links and signed URLs are never stored.
 
 ## Change things
 
@@ -123,8 +118,7 @@ data/tasks.json          tasks + config: the only file the cron changes
 scripts/fetch.mjs        21:00 job, step 1: new posts → inbox/posts.json (redacted)
 claude/collect-prompt.md 21:00 job, step 2: Claude's instructions for updating tasks.json
 scripts/check.mjs        21:00 job, step 3: reject a bad edit, stamp `updated`
-scripts/collect.mjs      21:00 fallback: rules-based Mattermost → tasks.json
-scripts/lib.mjs          shared helpers (API, IST dates, redaction, status rules)
+scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
 .github/workflows/       GitHub Actions workflow (21:00 collect)
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```

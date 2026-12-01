@@ -12,6 +12,8 @@ const me = await api.get('/users/me');
 
 const IST = (ms) => new Date(ms).toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).slice(0, 16);
 const posts = [], seen = new Set(), skipped = [];
+// Posts already on a task, so moving `updated` back (or a post at the edge of a run) never records one twice.
+const recorded = new Set(d.tasks.flatMap((t) => (t.timeline || []).map((e) => e.link)));
 const roots = new Map(); // root post id → short text, for replies whose thread started before `since`
 
 for (const ch of cfg.channels) {
@@ -20,7 +22,9 @@ for (const ch of cfg.channels) {
   catch (e) { skipped.push(ch.name); console.warn(`skip ${ch.name}: ${e.message} (is the bot in this channel?)`); continue; }
   for (const id of res.order) {
     const p = res.posts[id];
-    if (p.type || !p.message?.trim() || p.user_id === me.id || p.create_at <= since || seen.has(p.id)) continue;
+    // Posts made after this run started are left for the next run (it starts reading at `until` = startedAt).
+    if (p.type || !p.message?.trim() || p.user_id === me.id || p.create_at <= since || p.create_at > startedAt
+      || seen.has(p.id) || recorded.has(p.id)) continue;
     seen.add(p.id);
     posts.push({
       id: p.id,

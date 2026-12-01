@@ -1,6 +1,6 @@
 // 9 PM job, step 3: check Claude's edit of data/tasks.json against the last committed version and the fetched
 // posts, then stamp `updated` and the thread map. Exits 1 (and changes nothing) if the edit breaks a rule, so the
-// workflow can fall back to the rules-based collect.mjs. Usage: node scripts/check.mjs
+// workflow fails without committing. Usage: node scripts/check.mjs
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load, save, EMAIL_RE, PHONE_RE, MONEY_RE } from './lib.mjs';
@@ -37,7 +37,10 @@ for (const t of before.tasks) {
 const STAGES = new Set(d.stages), WS = new Set(d.workstreams.map((w) => w.id));
 const STATUS = new Set(['on-track', 'at-risk', 'stalled', 'blocked', 'shipped']), TYPES = new Set(['feature', 'improvement', 'bug']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const ids = new Set(), added = [];
+const ids = new Set(), added = [], maskedEntries = [], fixes = [];
+const TEAM = new Set(d.team.map((m) => m.user)); // the only people a task can be owned by
+const MASKS = [[EMAIL_RE, '[email]'], [PHONE_RE, '[phone]'], [MONEY_RE, '[amount]']];
+const mask = (text) => MASKS.reduce((t, [re, label]) => (re.lastIndex = 0, t.replace(re, label)), text);
 for (const t of d.tasks) {
   const at = t.id || '(no id)';
   if (!/^PS-\d+$/.test(t.id || '') || ids.has(t.id)) err(`${at}: id missing, malformed or duplicated`);
@@ -45,7 +48,12 @@ for (const t of d.tasks) {
   if (!t.title || typeof t.title !== 'string') err(`${at}: no title`);
   if (!TYPES.has(t.type)) err(`${at}: type "${t.type}"`);
   if (!WS.has(t.workstream)) err(`${at}: workstream "${t.workstream}"`);
-  if (!Array.isArray(t.owners) || !t.owners.length) err(`${at}: no owners`);
+  // Owners are team members only: anyone else is dropped, not rejected. A task left with no team owner fails.
+  if (Array.isArray(t.owners)) {
+    const keep = [...new Set(t.owners.filter((o) => TEAM.has(o)))];
+    if (keep.length !== t.owners.length) { fixes.push(`${at}: owners ${t.owners.join(',')} → ${keep.join(',') || 'none'}`); t.owners = keep; }
+  }
+  if (!Array.isArray(t.owners) || !t.owners.length) err(`${at}: no owner from the team`);
   if (!STAGES.has(t.stage)) err(`${at}: stage "${t.stage}"`);
   if (!STATUS.has(t.status)) err(`${at}: status "${t.status}"`);
   if (!Array.isArray(t.timeline) || !Array.isArray(t.gaps || [])) err(`${at}: timeline/gaps must be lists`);
@@ -59,9 +67,12 @@ for (const t of d.tasks) {
     fresh.add(e.link); added.push(e.link);
     if (!posts.has(e.link)) err(`${at}: entry ${e.link} is not one of the fetched posts`);
     if (!DATE.test(e.date || '')) err(`${at}: entry ${e.link} date "${e.date}"`);
-    const text = String(e.text || '');
-    if (!text || text.length > 200) err(`${at}: entry ${e.link} text is empty or over 200 chars`);
-    if ([EMAIL_RE, PHONE_RE, MONEY_RE].some((re) => (re.lastIndex = 0, re.test(text)))) err(`${at}: entry ${e.link} keeps an email, phone or amount`);
+    let text = String(e.text || '').trim();
+    if (!text) err(`${at}: entry ${e.link} text is empty`);
+    if (text.length > 200) { text = e.text = text.slice(0, 199).trimEnd() + '…'; fixes.push(`${at}: entry ${e.link} trimmed to 200 chars`); }
+    // An email, phone number or amount is masked, not rejected: the rest of the entry is still worth keeping.
+    const masked = mask(text);
+    if (masked !== text) { e.text = masked; maskedEntries.push(`${at} ${e.link}`); }
   }
   const urls = [...(t.links || []), ...(t.timeline || []).flatMap((e) => e.refs || [])].map((r) => r.url);
   if (t.product_note) urls.push(t.product_note);
@@ -82,6 +93,8 @@ save(d);
 const created = d.tasks.filter((t) => !before.tasks.some((o) => o.id === t.id)).map((t) => `${t.id} ${t.title}`);
 const moved = d.tasks.flatMap((t) => { const o = before.tasks.find((x) => x.id === t.id); return o && o.stage !== t.stage ? [`${t.id}: ${o.stage} → ${t.stage}`] : []; });
 console.log(`check: ok · ${added.length} updates, ${created.length} new, ${moved.length} moved`);
+if (maskedEntries.length) console.log(`check: masked an email, phone or amount in ${maskedEntries.join(', ')}`);
+for (const f of fixes) console.log(`check: fixed ${f}`);
 fs.writeFileSync(new URL('../inbox/commit.txt', import.meta.url),
   `${added.length} updates, ${created.length} new, ${moved.length} moved (Claude)\n\n` +
   [...created.map((c) => 'new  ' + c), ...moved.map((m) => 'move ' + m)].join('\n') + '\n');

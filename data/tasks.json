@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-11-30T21:18:41+05:30",
+  "updated": "2026-12-01T11:16:09+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -250,7 +250,9 @@
     "anushka": "Anushka",
     "shreyans": "Shreyans",
     "goutham": "Goutham",
-    "ftw": "FTW team (Harsha)"
+    "ftw": "FTW team (Harsha)",
+    "raghav": "Raghav",
+    "krishna": "Krishna"
   },
   "tasks": [
     {
@@ -571,18 +573,16 @@
         "shoumik"
       ],
       "reviewers": [
-        "arth",
-        "mahiyar",
-        "shravan"
+        "mahiyar"
       ],
-      "stage": "Product review",
+      "stage": "Requested",
       "status": "on-track",
       "requested": "2026-11-26",
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-30",
-      "next": "Shoumik sends the festival confirmation email through Brevo (no event-level template build); venues still to go in the DB.",
+      "last_activity": "2026-11-26",
+      "next": "Add venues to the DB, then the email content.",
       "gaps": [],
       "timeline": [
         {
@@ -596,50 +596,11 @@
           "who": "shoumik",
           "text": "Venue zones are in the design; not yet in the DB.",
           "link": "tpbfysscc78y7jjax8o4iid98w"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "jithinksunil",
-          "text": "Opened a thread: custom email templates are club-level today and apply to all the club's events.",
-          "link": "dfnww5qi5t8fpkagjph646s8bh"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "jithinksunil",
-          "text": "Should we extend custom templates to event level? Asked Arvind and Shravan.",
-          "link": "tkdq644mbif9xrfzhkahgw1cpw"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shoumik",
-          "text": "Event-level templates are needed for the peakst8 festival and Founders Peak emails.",
-          "link": "atpc1ypgxpnebmpz3xqizrzeby"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "arth",
-          "text": "Internal events are done with Brevo, that's fine. Any external requests?",
-          "link": "tfu8qqkn9fyh3y7tn1yi5mzo8w"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shoumik",
-          "text": "No external request yet.",
-          "link": "5dkpdcagwpb78rdj6jmnp97y7e"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shravan",
-          "text": "Decision: give access to Brevo instead of building event-level templates.",
-          "link": "oyhs5bbc8jbzpf65riz148qzky",
-          "flag": "done"
         }
       ],
       "keywords": [
-        "brevo",
-        "confirmation",
         "email",
-        "template",
+        "confirmation",
         "venue"
       ]
     },
@@ -695,13 +656,19 @@
         "arth"
       ],
       "stage": "Assigned",
-      "status": "at-risk",
+      "status": "on-track",
       "requested": "2026-10-28",
       "target": null,
       "shipped": null,
       "product_note": null,
       "last_activity": "2026-11-30",
-      "next": "Post call notes and a plan per ask in the Founders Peak thread.",
+      "next": "Raghav structures a sponsor deliverables sheet after attending a session; Hansel posts a plan per ask.",
+      "links": [
+        {
+          "label": "Link",
+          "url": "https://www.instagram.com/p/DgXcai3E1JX/?jplx=NWdyZnF0YW13cjYz"
+        }
+      ],
       "gaps": [
         {
           "q": "What came out of the 26 Nov call with Jayanti, and what's the plan for each of her six asks?",
@@ -730,9 +697,81 @@
         },
         {
           "date": "2026-11-30",
+          "who": "raghav",
+          "text": "Pitched founders' network access and brand integration; will structure a sponsor deliverables sheet after attending a session.",
+          "link": "f14abuiog7n73qgc7eyj6srmnh"
+        },
+        {
+          "date": "2026-11-30",
           "who": "jayanti",
-          "text": "Biopeak session recap: 17 paid tickets + 1 sponsor, 22 founders, 58 therapies in 3h; Biopeak keen on a regular association.",
+          "text": "Biopeak session went really well; sharing updates in the thread.",
           "link": "hug9739nxif78gd1pkyd51iiae"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Keeping the main sponsor happy is key: Biopeak's largest group yet, 58 therapies in 3 hours.",
+          "link": "p7yeh1zbwpf8tyhzazhonhz9oy"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Biopeak is keen to associate with us on a regular basis.",
+          "link": "bnhd7bgxztrx8b318r7hua4q4a"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Higher session pricing filtered the crowd; attendees were potential Biopeak customers.",
+          "link": "de1z7mxn9bgt9pjfy15kp6r1mh"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Shiva spoke on the therapies and food science, briefed so it didn't feel like a Biopeak plug.",
+          "link": "y97ak8se97nhfre5uqawkhix3a"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Biopeak's kitchen handled a group of 22 for the first time; food was well received.",
+          "link": "j6scpsk71jnf8eq8fu1j3bpkgc"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Founder side exceeded expectations: balanced 50:50 women:men mix from varied backgrounds.",
+          "link": "xibmfz37ebghfnmjjn35anbsqe"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Shared an attendee's LinkedIn post about the session.",
+          "link": "91rj5ou8zffjpjahdcni6x657w",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://www.linkedin.com/posts/devi-mani_yesterday-my-body-recalibrated-a-narrative-ugcPost-7533066949887651840-QkEE/?highlightedUpdateUrn=urn%3Ali%3Aactivity%3A7533066953083478016&highlightedUpdateType=SOCIAL_SHARE&origin=SOCIAL_SHARE&utm_source=share&utm_medium=member_desktop&rcm=ACoAAAHNoB4BlqOpGnsPeW2qZBLW3Q2ex86rxPY"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Shared an attendee's Instagram post about the session.",
+          "link": "pxowrhrgsjg1zdkro6xn1zey6c",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://www.instagram.com/p/DgXcai3E1JX/?jplx=NWdyZnF0YW13cjYz"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jayanti",
+          "text": "Good experiences bring people back to our other IPs: peakst8 Festival, Founders Peak retreats.",
+          "link": "poiwa14d3p8a9p4s9ysdrqkw5y"
         }
       ],
       "keywords": [
@@ -1000,7 +1039,13 @@
       "shipped": "2026-11-30",
       "product_note": null,
       "last_activity": "2026-11-30",
-      "next": "Jijin adds skeleton loaders in place of the Loading text.",
+      "next": "Jijin adds skeleton loaders in place of the \"Loading...\" text.",
+      "links": [
+        {
+          "label": "Link",
+          "url": "https://app.peakst8.club/club-championship/leaderboard"
+        }
+      ],
       "gaps": [],
       "timeline": [
         {
@@ -1024,45 +1069,45 @@
         },
         {
           "date": "2026-11-30",
+          "who": "jijin_vj",
+          "text": "Proposed DB tables for championship race scores and standings; asked Shoumik how data was added before.",
+          "link": "ua1imfwed3da5nq6yh6fotproy"
+        },
+        {
+          "date": "2026-11-30",
           "who": "shoumik",
-          "text": "Daily update: migrate the Club Championship data today.",
+          "text": "Daily update: migrating Club Championship data; also designing Training Discovery.",
           "link": "gzadopf4aj8e5beegny8boawea"
         },
         {
           "date": "2026-11-30",
           "who": "jijin_vj",
-          "text": "Shared the planned DB tables for Club Championship; asked Shoumik how data was added before.",
-          "link": "ua1imfwed3da5nq6yh6fotproy"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "jijin_vj",
-          "text": "Leaderboard is live at app.peakst8.club/club-championship/leaderboard.",
+          "text": "Club Championship leaderboard is live.",
           "link": "w16exikbi7n15es4ebrujgyywh",
-          "flag": "done",
           "refs": [
             {
-              "label": "Live page",
+              "label": "Link",
               "url": "https://app.peakst8.club/club-championship/leaderboard"
             }
-          ]
+          ],
+          "flag": "done"
         },
         {
           "date": "2026-11-30",
           "who": "shoumik",
-          "text": "Asked for skeleton loaders instead of the \"Loading...\" text; Jijin will add them.",
+          "text": "Asked Jijin to add skeleton loaders instead of the \"Loading...\" text.",
           "link": "e7pgxj14iirwdkj8wc8eyk3r7a"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jijin_vj",
+          "text": "Will add skeleton loaders.",
+          "link": "gpeet5zy8b8hjr665bd9mqrduy"
         }
       ],
       "keywords": [
         "championship",
         "leaderboard"
-      ],
-      "links": [
-        {
-          "label": "Live page",
-          "url": "https://app.peakst8.club/club-championship/leaderboard"
-        }
       ]
     },
     {
@@ -1365,97 +1410,11 @@
     },
     {
       "id": "PS-20",
-      "title": "Training Discovery: athletes find recurring sessions, camps and programs by HTCs, gyms and clubs",
-      "type": "feature",
-      "workstream": "clubs",
-      "owners": [
-        "shoumik"
-      ],
-      "reviewers": [
-        "arth",
-        "shravan",
-        "hansel"
-      ],
-      "stage": "Requested",
-      "status": "at-risk",
-      "requested": "2026-11-30",
-      "target": null,
-      "shipped": null,
-      "product_note": null,
-      "last_activity": "2026-11-30",
-      "next": "Arvind shares his view in the thread; Shoumik writes the context (what this is part of) and a product note.",
-      "gaps": [
-        {
-          "q": "What is Training Discovery part of, and is it a priority now?",
-          "fix": "Arvind shares his view in the thread, as Shravan asked; Shoumik adds a short context note on where it fits (HTC onboarding or a new line)."
-        },
-        {
-          "q": "Is there a product note for this?",
-          "fix": "Shoumik drafts one in the product-notes repo."
-        }
-      ],
-      "links": [
-        {
-          "label": "Prototype",
-          "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#play-15dd8cd198dd"
-        }
-      ],
-      "timeline": [
-        {
-          "date": "2026-11-30",
-          "who": "shoumik",
-          "text": "Opened a Training Discovery thread and shared a prototype; asked Hansel, Arvind and Shravan for thoughts.",
-          "link": "uaxyx3z3b7gficc6wmewdc41my",
-          "refs": [
-            {
-              "label": "Prototype",
-              "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#play-15dd8cd198dd"
-            }
-          ]
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shravan",
-          "text": "\"What is this even?\"",
-          "link": "fosaidkwz3n5zyxa3iy7wczqrh",
-          "flag": "gap"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "arth",
-          "text": "Asked Shoumik for context: it's part of what?",
-          "link": "x9gccx7ndjguukfqp39sg6h4bo"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shoumik",
-          "text": "Athletes discover recurring training sessions, camps and programs by HTCs, gyms and clubs in their city.",
-          "link": "xsuarnfyfff3ffcrs7ipjyrzbe"
-        },
-        {
-          "date": "2026-11-30",
-          "who": "shravan",
-          "text": "\"Half cooked to even comment\"; left it to Arvind to share his views.",
-          "link": "fta67tpkn3n1dgwqbfjn68ynxr",
-          "flag": "gap"
-        }
-      ],
-      "keywords": [
-        "training discovery",
-        "sessions",
-        "camps",
-        "programs",
-        "htc"
-      ]
-    },
-    {
-      "id": "PS-21",
-      "title": "Email deliverability: peakst8 mail landing in spam (partnerships, tech, finance, Mattermost)",
-      "type": "bug",
+      "title": "Custom email templates at event level (not just club level)",
+      "type": "improvement",
       "workstream": "platform",
       "owners": [
-        "jithinksunil",
-        "arth"
+        "jithinksunil"
       ],
       "reviewers": [
         "shravan"
@@ -1466,25 +1425,278 @@
       "target": null,
       "shipped": null,
       "product_note": null,
+      "last_activity": "2026-12-01",
+      "next": "Parked in backlog until an external request comes in; Jithin revisits then (Brevo covers internal events).",
+      "keywords": [
+        "custom email",
+        "email template",
+        "event level",
+        "brevo"
+      ],
+      "links": [],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jithin drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-30",
+          "who": "jithinksunil",
+          "text": "Opened a thread on extending the custom email template functionality.",
+          "link": "dfnww5qi5t8fpkagjph646s8bh"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jithinksunil",
+          "text": "Custom templates work at club level today, so they apply to all of a club's events.",
+          "link": "4u6hoafgi3dsddkibieh6qg3ee"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "jithinksunil",
+          "text": "Asked Arvind and Shravan whether to extend templates to event level, as Shoumik requested.",
+          "link": "tkdq644mbif9xrfzhkahgw1cpw"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shoumik",
+          "text": "The event-level need came from peakst8 Festival and Founders Peak.",
+          "link": "atpc1ypgxpnebmpz3xqizrzeby"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "arth",
+          "text": "Internal events already use Brevo; asked whether there are any external requests.",
+          "link": "tfu8qqkn9fyh3y7tn1yi5mzo8w"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shoumik",
+          "text": "No external request yet.",
+          "link": "5dkpdcagwpb78rdj6jmnp97y7e"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shravan",
+          "text": "Suggests giving access to Brevo instead of building this in-house.",
+          "link": "oyhs5bbc8jbzpf65riz148qzky"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "Suggests parking this in the backlog until there is a request.",
+          "link": "xsmrq6ubg3g7xqeo8jbc1zpkfe"
+        }
+      ]
+    },
+    {
+      "id": "PS-21",
+      "title": "Training Discovery: find recurring sessions, camps and programs from HTCs, gyms and clubs nearby",
+      "type": "feature",
+      "workstream": "clubs",
+      "owners": [
+        "shoumik"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Requested",
+      "status": "on-track",
+      "requested": "2026-11-30",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
       "last_activity": "2026-11-30",
-      "next": "Jithin checks the sending domains (SPF, DKIM, DMARC, reputation) and posts a plan; Arvind confirms priority.",
-      "gaps": [],
+      "next": "Arvind shares views on the prototype; Shoumik writes up scope and context in a product note.",
+      "keywords": [
+        "training discovery",
+        "training sessions",
+        "camps",
+        "programs"
+      ],
+      "links": [
+        {
+          "label": "Artifact",
+          "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#play-15dd8cd198dd"
+        }
+      ],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Shoumik drafts one in the product-notes repo."
+        },
+        {
+          "q": "What is the scope of Training Discovery and how does it fit the club onboarding plan?",
+          "fix": "Shoumik adds the context and scope to the product note; Arvind shares his views in the thread."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-11-30",
+          "who": "shoumik",
+          "text": "Started a thread for Training Discovery.",
+          "link": "ko9wbgdmkpbx7xx851aooz4eba"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shoumik",
+          "text": "Shared a Training Discovery prototype; asked Hansel, Arvind and Shravan for thoughts.",
+          "link": "uaxyx3z3b7gficc6wmewdc41my",
+          "refs": [
+            {
+              "label": "Artifact",
+              "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#play-15dd8cd198dd"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shravan",
+          "text": "Asked what the prototype is.",
+          "link": "fosaidkwz3n5zyxa3iy7wczqrh"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "arth",
+          "text": "Asked Shoumik for context: what is this part of?",
+          "link": "x9gccx7ndjguukfqp39sg6h4bo"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shoumik",
+          "text": "Athletes discover recurring sessions, camps and programs by HTCs, plus gyms and training clubs nearby.",
+          "link": "xsuarnfyfff3ffcrs7ipjyrzbe"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "shravan",
+          "text": "Too early to comment; Arvind to share his views.",
+          "link": "fta67tpkn3n1dgwqbfjn68ynxr",
+          "flag": "gap"
+        }
+      ]
+    },
+    {
+      "id": "PS-22",
+      "title": "Email deliverability: team emails landing in spam, fix domain reputation",
+      "type": "bug",
+      "workstream": "platform",
+      "owners": [
+        "jithinksunil"
+      ],
+      "reviewers": [
+        "shravan"
+      ],
+      "stage": "Assigned",
+      "status": "on-track",
+      "requested": "2026-11-30",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-01",
+      "next": "Jithin connects the domain to Gmail Postmaster Tools and fixes deliverability today.",
+      "keywords": [
+        "spam",
+        "deliverability",
+        "domain reputation",
+        "postmaster"
+      ],
+      "links": [
+        {
+          "label": "Link",
+          "url": "https://www.gmail.com/postmaster/"
+        }
+      ],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jithin drafts one in the product-notes repo."
+        }
+      ],
       "timeline": [
         {
           "date": "2026-11-30",
           "who": "shravan",
-          "text": "Many of our emails land in spam (partnerships, tech, finance, Mattermost). Prioritise domain reputation and deliverability.",
+          "text": "Many emails (partnerships, tech, finance, Mattermost) land in spam; prioritise domain reputation and deliverability.",
           "link": "pgdgshptr7yuu8pjekjdbiugbc"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "Asked Jithin to connect our domain to Gmail Postmaster Tools.",
+          "link": "jkpd6ry3hirpzn39n6p68y4m9w",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://www.gmail.com/postmaster/"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Will fix this today.",
+          "link": "qxss6g331fnc9chda3m3ccpoph"
+        }
+      ]
+    },
+    {
+      "id": "PS-23",
+      "title": "RMZ: send detailed partnership options (No Parking, Training Ground)",
+      "type": "feature",
+      "workstream": "gtm",
+      "owners": [
+        "shravan"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Requested",
+      "status": "on-track",
+      "requested": "2026-11-30",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-11-30",
+      "next": "Krishna reviews the options and they go to RMZ first thing on 1 Dec (Shravan to confirm).",
+      "keywords": [
+        "rmz",
+        "no parking",
+        "training ground",
+        "options"
+      ],
+      "links": [],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Shravan drafts one in the product-notes repo."
         }
       ],
-      "keywords": [
-        "email",
-        "spam",
-        "deliverability",
-        "domain reputation",
-        "dmarc"
+      "timeline": [
+        {
+          "date": "2026-11-30",
+          "who": "shravan",
+          "text": "Asked Krishna to review the RMZ options; send to RMZ first thing tomorrow.",
+          "link": "h47gj7q4738w8m8migsb8gx1ec"
+        },
+        {
+          "date": "2026-11-30",
+          "who": "krishna",
+          "text": "Agreed to review the options.",
+          "link": "f64g8gexrtd3xjht9racyzjahr"
+        }
       ]
     }
   ],
-  "threads": {}
+  "threads": {
+    "cbxrifpcdt887ge6owgo6nttsw": "PS-07",
+    "pp95htanbtgh7cp3wqp96nnutc": "PS-12",
+    "e9o56y313tdrm81zioyurmxi4e": "PS-12",
+    "dfnww5qi5t8fpkagjph646s8bh": "PS-20",
+    "ko9wbgdmkpbx7xx851aooz4eba": "PS-21",
+    "pgdgshptr7yuu8pjekjdbiugbc": "PS-22",
+    "j5m5tkftmffkmfosme6oxneosh": "PS-23"
+  }
 }
