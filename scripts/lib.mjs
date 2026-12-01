@@ -34,8 +34,12 @@ export const nowIso = (ms = Date.now()) => new Date(ms).toLocaleString('sv-SE', 
 export const URL_RE = /https?:\/\/[^\s)>\]]+/g;
 const NEVER_KEEP = (url) => /meet\.google|zoom\.us|calendar\./.test(url) || /[?&](sig|token|X-Amz)/i.test(url);
 export const EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.]+/g;
-export const PHONE_RE = /(\+?\d[\d\s-]{8,}\d)/g;
-export const MONEY_RE = /(₹|rs\.?|inr)\s?[\d,.]+\s?(k|l|lakh|cr)?/gi;
+// 10–14 digits with at most one space or dash between them ("+91 98765 43210"), standing alone: not dates
+// ("2026-11-29") or times, which have fewer digits per run.
+export const PHONE_RE = /(?<![\w-])\+?\d(?:[\s-]?\d){9,13}(?![\w-])/g;
+// "₹5,000", "Rs. 2 lakh", "INR 40k": the currency word must stand alone and be followed by a number, so words
+// ending in "rs" ("loaders, others") don't match.
+export const MONEY_RE = /(?:₹\s?|\b(?:rs\.?|inr)\s?)\d[\d,]*(?:\.\d+)?(?:\s?(?:k|l|lakhs?|cr|crores?)\b)?/gi;
 
 // Work links in a message, labelled. Meet/calendar links and signed URLs are never kept.
 export function refsOf(text) {
