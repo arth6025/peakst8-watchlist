@@ -1,6 +1,6 @@
 // 9 PM job, step 3: check Claude's edit of data/tasks.json against the last committed version and the fetched
 // posts, then stamp `updated` and the thread map. Exits 1 (and changes nothing) if the edit breaks a rule, so the
-// workflow can fall back to the rules-based collect.mjs. Usage: node scripts/check.mjs
+// workflow fails without committing. Usage: node scripts/check.mjs
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { load, save, EMAIL_RE, PHONE_RE, MONEY_RE } from './lib.mjs';

@@ -26,17 +26,11 @@ export function mm(cfg) {
   };
 }
 
-// IST dates ("2026-12-01") and labels ("Tue 1 Dec")
+// IST timestamp ("2026-12-01T21:00:00+05:30")
 const IST = 'Asia/Kolkata';
-export const istDate = (ms = Date.now()) => new Date(ms).toLocaleDateString('en-CA', { timeZone: IST });
-export const istLabel = (ms = Date.now()) => new Date(ms).toLocaleDateString('en-GB', { timeZone: IST, weekday: 'short', day: 'numeric', month: 'short' }).replace(',', '');
 export const nowIso = (ms = Date.now()) => new Date(ms).toLocaleString('sv-SE', { timeZone: IST }).replace(' ', 'T') + '+05:30';
 
-const day = (d) => new Date(String(d).slice(0, 10));
-export const days = (a, b) => Math.round((day(b) - day(a)) / 864e5);
-export const workdays = (a, b) => { let n = 0; const d = day(a), e = day(b); while (d < e) { d.setDate(d.getDate() + 1); const w = d.getDay(); if (w && w < 6) n++; } return n; };
-
-// --- message text: links and redaction (shared by collect, fetch and check) ---
+// --- message text: links and redaction (shared by fetch and check) ---
 export const URL_RE = /https?:\/\/[^\s)>\]]+/g;
 const NEVER_KEEP = (url) => /meet\.google|zoom\.us|calendar\./.test(url) || /[?&](sig|token|X-Amz)/i.test(url);
 export const EMAIL_RE = /[\w.+-]+@[\w-]+\.[\w.]+/g;
@@ -72,16 +66,4 @@ export function redact(text) {
     last = m.index + m[0].length;
   }
   return out + scrub(text.slice(last));
-}
-// One plain line for a timeline entry: redacted, no links or markdown, max 140 chars.
-export const clean = (text) => redact(text)
-  .replace(URL_RE, '')
-  .replace(/[*_`>#]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
-
-export function status(t, today) {
-  if (t.status === 'shipped') return 'shipped';
-  if (t.status === 'blocked') return 'blocked';
-  if (t.status === 'stalled' || workdays(t.last_activity, today) >= 3) return 'stalled';
-  if (t.status === 'at-risk' || (t.target && days(t.target, today) > 0)) return 'at-risk';
-  return 'on-track';
 }
