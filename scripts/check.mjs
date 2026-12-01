@@ -37,7 +37,9 @@ for (const t of before.tasks) {
 const STAGES = new Set(d.stages), WS = new Set(d.workstreams.map((w) => w.id));
 const STATUS = new Set(['on-track', 'at-risk', 'stalled', 'blocked', 'shipped']), TYPES = new Set(['feature', 'improvement', 'bug']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const ids = new Set(), added = [];
+const ids = new Set(), added = [], maskedEntries = [];
+const MASKS = [[EMAIL_RE, '[email]'], [PHONE_RE, '[phone]'], [MONEY_RE, '[amount]']];
+const mask = (text) => MASKS.reduce((t, [re, label]) => (re.lastIndex = 0, t.replace(re, label)), text);
 for (const t of d.tasks) {
   const at = t.id || '(no id)';
   if (!/^PS-\d+$/.test(t.id || '') || ids.has(t.id)) err(`${at}: id missing, malformed or duplicated`);
@@ -61,7 +63,9 @@ for (const t of d.tasks) {
     if (!DATE.test(e.date || '')) err(`${at}: entry ${e.link} date "${e.date}"`);
     const text = String(e.text || '');
     if (!text || text.length > 200) err(`${at}: entry ${e.link} text is empty or over 200 chars`);
-    if ([EMAIL_RE, PHONE_RE, MONEY_RE].some((re) => (re.lastIndex = 0, re.test(text)))) err(`${at}: entry ${e.link} keeps an email, phone or amount`);
+    // An email, phone number or amount is masked, not rejected: the rest of the entry is still worth keeping.
+    const masked = mask(text);
+    if (masked !== text) { e.text = masked; maskedEntries.push(`${at} ${e.link}`); }
   }
   const urls = [...(t.links || []), ...(t.timeline || []).flatMap((e) => e.refs || [])].map((r) => r.url);
   if (t.product_note) urls.push(t.product_note);
@@ -82,6 +86,7 @@ save(d);
 const created = d.tasks.filter((t) => !before.tasks.some((o) => o.id === t.id)).map((t) => `${t.id} ${t.title}`);
 const moved = d.tasks.flatMap((t) => { const o = before.tasks.find((x) => x.id === t.id); return o && o.stage !== t.stage ? [`${t.id}: ${o.stage} → ${t.stage}`] : []; });
 console.log(`check: ok · ${added.length} updates, ${created.length} new, ${moved.length} moved`);
+if (maskedEntries.length) console.log(`check: masked an email, phone or amount in ${maskedEntries.join(', ')}`);
 fs.writeFileSync(new URL('../inbox/commit.txt', import.meta.url),
   `${added.length} updates, ${created.length} new, ${moved.length} moved (Claude)\n\n` +
   [...created.map((c) => 'new  ' + c), ...moved.map((m) => 'move ' + m)].join('\n') + '\n');
