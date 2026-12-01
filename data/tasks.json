@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-12-01T11:16:09+05:30",
+  "updated": "2026-12-01T22:58:34+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -252,7 +252,9 @@
     "goutham": "Goutham",
     "ftw": "FTW team (Harsha)",
     "raghav": "Raghav",
-    "krishna": "Krishna"
+    "krishna": "Krishna",
+    "dilip": "Dilip",
+    "avinash": "Avinash"
   },
   "tasks": [
     {
@@ -275,9 +277,9 @@
       "requested": "2026-11-09",
       "target": "2026-11-26",
       "shipped": null,
-      "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Close Shravan's ~25-item review list, post test results, publish the backend product note in the repo.",
+      "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
+      "last_activity": "2026-12-01",
+      "next": "Shravan posts the real state of the booking flow and the onboarding tracker; close the open review items.",
       "gaps": [
         {
           "q": "The feature list landed on 19 Nov but the build started on 24 Nov for a 26 Nov launch. How do we give design and engineering more lead time on the next launch?",
@@ -296,8 +298,8 @@
           "fix": "Add a Metabase view for the passport funnel and share the link here."
         },
         {
-          "q": "Where is the product note for the passport backend?",
-          "fix": "Jithin and Shravan publish it in the product-notes repo."
+          "q": "The retro lists the passport booking flow as \"to be built\" while this task is in Testing. Which is it?",
+          "fix": "Shravan states what is live, what is in test and what is unbuilt in the passport thread, and shares the onboarding tracker."
         }
       ],
       "timeline": [
@@ -364,12 +366,25 @@
           "who": "shravan",
           "text": "Landing sends people to the packages tab. Socials waiting on Shreyans' branding.",
           "link": "afe7kddz6pr5tkrbpbz5gjqbbr"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "shravan",
+          "text": "Asked what \"passport launched, 5+ onboarded\" in the retro means and what onboarded counts as.",
+          "link": "98iyyoqjdircdy7rsco5duprbo",
+          "flag": null
         }
       ],
       "keywords": [
         "passport",
         "landing",
         "booking"
+      ],
+      "links": [
+        {
+          "label": "Doc",
+          "url": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit"
+        }
       ]
     },
     {
@@ -385,17 +400,21 @@
         "shravan"
       ],
       "stage": "Building",
-      "status": "on-track",
+      "status": "at-risk",
       "requested": "2026-11-27",
       "target": null,
       "shipped": null,
-      "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Ship multi-currency; Ironman Amdavad poster still owed to Jithin.",
+      "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
+      "last_activity": "2026-12-01",
+      "next": "Jijin builds the currency display from the cost-breakdown endpoint against staging; Shravan confirms the 4% forex markup.",
       "gaps": [
         {
-          "q": "Who is sending Jithin the Ironman Amdavad poster?",
-          "fix": "Shravan shares it in the passport thread."
+          "q": "Who owns the passport booking flow and by when?",
+          "fix": "Shravan names the owner and date in the thread, as Arvind asked."
+        },
+        {
+          "q": "Is the 4% forex markup on non-INR bookings approved?",
+          "fix": "Shravan confirms or changes it in the thread so Jijin can show the right price."
         }
       ],
       "timeline": [
@@ -410,6 +429,82 @@
           "who": "jithinksunil",
           "text": "Focus: November release note, passport product note, multi-currency.",
           "link": "cgkugw9pt3dmtjgjh3adma9iwo"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "shravan",
+          "text": "Passport: need currency conversion live today to take HYROX Noida bookings from Bali; is the flow productised?",
+          "link": "d1qmk86mmffxpjij3ds1o6rrur",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Currency conversion backend almost done; asked Jijin for the frontend status.",
+          "link": "7ymc7gwnwfrg9nmucsi36d4j5y",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jijin_vj",
+          "text": "No frontend updates yet on multi-currency.",
+          "link": "4rfcf9f6f3y7b8orjdtigwt1nh",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Jijin to show each country's currency in the UI; the cost-breakdown endpoint returns breakdown, currency and symbol.",
+          "link": "77knyikasjgjpn69iua9td6zfo",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Adding a 4% forex charge on non-INR bookings; asked Shravan for a view (no reply yet).",
+          "link": "1h35mtxcdtrwjxs85s3no14jyr",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "hansel",
+          "text": "Once the changes land, create a test experience with Jijin to see what else needs adding.",
+          "link": "shrb63u7nbdddepcu5n6esxa4r",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "Asked Shravan for a product note, an owner and a timeline: the passport piece has been open too long.",
+          "link": "fhwmnthi73n1pycxe9b71tpwow",
+          "flag": "gap"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "shravan",
+          "text": "Pointed to the 19 Nov product note (Google Doc) for the passport create-event flow.",
+          "link": "oa4gg4wagpgjtqtz4n7b81i54o",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Product note (Doc)",
+              "url": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Multi-currency backend pushed to staging; Jijin to check (run the server locally on the staging branch).",
+          "link": "pcosjtmg9ir6tf7uouy69mqsso",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "Asked whether the Razorpay piece helped with multi-currency (no reply yet).",
+          "link": "r5w5z38pq7nezb6gbwrcymuhtc",
+          "flag": null
         }
       ],
       "keywords": [
@@ -418,6 +513,12 @@
         "prefill",
         "pre-fill",
         "sort"
+      ],
+      "links": [
+        {
+          "label": "Doc",
+          "url": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit"
+        }
       ]
     },
     {
@@ -661,7 +762,7 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-30",
+      "last_activity": "2026-12-01",
       "next": "Raghav structures a sponsor deliverables sheet after attending a session; Hansel posts a plan per ask.",
       "links": [
         {
@@ -772,6 +873,13 @@
           "who": "jayanti",
           "text": "Good experiences bring people back to our other IPs: peakst8 Festival, Founders Peak retreats.",
           "link": "poiwa14d3p8a9p4s9ysdrqkw5y"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "dilip",
+          "text": "Asked how to work with Biopeak long term, and to keep posting on socials to keep them happy.",
+          "link": "wzw6hu516tfkxpa4saq5n1zoye",
+          "flag": null
         }
       ],
       "keywords": [
@@ -874,25 +982,22 @@
       "owners": [
         "shoumik",
         "mahiyar",
-        "arth"
+        "arth",
+        "hansel"
       ],
       "reviewers": [
         "arth",
         "shravan"
       ],
       "stage": "Product review",
-      "status": "stalled",
+      "status": "at-risk",
       "requested": "2026-11-09",
       "target": null,
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-11-24",
-      "next": "Name the first 5 clubs; decide who builds the HTC spec (Shoumik or Jithin); start the progress meter.",
+      "last_activity": "2026-12-01",
+      "next": "Shoumik posts the blocker; Shoumik + Hansel get the app ready to onboard the first HTCs in December.",
       "gaps": [
-        {
-          "q": "Is there anything blocking the HTC onboarding work since 17 Nov?",
-          "fix": "Shoumik shares where it stands in Team Platform."
-        },
         {
           "q": "Which 5 clubs do we onboard first?",
           "fix": "Mahiyar and Shoumik share the list."
@@ -900,6 +1005,10 @@
         {
           "q": "How will we track clubs onboarded and activated?",
           "fix": "Agree an owner for the progress meter."
+        },
+        {
+          "q": "HTC onboarding is marked blocked in the retro. What is the blocker?",
+          "fix": "Shoumik posts the blocker and who can unblock it in Team Platform; Hansel confirms the design handoff."
         }
       ],
       "timeline": [
@@ -946,6 +1055,13 @@
           "who": "arth",
           "text": "HTC onboarding tech spec jam with Shoumik + Jithin.",
           "link": "5p8cujmi6fnetec45pf8ttzszh"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "November retro: HTC onboarding listed as blocked; December plan has the app ready to onboard HTCs (Shoumik + Hansel).",
+          "link": "keq5jobrg7dq8bbjy49gnzom6c",
+          "flag": "gap"
         }
       ],
       "keywords": [
@@ -961,7 +1077,9 @@
       "type": "improvement",
       "workstream": "platform",
       "owners": [
-        "rohitsharma"
+        "rohitsharma",
+        "jithinksunil",
+        "arth"
       ],
       "reviewers": [
         "jithinksunil",
@@ -969,13 +1087,13 @@
         "arth"
       ],
       "stage": "Product review",
-      "status": "at-risk",
+      "status": "blocked",
       "requested": "2026-11-09",
       "target": "2026-12-31",
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Share the plan with the team, add a dated checklist, start this week.",
+      "last_activity": "2026-12-01",
+      "next": "Jithin adds Arvind to the migration calls and posts the blocker and a dated plan this week.",
       "gaps": [
         {
           "q": "Can everyone see the migration plan?",
@@ -984,6 +1102,10 @@
         {
           "q": "What are the steps and dates to finish before January?",
           "fix": "Rohit adds a dated checklist to the plan."
+        },
+        {
+          "q": "The retro lists the Yoska migration as blocked. What is the blocker and who can clear it?",
+          "fix": "Jithin and Rohit post the blocker after the next migration call, with Arvind on the call as Shravan asked."
         }
       ],
       "timeline": [
@@ -1011,6 +1133,27 @@
           "text": "Bandwidth for migration from the coming week (after HYROX weekend).",
           "link": "ohd3t1tfhbncxgfcwpms9b349h",
           "flag": "gap"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "December plan: Athlete OS backend migration + dashboard so Cubbon Classic 10K runs on our platform (Jithin + Arvind).",
+          "link": "usm5jpz5r3g5p8shejh8ftcpdw",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "shravan",
+          "text": "Reopened the Athlete OS scalability thread with Avinash, Rohit, Krishna and Hansel; Arvind asked to take it to the PUMA P3 channel.",
+          "link": "oauhzaeo4tgk8qfc7o6kby83qh",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "shravan",
+          "text": "Asked Jithin to add Arvind to the migration calls going forward.",
+          "link": "djknipntujyufgpia1g8u8fwzy",
+          "flag": null
         }
       ],
       "keywords": [
@@ -1122,14 +1265,19 @@
         "arth"
       ],
       "stage": "Building",
-      "status": "on-track",
+      "status": "at-risk",
       "requested": "2026-11-09",
       "target": "2026-12-07",
       "shipped": null,
       "product_note": "https://github.com/peakst8-Basecamp/product-notes/tree/main/athlete-os-cubbon-classic",
       "last_activity": "2026-11-24",
-      "next": "Go live first week of December, after Konfhub coupons expire 30 Nov.",
-      "gaps": [],
+      "next": "Arvind confirms the Cubbon approach (migrate vs Project 3 flow) so Jithin can go live in the first week of December.",
+      "gaps": [
+        {
+          "q": "Does Cubbon Classic need the backend migration, or can it run on the existing Project 3 flow (Shravan, 1 Dec)?",
+          "fix": "Arvind answers in the retro thread and links the Cubbon product note; the retro lists Cubbon as blocked for the first week of Dec."
+        }
+      ],
       "timeline": [
         {
           "date": "2026-11-19",
@@ -1263,14 +1411,14 @@
       "reviewers": [
         "shravan"
       ],
-      "stage": "Requested",
+      "stage": "Assigned",
       "status": "on-track",
       "requested": "2026-11-26",
       "target": null,
       "shipped": null,
       "product_note": null,
       "last_activity": "2026-11-27",
-      "next": "Product note; Dilip parked the business model until after December.",
+      "next": "Jithin handles Razorpay multi-currency with the passport work; product note still owed.",
       "gaps": [],
       "timeline": [
         {
@@ -1497,7 +1645,8 @@
       "type": "feature",
       "workstream": "clubs",
       "owners": [
-        "shoumik"
+        "shoumik",
+        "hansel"
       ],
       "reviewers": [
         "arth"
@@ -1508,8 +1657,8 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-30",
-      "next": "Arvind shares views on the prototype; Shoumik writes up scope and context in a product note.",
+      "last_activity": "2026-12-01",
+      "next": "Team reviews Hansel's Discover design; Shoumik writes the product note and reconciles it with his prototype.",
       "keywords": [
         "training discovery",
         "training sessions",
@@ -1520,6 +1669,10 @@
         {
           "label": "Artifact",
           "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#play-15dd8cd198dd"
+        },
+        {
+          "label": "Design",
+          "url": "https://claude.ai/artifact/WwHzxSDXoPbJFu7MX3xbeg#page-dcb81aee8d83"
         }
       ],
       "gaps": [
@@ -1575,6 +1728,19 @@
           "text": "Too early to comment; Arvind to share his views.",
           "link": "fta67tpkn3n1dgwqbfjn68ynxr",
           "flag": "gap"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "hansel",
+          "text": "Shared a new Discover flow for our experiences (Claude artifact) and asked everyone for feedback.",
+          "link": "pz4qts6c4j8sxy4xcx4zobwgyo",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Design (artifact)",
+              "url": "https://claude.ai/artifact/WwHzxSDXoPbJFu7MX3xbeg#page-dcb81aee8d83"
+            }
+          ]
         }
       ]
     },
@@ -1589,14 +1755,14 @@
       "reviewers": [
         "shravan"
       ],
-      "stage": "Assigned",
+      "stage": "Building",
       "status": "on-track",
       "requested": "2026-11-30",
       "target": null,
       "shipped": null,
       "product_note": null,
       "last_activity": "2026-12-01",
-      "next": "Jithin connects the domain to Gmail Postmaster Tools and fixes deliverability today.",
+      "next": "Jithin connects the domain to Google Postmaster and checks the Brevo sample headers; review stats after this week's blast.",
       "keywords": [
         "spam",
         "deliverability",
@@ -1639,6 +1805,34 @@
           "who": "jithinksunil",
           "text": "Will fix this today.",
           "link": "qxss6g331fnc9chda3m3ccpoph"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Focus today: fix the staging environment, Razorpay multi-currency handling, and the email spam issue.",
+          "link": "15eabxo7ntf9bkjw1ozujqc43y",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jithinksunil",
+          "text": "Asked for one or two Brevo emails sent from our domain to inspect.",
+          "link": "topscz9hutfebjk5qgqhybhe4e",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "mahiyar",
+          "text": "Only has test emails; forwarded one to Jithin.",
+          "link": "8uzdi9zhjpyzdccw69ied5xjmo",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "An email blast goes out this week; Postmaster stats will show then. Manual sends should be captured too.",
+          "link": "b7u1j47u47g1jrm971hbkpf5fe",
+          "flag": null
         }
       ]
     },
@@ -1688,6 +1882,68 @@
           "link": "f64g8gexrtd3xjht9racyzjahr"
         }
       ]
+    },
+    {
+      "id": "PS-24",
+      "title": "Platform: replace the outdated banner image (in the bugs sheet for a month, raised by Jayanti)",
+      "type": "bug",
+      "workstream": "platform",
+      "owners": [
+        "jijin_vj",
+        "hansel"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Assigned",
+      "status": "at-risk",
+      "requested": "2026-12-01",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-01",
+      "next": "Hansel shares the new banner image; Jijin swaps it on the platform.",
+      "keywords": [
+        "banner",
+        "image",
+        "bugs sheet"
+      ],
+      "gaps": [
+        {
+          "q": "The banner change has sat in the bugs and change requests sheet for over a month. What is holding it up?",
+          "fix": "Jijin swaps the banner as soon as Hansel shares the image, and the team walks the bugs sheet at the weekly."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-01",
+          "who": "hansel",
+          "text": "Asked Jijin, Jithin or Shoumik to fix the banner on the platform (screenshot attached).",
+          "link": "9fbgqusiqib9zeytftk6bsmwgh",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "arth",
+          "text": "Asked Jijin to pick it up.",
+          "link": "hqsi8q51atr38qerfa9ym6k3ja",
+          "flag": null
+        },
+        {
+          "date": "2026-12-01",
+          "who": "mahiyar",
+          "text": "This has been in the bugs and change requests sheet for over a month; Jayanti raised it more than once.",
+          "link": "e5aautmqtigej8mysu15c69dnw",
+          "flag": "gap"
+        },
+        {
+          "date": "2026-12-01",
+          "who": "jijin_vj",
+          "text": "Asked Hansel for a new banner image.",
+          "link": "kfenow8z978exfheum7u7ywngy",
+          "flag": null
+        }
+      ]
     }
   ],
   "threads": {
@@ -1697,6 +1953,8 @@
     "dfnww5qi5t8fpkagjph646s8bh": "PS-20",
     "ko9wbgdmkpbx7xx851aooz4eba": "PS-21",
     "pgdgshptr7yuu8pjekjdbiugbc": "PS-22",
-    "j5m5tkftmffkmfosme6oxneosh": "PS-23"
+    "j5m5tkftmffkmfosme6oxneosh": "PS-23",
+    "9fbgqusiqib9zeytftk6bsmwgh": "PS-24",
+    "d1qmk86mmffxpjij3ds1o6rrur": "PS-02"
   }
 }
