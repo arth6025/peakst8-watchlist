@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-12-01T22:58:34+05:30",
+  "updated": "2026-12-02T18:40:54+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -762,12 +762,12 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-01",
-      "next": "Raghav structures a sponsor deliverables sheet after attending a session; Hansel posts a plan per ask.",
+      "last_activity": "2026-12-02",
+      "next": "Raghav reviews the sponsorship document and deliverables; Hansel posts a plan per ask.",
       "links": [
         {
           "label": "Link",
-          "url": "https://www.instagram.com/p/DgXcai3E1JX/?jplx=NWdyZnF0YW13cjYz"
+          "url": "https://www.linkedin.com/showcase/founders-peak"
         }
       ],
       "gaps": [
@@ -880,6 +880,33 @@
           "text": "Asked how to work with Biopeak long term, and to keep posting on socials to keep them happy.",
           "link": "wzw6hu516tfkxpa4saq5n1zoye",
           "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jayanti",
+          "text": "Biopeak signed as sponsor for one event; now associated with 150 (Ajay) for the next 6 sessions. Will share sponsor deliverables.",
+          "link": "a7cr1ycbxjn38ee4jb869zbnza",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jayanti",
+          "text": "Asked Raghav to review the sponsorship document; sent contract requirements to Rohit Agarwala.",
+          "link": "w1akt5gkrifcbdddn4toz6ssyh",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jayanti",
+          "text": "Founders Peak now has its own LinkedIn showcase page.",
+          "link": "q1nmyjirgiyfp81rg5w5hihwsy",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://www.linkedin.com/showcase/founders-peak"
+            }
+          ]
         }
       ],
       "keywords": [
