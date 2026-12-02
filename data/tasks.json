@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-12-02T18:40:54+05:30",
+  "updated": "2026-12-02T21:15:04+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -399,22 +399,18 @@
       "reviewers": [
         "shravan"
       ],
-      "stage": "Building",
+      "stage": "Testing",
       "status": "at-risk",
       "requested": "2026-11-27",
       "target": null,
       "shipped": null,
       "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
-      "last_activity": "2026-12-01",
-      "next": "Jijin builds the currency display from the cost-breakdown endpoint against staging; Shravan confirms the 4% forex markup.",
+      "last_activity": "2026-12-02",
+      "next": "Shravan and Hansel test a non-INR booking via VPN and post results; Jijin finishes sort-by-date and pre-fill.",
       "gaps": [
         {
           "q": "Who owns the passport booking flow and by when?",
           "fix": "Shravan names the owner and date in the thread, as Arvind asked."
-        },
-        {
-          "q": "Is the 4% forex markup on non-INR bookings approved?",
-          "fix": "Shravan confirms or changes it in the thread so Jijin can show the right price."
         }
       ],
       "timeline": [
@@ -505,6 +501,47 @@
           "text": "Asked whether the Razorpay piece helped with multi-currency (no reply yet).",
           "link": "r5w5z38pq7nezb6gbwrcymuhtc",
           "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Razorpay now takes payments in different currencies; asked Shravan and Hansel to test via VPN.",
+          "link": "i514kpp4k38kpyf5xnubnwj91o",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Passport page",
+              "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Reverted for now: confusion on the platform fee and forex charge; re-release once sorted.",
+          "link": "d7eocnskijd7zddig6qcc8s5rr",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shravan",
+          "text": "Currency selection should be dropdown based.",
+          "link": "zb5c6oxu3idxfdzwqrg1kidoyh",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Dropdown added.",
+          "link": "saoukqr68t8w7bwkmrkspks8ic",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Forex charges are dynamic via the Razorpay endpoint: 1% international cost + markup + GST on fee and markup.",
+          "link": "jjgyac8tatnbjq9fxt4aydqsfh",
+          "flag": null
         }
       ],
       "keywords": [
@@ -518,6 +555,10 @@
         {
           "label": "Doc",
           "url": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit"
+        },
+        {
+          "label": "Passport page",
+          "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida"
         }
       ]
     },
@@ -629,20 +670,15 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Building",
-      "status": "at-risk",
+      "stage": "Shipped",
+      "status": "shipped",
       "requested": "2026-11-27",
       "target": "2026-11-30",
-      "shipped": null,
+      "shipped": "2026-12-02",
       "product_note": null,
-      "last_activity": "2026-11-29",
-      "next": "Decide the graphic (socials called the current one AI-slop) and ship before 30 Nov.",
-      "gaps": [
-        {
-          "q": "The thank-you screen is due 30 Nov. Which design are we going with, given the socials feedback?",
-          "fix": "Hansel and Arvind agree a version today so it can ship."
-        }
-      ],
+      "last_activity": "2026-12-02",
+      "next": "Watch shares after the general launch; socials report engagement on the poster.",
+      "gaps": [],
       "timeline": [
         {
           "date": "2026-11-29",
@@ -656,6 +692,34 @@
           "text": "Feedback from socials: low engagement, looked a tad AI slop.",
           "link": "p9xdd9xsbtf6uk73era78n6mye",
           "flag": "gap"
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "People are sharing registrations (masking the QR); wants them bragging about the lineup. Must be live before the general launch.",
+          "link": "5jc1sdd9zjyaudcxddumh3numc",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Poster is ready; planned to go live with the general launch.",
+          "link": "cfuciw5h6j8wbj8xfgt3w7443r",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shoumik",
+          "text": "Already merged yesterday; asked whether to disable it until the general launch.",
+          "link": "154ta13d1ffmdqszzd7cabmidy",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Good to go: the share poster stays live.",
+          "link": "3dp1nt6gujgh5mw1xbdrmgkste",
+          "flag": "done"
         }
       ],
       "keywords": [
@@ -1016,18 +1080,18 @@
         "arth",
         "shravan"
       ],
-      "stage": "Product review",
+      "stage": "Assigned",
       "status": "at-risk",
       "requested": "2026-11-09",
       "target": null,
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-12-01",
-      "next": "Shoumik posts the blocker; Shoumik + Hansel get the app ready to onboard the first HTCs in December.",
+      "last_activity": "2026-12-02",
+      "next": "Arvind reviews Hansel's venue onboarding flow and answers Shoumik's club-link question; Shoumik starts the build.",
       "gaps": [
         {
-          "q": "Which 5 clubs do we onboard first?",
-          "fix": "Mahiyar and Shoumik share the list."
+          "q": "Which clubs do we reach out to first, and what do their current apps do that we do not?",
+          "fix": "Mahiyar and Shoumik post the December outreach plan (HYROX and non-HYROX) with a feature-parity list in a new thread."
         },
         {
           "q": "How will we track clubs onboarded and activated?",
@@ -1035,7 +1099,11 @@
         },
         {
           "q": "HTC onboarding is marked blocked in the retro. What is the blocker?",
-          "fix": "Shoumik posts the blocker and who can unblock it in Team Platform; Hansel confirms the design handoff."
+          "fix": "Shoumik posts the blocker and who can unblock it in Team Platform."
+        },
+        {
+          "q": "Is the venue onboarding flow approved, and does a venue stay linked to a club?",
+          "fix": "Arvind comments on Hansel's prototype and answers Shoumik in the thread so Shoumik can start building."
         }
       ],
       "timeline": [
@@ -1089,6 +1157,60 @@
           "text": "November retro: HTC onboarding listed as blocked; December plan has the app ready to onboard HTCs (Shoumik + Hansel).",
           "link": "keq5jobrg7dq8bbjy49gnzom6c",
           "flag": "gap"
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Daily: Hansel starts Discover, Shoumik the tech pieces (e.g. membership module), Mahiyar + Shoumik a club outreach plan for December.",
+          "link": "4finkiyooif1pecuerd7jghocw",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Questions on the product note: self-serve onboarding, social layer, race-entered wizard, and whether club jobs get designed.",
+          "link": "rtd1jy7fmid1zmenkhes7righe",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Answered: build self-serve onboarding (link + invite code); social layer in v2; race wizard yes; club jobs kept simple. Note updated.",
+          "link": "tidcou6m4ifjdnqrpe3hgz1e3c",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Product note",
+              "url": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/#4-what-we-build-now"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Shared the venue onboarding flow (venues, not clubs, create pages) for Shoumik + Arvind; notes left for a later Create Event.",
+          "link": "j1twwgpmetywjrpdddsf31d5fc",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Design (artifact)",
+              "url": "https://claude.ai/artifact/4K9ATW4eWMFbnDDPRbMDPe#page-03174c151310"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shoumik",
+          "text": "Asked whether a venue should stay linked to a club.",
+          "link": "678pbk86j78xzktdy3iy843sga",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Nudged Arvind for feedback on the venue flow; Shoumik can start building once it is in, Hansel moves to the next task.",
+          "link": "83k56ik31fgmjmhschtc7y8psc",
+          "flag": null
         }
       ],
       "keywords": [
@@ -1096,6 +1218,16 @@
         "clubs",
         "gyms",
         "first 5"
+      ],
+      "links": [
+        {
+          "label": "Design (artifact)",
+          "url": "https://claude.ai/artifact/4K9ATW4eWMFbnDDPRbMDPe#page-03174c151310"
+        },
+        {
+          "label": "Product note",
+          "url": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/"
+        }
       ]
     },
     {
@@ -1120,7 +1252,7 @@
       "shipped": null,
       "product_note": null,
       "last_activity": "2026-12-01",
-      "next": "Jithin adds Arvind to the migration calls and posts the blocker and a dated plan this week.",
+      "next": "Jithin posts the migration dates and blocker in the Cubbon Classic thread; Arvind joins the migration calls.",
       "gaps": [
         {
           "q": "Can everyone see the migration plan?",
@@ -1133,6 +1265,10 @@
         {
           "q": "The retro lists the Yoska migration as blocked. What is the blocker and who can clear it?",
           "fix": "Jithin and Rohit post the blocker after the next migration call, with Arvind on the call as Shravan asked."
+        },
+        {
+          "q": "Will the backend be migrated before the end of December so Cubbon Classic can use embedded ticketing and the training/leaderboard module (Arvind, 2 Dec)?",
+          "fix": "Jithin posts the migration dates in the Cubbon Classic thread."
         }
       ],
       "timeline": [
@@ -1297,7 +1433,7 @@
       "target": "2026-12-07",
       "shipped": null,
       "product_note": "https://github.com/peakst8-Basecamp/product-notes/tree/main/athlete-os-cubbon-classic",
-      "last_activity": "2026-11-24",
+      "last_activity": "2026-12-02",
       "next": "Arvind confirms the Cubbon approach (migrate vs Project 3 flow) so Jithin can go live in the first week of December.",
       "gaps": [
         {
@@ -1317,6 +1453,13 @@
           "who": "jithinksunil",
           "text": "Custom confirmation emails shipped; migration postponed to first week of Dec.",
           "link": "xoytcaqwyjghbmyoszof6uqgcc"
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Pointed Shravan to the Cubbon Classic thread in reply to the migrate-vs-Project-3 question.",
+          "link": "httdgorr7b8wmgfasjy5e5q54e",
+          "flag": null
         }
       ],
       "keywords": [
@@ -1367,11 +1510,12 @@
     },
     {
       "id": "PS-15",
-      "title": "Apple HealthKit + Google Health Connect integration (built by FTW on the peakst8 account)",
+      "title": "Apple HealthKit + Google Health Connect integration (in-house; live with FTW for the weekend walkathon)",
       "type": "feature",
       "workstream": "platform",
       "owners": [
         "jithinksunil",
+        "shoumik",
         "arth"
       ],
       "reviewers": [
@@ -1380,19 +1524,19 @@
       "stage": "Assigned",
       "status": "on-track",
       "requested": "2026-11-27",
-      "target": null,
+      "target": "2026-12-05",
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Jithin and Arvind set FTW up on peakst8's Apple developer and Google Play accounts, walk Harsha through our connectors, and agree the first milestone.",
+      "last_activity": "2026-12-02",
+      "next": "Jithin + Shoumik build the HealthKit/Health Connect permission flow and backend config for this weekend's walkathon with FTW (Arvind's ask in the daily thread).",
       "gaps": [
         {
-          "q": "Does FTW have access to the peakst8 Apple developer and Google Play accounts yet?",
-          "fix": "Jithin adds Harsha's team with the right roles and confirms in Team Platform."
+          "q": "The plan changed on 2 Dec from FTW building this to in-house. Is FTW aligned, and what do they still need from us for the weekend walkathon?",
+          "fix": "Arvind confirms the split with Harsha and posts it in Team Platform."
         },
         {
           "q": "What does done look like for this integration, and by when?",
-          "fix": "Arvind and Harsha agree scope and a first milestone, and post it here."
+          "fix": "Jithin and Arvind post the scope and the first milestone here."
         },
         {
           "q": "Is there a product note for the health integration?",
@@ -1417,6 +1561,27 @@
           "who": "jithinksunil",
           "text": "Happy to sync with Harsha whenever it suits; Harsha to reach out after their day.",
           "link": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shravan",
+          "text": "Asked who the FTW person is; Jithin: here to collaborate on the commerce layer and HealthKit/Health Connect for Athlete OS.",
+          "link": "qaks83cc5fnhdjnzk815tawnuy",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shravan",
+          "text": "We should not outsource the vertical layer to FTW; we can help them with HealthKit instead.",
+          "link": "u8nendd1tbrk98uqipdfz7kegy",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Jithin and Shoumik have bandwidth: HealthKit/Health Connect to be built in-house (Rohit too).",
+          "link": "zgp1czxqntbizfdrb6sgsghqgc",
+          "flag": null
         }
       ],
       "keywords": [
@@ -1444,9 +1609,14 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Jithin handles Razorpay multi-currency with the passport work; product note still owed.",
-      "gaps": [],
+      "last_activity": "2026-12-02",
+      "next": "Arvind confirms in-house vs FTW for the commerce layer; Jithin scopes what the one8 layer already covers for Razorpay.",
+      "gaps": [
+        {
+          "q": "After the 2 Dec discussion, who builds the commerce layer: FTW, or in-house on the existing one8 layer?",
+          "fix": "Arvind confirms the decision with Jithin and Harsha and posts it in the thread."
+        }
+      ],
       "timeline": [
         {
           "date": "2026-11-26",
@@ -1459,6 +1629,27 @@
           "who": "arth",
           "text": "Asked FTW to prototype the commerce backend and the wedding walkathon app with Jithin.",
           "link": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "FTW proposed a common commerce layer for them and peakst8 (a microservice or a module in our backend).",
+          "link": "3b861kxm3jr4ujzxyh8rasss1c",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shravan",
+          "text": "Pushed back on outsourcing most of peakst8 tech to FTW; it should be the other way around.",
+          "link": "5knr5o5hc3bszng89e4ej5rjew",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "We already have a commerce layer in our backend, built for one8.",
+          "link": "nfh8npnxs7ryjykqezn6kpgc3y",
+          "flag": null
         }
       ],
       "keywords": [
@@ -1678,14 +1869,14 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Requested",
+      "stage": "Product review",
       "status": "on-track",
       "requested": "2026-11-30",
-      "target": null,
+      "target": "2026-12-07",
       "shipped": null,
-      "product_note": null,
-      "last_activity": "2026-12-01",
-      "next": "Team reviews Hansel's Discover design; Shoumik writes the product note and reconciles it with his prototype.",
+      "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
+      "last_activity": "2026-12-02",
+      "next": "Arvind answers Hansel's app-vs-web and training-plan questions; Hansel designs Discover (events + places) for the 7 Dec go-live.",
       "keywords": [
         "training discovery",
         "training sessions",
@@ -1700,16 +1891,20 @@
         {
           "label": "Design",
           "url": "https://claude.ai/artifact/WwHzxSDXoPbJFu7MX3xbeg#page-dcb81aee8d83"
+        },
+        {
+          "label": "Product note",
+          "url": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/"
+        },
+        {
+          "label": "Prototype (Arvind)",
+          "url": "https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6"
         }
       ],
       "gaps": [
         {
-          "q": "Is there a product note for this?",
-          "fix": "Shoumik drafts one in the product-notes repo."
-        },
-        {
-          "q": "What is the scope of Training Discovery and how does it fit the club onboarding plan?",
-          "fix": "Shoumik adds the context and scope to the product note; Arvind shares his views in the thread."
+          "q": "Is Discover built in the app, or mobile web first? And can clubs create their own training plans?",
+          "fix": "Arvind answers Hansel in the Discover thread so the design effort is scoped."
         }
       ],
       "timeline": [
@@ -1768,6 +1963,88 @@
               "url": "https://claude.ai/artifact/WwHzxSDXoPbJFu7MX3xbeg#page-dcb81aee8d83"
             }
           ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Context: Discover is part of Onboarding Clubs. Research first (IRL by Meta, 153 HYROX gyms in one sheet); go-live Mon 7 Dec.",
+          "link": "6jmjut8sftyppx8xkk8s68h7mw",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Product note",
+              "url": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Feedback on Hansel's Discover: few events today, so design for events + places; start with a swipe file of event marketplaces.",
+          "link": "k86i8m6xe3ncdx6emoh8jx5doa",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "After today's call the design will change a lot; asked how many HTCs we have at go-live.",
+          "link": "bigsodnwwp8ndy7oo5f57s9q3r",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Design for scale: any movement club or community can list and show up on Discover; day 1 is HTC + Ironman venues.",
+          "link": "7tzhbfc1a7ykz8t9c3suqojdoa",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Shared the vision and both starter prototypes (Shoumik's, Arvind's); Hansel takes the design from here.",
+          "link": "kh8r8xgzxfg55ms1ck55zdfuoa",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Prototype (Shoumik)",
+              "url": "https://claude.ai/artifact/GYuu7psUuUnKGZNfe842q7#page-dcb81aee8d83"
+            },
+            {
+              "label": "Prototype (Arvind)",
+              "url": "https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "shravan",
+          "text": "Passport is race-day curation with tickets as the main sell, plus training camps and into-the-wild; not beyond race day.",
+          "link": "mnz8hcahtt8w8dtt6zq355mfxa",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Shared the prototypes, the onboarding-clubs product note repo and a peakst8 x HYROX opportunity note.",
+          "link": "gthm5hr9hpn33nj45qp1p58yfo",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Product note (GitHub)",
+              "url": "https://github.com/peakst8-Basecamp/product-notes/tree/main/onboarding-clubs"
+            },
+            {
+              "label": "Artifact (peakst8 x HYROX)",
+              "url": "https://claude.ai/artifact/X94okaXab5KP2pjErztato"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Asked: app or mobile web? Self-serve club onboarding or manual? Can clubs create training plans? Wants a product note first.",
+          "link": "6kcfgyhy43gbict5wdxo7po3te",
+          "flag": null
         }
       ]
     },
@@ -1788,8 +2065,8 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-01",
-      "next": "Jithin connects the domain to Google Postmaster and checks the Brevo sample headers; review stats after this week's blast.",
+      "last_activity": "2026-12-02",
+      "next": "Mahiyar checks whether Brevo sends land in spam and shares one with Jithin; Jithin reviews Postmaster after this week's blast.",
       "keywords": [
         "spam",
         "deliverability",
@@ -1860,6 +2137,34 @@
           "text": "An email blast goes out this week; Postmaster stats will show then. Manual sends should be captured too.",
           "link": "b7u1j47u47g1jrm971hbkpf5fe",
           "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "mahiyar",
+          "text": "Test emails stopped delivering (to Sagar and himself); asked if anything changed on our end; checking Brevo too.",
+          "link": "7ekmmxt8mbn7jj6f4x7id7s31a",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Nothing changed on our end.",
+          "link": "u8b7iaem1brcxnhdryz5hhxrqr",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "mahiyar",
+          "text": "Test emails are fine; the issue was the email itself. Spam issue still to check.",
+          "link": "s6xic6i6xpn3xjbjoczspgqk7o",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "No domain reputation issue so far; backend emails reach the inbox on newer addresses. Were the Brevo sends hitting spam?",
+          "link": "5hruq74nw3noz8wx9zyh7t4ayy",
+          "flag": null
         }
       ]
     },
@@ -1922,25 +2227,20 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Assigned",
-      "status": "at-risk",
+      "stage": "Shipped",
+      "status": "shipped",
       "requested": "2026-12-01",
       "target": null,
-      "shipped": null,
+      "shipped": "2026-12-02",
       "product_note": null,
-      "last_activity": "2026-12-01",
-      "next": "Hansel shares the new banner image; Jijin swaps it on the platform.",
+      "last_activity": "2026-12-02",
+      "next": "Done. Walk the bugs and change-requests sheet at the weekly so fixes do not sit for a month.",
       "keywords": [
         "banner",
         "image",
         "bugs sheet"
       ],
-      "gaps": [
-        {
-          "q": "The banner change has sat in the bugs and change requests sheet for over a month. What is holding it up?",
-          "fix": "Jijin swaps the banner as soon as Hansel shares the image, and the team walks the bugs sheet at the weekly."
-        }
-      ],
+      "gaps": [],
       "timeline": [
         {
           "date": "2026-12-01",
@@ -1969,6 +2269,141 @@
           "text": "Asked Hansel for a new banner image.",
           "link": "kfenow8z978exfheum7u7ywngy",
           "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jijin_vj",
+          "text": "Banner updated on the platform.",
+          "link": "8qm9h5aad3dniryqbbq6m63urc",
+          "flag": "done"
+        }
+      ]
+    },
+    {
+      "id": "PS-25",
+      "title": "Custom email templates: new UI design for the club-level editor (Cubbon Classic)",
+      "type": "improvement",
+      "workstream": "platform",
+      "owners": [
+        "jijin_vj",
+        "hansel",
+        "jithinksunil"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Assigned",
+      "status": "on-track",
+      "requested": "2026-12-02",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-02",
+      "next": "Jijin implements Hansel's design on the frontend; Jithin confirms once it is on staging.",
+      "keywords": [
+        "custom email",
+        "email template",
+        "club emails"
+      ],
+      "links": [
+        {
+          "label": "Design (artifact)",
+          "url": "https://claude.ai/artifact/SkSr2E1pynhz4MQz7xu4i4#play-a63685ed6345"
+        }
+      ],
+      "gaps": [],
+      "timeline": [
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Opened a thread for the custom email template UI design changes; Hansel's design approved, Jijin to update the frontend.",
+          "link": "cgksfhtihjd39czb663w6abtae",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Design (artifact)",
+              "url": "https://claude.ai/artifact/SkSr2E1pynhz4MQz7xu4i4#play-a63685ed6345"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Good to have, but there is no custom request yet: should we work on this?",
+          "link": "ob1hdrp8e78kimhannxrukxb7h",
+          "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "jithinksunil",
+          "text": "Cubbon Classic wants this at club level; the event-level version stays parked.",
+          "link": "t7gkuysd43bm7xk8trbu5yg6iw",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "PS-26",
+      "title": "Festival comms: fill paid-cohort slots + Friends of FITTR launch",
+      "type": "improvement",
+      "workstream": "festival",
+      "owners": [
+        "mahiyar",
+        "arth"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Building",
+      "status": "on-track",
+      "requested": "2026-12-02",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-02",
+      "next": "Sagar confirms the go-live date with AG; Mahiyar sends the slot nudge to paid athletes; Arvind finds the FITTR POC.",
+      "keywords": [
+        "festival comms",
+        "fittr",
+        "slots",
+        "comms tracker"
+      ],
+      "links": [
+        {
+          "label": "Tracker",
+          "url": "https://claude.ai/artifact/Tj3FhmcEtCmqKMYtQu4wnT"
+        }
+      ],
+      "gaps": [
+        {
+          "q": "When is the festival go-live date? The FITTR send, the banner and the slot last call hang off it.",
+          "fix": "Sagar confirms the date with AG and posts it."
+        },
+        {
+          "q": "Who is our POC at FITTR?",
+          "fix": "Arvind finds the FITTR POC and agrees the flat discount and code name with them."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Comms plan for 2 Dec: nudge paid athletes to fill slots (about half still open), Friends of FITTR as one simple launch, socials story.",
+          "link": "66ojbet1kbremfyn9ruyynh66w",
+          "flag": null,
+          "refs": [
+            {
+              "label": "Tracker",
+              "url": "https://claude.ai/artifact/Tj3FhmcEtCmqKMYtQu4wnT"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "mahiyar",
+          "text": "Asked what else was done with FITTR beyond affiliate links when launching the festival.",
+          "link": "dtk6bfpacf8mffe4pqunftbg6e",
+          "flag": null
         }
       ]
     }
@@ -1982,6 +2417,10 @@
     "pgdgshptr7yuu8pjekjdbiugbc": "PS-22",
     "j5m5tkftmffkmfosme6oxneosh": "PS-23",
     "9fbgqusiqib9zeytftk6bsmwgh": "PS-24",
-    "d1qmk86mmffxpjij3ds1o6rrur": "PS-02"
+    "d1qmk86mmffxpjij3ds1o6rrur": "PS-02",
+    "cgksfhtihjd39czb663w6abtae": "PS-25",
+    "ky8yr9tx4tbhxpc85srfx9k9ja": "PS-04",
+    "qaks83cc5fnhdjnzk815tawnuy": "PS-15",
+    "pz4qts6c4j8sxy4xcx4zobwgyo": "PS-21"
   }
 }
