@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-12-02T21:15:04+05:30",
+  "updated": "2026-12-03T14:26:51+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -273,13 +273,13 @@
         "arth"
       ],
       "stage": "Testing",
-      "status": "at-risk",
+      "status": "on-track",
       "requested": "2026-11-09",
       "target": "2026-11-26",
       "shipped": null,
       "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
-      "last_activity": "2026-12-01",
-      "next": "Shravan posts the real state of the booking flow and the onboarding tracker; close the open review items.",
+      "last_activity": "2026-12-03",
+      "next": "Shravan finalises the Ironman Amdavad and Chennai base packages and updates the Noida packages in USD.",
       "gaps": [
         {
           "q": "The feature list landed on 19 Nov but the build started on 24 Nov for a 26 Nov launch. How do we give design and engineering more lead time on the next launch?",
@@ -373,6 +373,18 @@
           "text": "Asked what \"passport launched, 5+ onboarded\" in the retro means and what onboarded counts as.",
           "link": "98iyyoqjdircdy7rsco5duprbo",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "shravan",
+          "text": "Plan: update Noida packages in USD, figure HYROX Noida GTM channels, work on Ironman Amdavad and Chennai packages.",
+          "link": "socc8m6sob8gzcdny1nf15p5sw"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "shravan",
+          "text": "Today: share HYROX registration links with partners abroad, finalise Ironman base packages, write a corporate meetup concept note.",
+          "link": "jehgjyxcctriteuwkhi9ziceww"
         }
       ],
       "keywords": [
@@ -400,13 +412,13 @@
         "shravan"
       ],
       "stage": "Testing",
-      "status": "at-risk",
+      "status": "on-track",
       "requested": "2026-11-27",
       "target": null,
       "shipped": null,
       "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
-      "last_activity": "2026-12-02",
-      "next": "Shravan and Hansel test a non-INR booking via VPN and post results; Jijin finishes sort-by-date and pre-fill.",
+      "last_activity": "2026-12-03",
+      "next": "Jijin adds amount rounding and URL-based add-on selection on the Passport page; Shravan and Hansel test a non-INR booking.",
       "gaps": [
         {
           "q": "Who owns the passport booking flow and by when?",
@@ -542,6 +554,12 @@
           "text": "Forex charges are dynamic via the Razorpay endpoint: 1% international cost + markup + GST on fee and markup.",
           "link": "jjgyac8tatnbjq9fxt4aydqsfh",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jijin_vj",
+          "text": "Today: amount rounding logic and URL-based add-on selection on the Passport page.",
+          "link": "786deku1wpd79b3pnt6isdcbir"
         }
       ],
       "keywords": [
@@ -826,7 +844,7 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-02",
+      "last_activity": "2026-12-03",
       "next": "Raghav reviews the sponsorship document and deliverables; Hansel posts a plan per ask.",
       "links": [
         {
@@ -971,6 +989,18 @@
               "url": "https://www.linkedin.com/showcase/founders-peak"
             }
           ]
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jayanti",
+          "text": "Next Founders Peak event at Invictus sold out (tickets + sponsorship); military format was a tough sell, more repeats allowed.",
+          "link": "thhgx1m6zifxuy1fh6yfzzk8zw"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jayanti",
+          "text": "Women participation was hard to grow this time; many were not comfortable with the military format.",
+          "link": "7o64qpftkt8qxezn4zpb44m1sh"
         }
       ],
       "keywords": [
@@ -1080,14 +1110,14 @@
         "arth",
         "shravan"
       ],
-      "stage": "Assigned",
-      "status": "at-risk",
+      "stage": "Building",
+      "status": "on-track",
       "requested": "2026-11-09",
       "target": null,
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-12-02",
-      "next": "Arvind reviews Hansel's venue onboarding flow and answers Shoumik's club-link question; Shoumik starts the build.",
+      "last_activity": "2026-12-03",
+      "next": "Shoumik builds the venue onboarding screens from Hansel's handover and edge-case notes, then starts the membership module backend.",
       "gaps": [
         {
           "q": "Which clubs do we reach out to first, and what do their current apps do that we do not?",
@@ -1211,6 +1241,18 @@
           "text": "Nudged Arvind for feedback on the venue flow; Shoumik can start building once it is in, Hansel moves to the next task.",
           "link": "83k56ik31fgmjmhschtc7y8psc",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "shoumik",
+          "text": "Today: implement the venue onboarding design screens; start the membership module backend.",
+          "link": "1fs33o8zztno3nhk1yxt9k3ney"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "hansel",
+          "text": "Handing over the web and mobile club/gym/venue onboarding designs to Shoumik, with edge cases documented; moving to Discovery.",
+          "link": "x1h599qwtibomnmq3z3rridw4c"
         }
       ],
       "keywords": [
@@ -1245,14 +1287,20 @@
         "shravan",
         "arth"
       ],
-      "stage": "Product review",
-      "status": "blocked",
+      "stage": "Tech review",
+      "status": "on-track",
       "requested": "2026-11-09",
       "target": "2026-12-31",
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-01",
-      "next": "Jithin posts the migration dates and blocker in the Cubbon Classic thread; Arvind joins the migration calls.",
+      "last_activity": "2026-12-03",
+      "next": "Jithin and Rohit (with Chandra) meet this afternoon on the training-module migration architecture and post the decisions.",
+      "links": [
+        {
+          "label": "Artifact",
+          "url": "https://claude.ai/artifact/6ppHaBSzE3eTskq55UgjR2"
+        }
+      ],
       "gaps": [
         {
           "q": "Can everyone see the migration plan?",
@@ -1317,6 +1365,58 @@
           "text": "Asked Jithin to add Arvind to the migration calls going forward.",
           "link": "djknipntujyufgpia1g8u8fwzy",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "rohitsharma",
+          "text": "Today: peakst8 and Yoska fit integration, starting with onboarding and the athlete workflow.",
+          "link": "yakou8w55tyiur9f7dkgsnd9te"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Opened a thread on migrating the Yoska training module to peakst8.",
+          "link": "u6d34ohhy7fixjzcx7yudwmakw"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Asked Rohit for a call on the architectural decisions for the migration.",
+          "link": "y7sa5b1ou38dixrxstmp77m34w"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "avinash",
+          "text": "Asked to include Chandra in the call.",
+          "link": "1zjufp8drfrq3gex37tzg5dozc"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "rohitsharma",
+          "text": "Call set for the second half of the day.",
+          "link": "kn96u8xogf81uqcuyf41pm6hue"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Shared an artifact Rohit had shared earlier for the migration discussion.",
+          "link": "4yb7ohginpfq3fak6uk9i4mewo",
+          "refs": [
+            {
+              "label": "Artifact",
+              "url": "https://claude.ai/artifact/6ppHaBSzE3eTskq55UgjR2"
+            },
+            {
+              "label": "Artifact",
+              "url": "https://claude.ai/artifact/6ppHaBSzE3eTskq55UgjR2"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Shared one more file from Rohit for the migration discussion.",
+          "link": "srnebkfnfbgjxqa3wgbsdseh9y"
         }
       ],
       "keywords": [
@@ -1521,14 +1621,14 @@
       "reviewers": [
         "shravan"
       ],
-      "stage": "Assigned",
+      "stage": "Building",
       "status": "on-track",
       "requested": "2026-11-27",
       "target": "2026-12-05",
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-02",
-      "next": "Jithin + Shoumik build the HealthKit/Health Connect permission flow and backend config for this weekend's walkathon with FTW (Arvind's ask in the daily thread).",
+      "last_activity": "2026-12-03",
+      "next": "Arvind posts the HealthKit / Health Connect test results before the weekend walkathon; Jithin + Shoumik fix what comes up.",
       "gaps": [
         {
           "q": "The plan changed on 2 Dec from FTW building this to in-house. Is FTW aligned, and what do they still need from us for the weekend walkathon?",
@@ -1582,6 +1682,12 @@
           "text": "Jithin and Shoumik have bandwidth: HealthKit/Health Connect to be built in-house (Rohit too).",
           "link": "zgp1czxqntbizfdrb6sgsghqgc",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Today: testing Apple HealthKit and Google Health Connect; also Circle 5th-event pre-production check and Dec format planning.",
+          "link": "89m3wbmjaiypzya93tfhr1oago"
         }
       ],
       "keywords": [
@@ -1875,8 +1981,8 @@
       "target": "2026-12-07",
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-12-02",
-      "next": "Arvind answers Hansel's app-vs-web and training-plan questions; Hansel designs Discover (events + places) for the 7 Dec go-live.",
+      "last_activity": "2026-12-03",
+      "next": "Hansel and Shoumik apply the call minutes: one unified onboarding flow (copy per persona, mandatory fields) plus a club home page.",
       "keywords": [
         "training discovery",
         "training sessions",
@@ -1899,6 +2005,10 @@
         {
           "label": "Prototype (Arvind)",
           "url": "https://claude.ai/artifact/JsuvSreB1iYxb4kXRXM2y6"
+        },
+        {
+          "label": "Link",
+          "url": "https://app.peakst8.club/club/onboarding/new"
         }
       ],
       "gaps": [
@@ -2045,6 +2155,61 @@
           "text": "Asked: app or mobile web? Self-serve club onboarding or manual? Can clubs create training plans? Wants a product note first.",
           "link": "6kcfgyhy43gbict5wdxo7po3te",
           "flag": null
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Shared a video with the full details to give clarity on the Discover direction.",
+          "link": "shub8fys9ff6xbheru6u8epzco",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://supercut.ai/share/peakst8/YyqmC8Xl0dmnzy5a9g0dRK"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-02",
+          "who": "arth",
+          "text": "Asked Hansel to flag any important task this is blocking so it can be prioritised.",
+          "link": "p7fapr5tnp8sdkyrsghfactc1y"
+        },
+        {
+          "date": "2026-12-02",
+          "who": "hansel",
+          "text": "Asked again for direct feedback on the design; has flagged it as a blocker several times.",
+          "link": "j6te4t9b5pf5pbsjn9idde6rjw",
+          "flag": "gap"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "hansel",
+          "text": "No design feedback yet; adding a \"Who are you?\" step (club vs venue/gym). Asked Shoumik to start on the designs.",
+          "link": "icz7u5i9ebfw9j65grys43nnxh"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Proposed a call with Hansel and Shoumik; the video and product note explain why the flow needs a relook.",
+          "link": "n1wghdoy6pgp78prj5eozma4rc"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "shoumik",
+          "text": "Shared the current club onboarding flow for reference.",
+          "link": "mszbmwa7n3d5ugkkz9ts6popme",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://app.peakst8.club/club/onboarding/new"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Call minutes: one unified onboarding flow (look, persona copy, mandatory fields, bank details) + club home page; members tab in V2.",
+          "link": "7jhhziesujr48mmkpgixa6h76e"
         }
       ]
     },
@@ -2065,8 +2230,8 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-02",
-      "next": "Mahiyar checks whether Brevo sends land in spam and shares one with Jithin; Jithin reviews Postmaster after this week's blast.",
+      "last_activity": "2026-12-03",
+      "next": "Jithin confirms Postmaster is set up to close the spam fix, then moves to the admin dashboard + backend for Cubbon Classic.",
       "keywords": [
         "spam",
         "deliverability",
@@ -2165,6 +2330,18 @@
           "text": "No domain reputation issue so far; backend emails reach the inbox on newer addresses. Were the Brevo sends hitting spam?",
           "link": "5hruq74nw3noz8wx9zyh7t4ayy",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Focus today: fix the spam email issue; set up architecture decisions for the training module migration.",
+          "link": "6w4x6gzdd3r45y64y7p76bozqo"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Domain reputation checks look good; spam is sorted once Postmaster is set. Priority next: admin dashboard + backend for Cubbon Classic.",
+          "link": "hob59y9zwjgrtyg4ffgn78exko"
         }
       ]
     },
@@ -2292,14 +2469,14 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Assigned",
+      "stage": "Building",
       "status": "on-track",
       "requested": "2026-12-02",
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-02",
-      "next": "Jijin implements Hansel's design on the frontend; Jithin confirms once it is on staging.",
+      "last_activity": "2026-12-03",
+      "next": "Arvind reviews Jijin's pushed UI so the simpler version can ship; keep watching for further template requests.",
       "keywords": [
         "custom email",
         "email template",
@@ -2339,6 +2516,18 @@
           "text": "Cubbon Classic wants this at club level; the event-level version stays parked.",
           "link": "t7gkuysd43bm7xk8trbu5yg6iw",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Ship whatever simpler version we can; watch for requests before building it out fully.",
+          "link": "91rk8m4f1ffmdnn939q5aiijxr"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jijin_vj",
+          "text": "Custom email template UI done per Hansel's design and pushed.",
+          "link": "t1sht5rmstrmty58yfwzwbwtsc"
         }
       ]
     },
@@ -2360,7 +2549,7 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-02",
+      "last_activity": "2026-12-03",
       "next": "Sagar confirms the go-live date with AG; Mahiyar sends the slot nudge to paid athletes; Arvind finds the FITTR POC.",
       "keywords": [
         "festival comms",
@@ -2404,6 +2593,212 @@
           "text": "Asked what else was done with FITTR beyond affiliate links when launching the festival.",
           "link": "dtk6bfpacf8mffe4pqunftbg6e",
           "flag": null
+        },
+        {
+          "date": "2026-12-03",
+          "who": "shravan",
+          "text": "With FITTR we did four things: a video with JC, Dilip and Nithin, a discount affiliate link, coach links and an in-app banner.",
+          "link": "uo6fn4zi77nstbtmemw87341hw"
+        }
+      ]
+    },
+    {
+      "id": "PS-27",
+      "title": "Daily Updates bot: duplicate posts from two schedulers; move to one 9 AM IST trigger",
+      "type": "bug",
+      "workstream": "platform",
+      "owners": [
+        "jithinksunil",
+        "arth"
+      ],
+      "reviewers": [
+        "shravan"
+      ],
+      "stage": "Building",
+      "status": "on-track",
+      "requested": "2026-12-03",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-03",
+      "next": "Jithin confirms tomorrow's Daily Updates post arrives once, on time, from the Cloudflare cron.",
+      "keywords": [
+        "daily updates",
+        "cron",
+        "github action",
+        "cloudflare",
+        "duplicate"
+      ],
+      "links": [],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jithin drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Two jobs seem to post the Daily Updates in parallel; asked Arvind to check the repo on Arvind's personal account.",
+          "link": "16ec9psw5jn1fe5x59ofiqc61e"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "The 10:10 update was sent from outside the org.",
+          "link": "59xr5bkpmtykikeii84dpfuc7o"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Was debugging that.",
+          "link": "7sc337dotfyi38wichepp9hojw"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Second job was a scheduled task on Arvind's Mac, now off; asked Jithin to move the job to 9 AM IST so the tracker is fresh.",
+          "link": "dpnquz54zfyotdjsffhotyrngo"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "GitHub Actions doesn't trigger on time, so deployed a Cloudflare Workers cron at 9 AM.",
+          "link": "uq7yksc3yjd8m8dcobqhgbiu1y"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Expect an on-time update message daily from tomorrow.",
+          "link": "1id5rhntob8etqnp1noddyrrsy"
+        }
+      ]
+    },
+    {
+      "id": "PS-28",
+      "title": "Content experiment automation",
+      "type": "feature",
+      "workstream": "gtm",
+      "owners": [
+        "jithinksunil"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Requested",
+      "status": "on-track",
+      "requested": "2026-12-03",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-03",
+      "next": "Jithin experiments with the content automation when there is bandwidth (Arvind's go-ahead); Cubbon work comes first.",
+      "keywords": [
+        "content experiment",
+        "content automation",
+        "content"
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/peakst8-Basecamp/content-experiment-automation"
+        }
+      ],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jithin drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "who": "jithinksunil",
+          "text": "Asked Arvind whether to take any action on the content experiment automation repo.",
+          "link": "bp6nbhsapjdc5mh355uiscrg3r",
+          "refs": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/peakst8-Basecamp/content-experiment-automation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PS-29",
+      "title": "Dub.co integration: short custom links that keep UTM parameters",
+      "type": "feature",
+      "workstream": "fp",
+      "owners": [
+        "jijin_vj"
+      ],
+      "reviewers": [
+        "shravan"
+      ],
+      "stage": "Assigned",
+      "status": "on-track",
+      "requested": "2026-12-03",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-03",
+      "next": "Jijin scopes the Dub.co API integration for short custom links with UTM tags (backlog, not a priority).",
+      "keywords": [
+        "dub",
+        "short links",
+        "utm",
+        "custom links"
+      ],
+      "links": [
+        {
+          "label": "Link",
+          "url": "https://mattermost.ps8.in/peakst8/pl/kuj8ojyk1fgeddf5nqz4cbnfjw"
+        }
+      ],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jijin drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-03",
+          "who": "shravan",
+          "text": "Backlog idea: Dub.co integration to turn URLs into short custom links (e.g. ps8.club/fp-blr-01) keeping UTM tracking.",
+          "link": "kuj8ojyk1fgeddf5nqz4cbnfjw",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://ps8.club/fp-blr-01"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Asked Jijin to pick this up.",
+          "link": "8dkf3z1guir3dnmoxabkq9i83h"
+        },
+        {
+          "date": "2026-12-03",
+          "who": "arth",
+          "text": "Asked Jijin in the daily thread about bandwidth for the Dub.co links.",
+          "link": "sgueunmgnpnjtqmfwbuoretjfr",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://mattermost.ps8.in/peakst8/pl/kuj8ojyk1fgeddf5nqz4cbnfjw"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-03",
+          "who": "jijin_vj",
+          "text": "Has bandwidth and will pick this up.",
+          "link": "6njcktj9cbbrxbx4bf79k48ith"
         }
       ]
     }
@@ -2421,6 +2816,15 @@
     "cgksfhtihjd39czb663w6abtae": "PS-25",
     "ky8yr9tx4tbhxpc85srfx9k9ja": "PS-04",
     "qaks83cc5fnhdjnzk815tawnuy": "PS-15",
-    "pz4qts6c4j8sxy4xcx4zobwgyo": "PS-21"
+    "pz4qts6c4j8sxy4xcx4zobwgyo": "PS-21",
+    "xtfjd7tzptn6ze1ee7o1gp17yw": "PS-01",
+    "fh8auu79ebbm3cxgapdx1swonh": "PS-29",
+    "thhgx1m6zifxuy1fh6yfzzk8zw": "PS-07",
+    "7o64qpftkt8qxezn4zpb44m1sh": "PS-07",
+    "u6d34ohhy7fixjzcx7yudwmakw": "PS-11",
+    "dtk6bfpacf8mffe4pqunftbg6e": "PS-26",
+    "16ec9psw5jn1fe5x59ofiqc61e": "PS-27",
+    "kuj8ojyk1fgeddf5nqz4cbnfjw": "PS-29",
+    "6njcktj9cbbrxbx4bf79k48ith": "PS-29"
   }
 }
