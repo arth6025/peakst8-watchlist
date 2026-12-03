@@ -14,12 +14,11 @@ Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json 
 
 | When | Job | What it does |
 |---|---|---|
-| **06:00 IST**, every day | `collect` | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
+| **06:00 IST**, every day | `collect` (`watchlist.yml`) | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
+| **09:00 IST**, every day | `post` (`daily-update.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK` webhook, with a link to this watchlist. |
 
-It runs on **GitHub Actions**, started each day by a **Cloudflare Worker** cron (`cloudflare/`). No server, no laptop.
-
-The morning "Daily Updates" prompt in #team-platform is not posted from here: it's owned by the
-`peakst8-mattermost` repo (`.github/workflows/daily-update.yml`), and its message links to this watchlist.
+Both run on **GitHub Actions**, started on time by one **Cloudflare Worker** (`cloudflare/`, `watchlist-trigger`)
+with two crons. Which cron starts which workflow is the `JOBS` map in `cloudflare/src/index.js`. No server, no laptop.
 
 ---
 
@@ -29,10 +28,11 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
 - It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
-- The workflow is at `.github/workflows/watchlist.yml`. It has no GitHub cron: a Cloudflare Worker starts it.
+- The workflows are `.github/workflows/watchlist.yml` and `daily-update.yml`. Neither has a GitHub cron: a Cloudflare Worker starts them.
+- Repo secret `MM_TEAM_PLATFORM_WEBHOOK`: the "Platform daily update" incoming webhook URL (used by `daily-update.yml`).
   - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
 - Create a fine-grained GitHub token: this repo only, permission **Actions: Read and write**.
-- Deploy the Worker (it calls GitHub's `workflow_dispatch` at 00:30 UTC = 06:00 IST):
+- Deploy the Worker (it calls GitHub's `workflow_dispatch` at 00:30 UTC = 06:00 IST and 03:30 UTC = 09:00 IST):
   ```
   cd cloudflare
   npx wrangler login
@@ -128,7 +128,7 @@ scripts/fetch.mjs        06:00 job, step 1: new posts → inbox/posts.json (reda
 claude/collect-prompt.md 06:00 job, step 2: Claude's instructions for updating tasks.json
 scripts/check.mjs        06:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
-.github/workflows/       GitHub Actions workflow (06:00 collect)
+.github/workflows/       GitHub Actions workflows (06:00 collect, 09:00 daily-update post)
 cloudflare/              Worker whose daily cron starts the workflow
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
