@@ -1,6 +1,6 @@
 # Worker that starts the daily-update workflow (Daily Updates post in #team-platform) at 09:00 IST.
-# Deploy: cd cloudflare && npx wrangler deploy -c daily-update.wrangler.toml
-# Secret:  npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml   (same token as watchlist-trigger)
+# Deploy: cd cloudflare && npx wrangler deploy -c daily-update-team-platform.wrangler.toml
+# Secret:  npx wrangler secret put GH_TOKEN -c daily-update-team-platform.wrangler.toml   (same token as watchlist-trigger)
 name = "daily-update-trigger-team-platform"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -11,5 +11,5 @@ crons = ["30 3 * * *"]
 
 [vars]
 GH_REPO = "peakst8-Basecamp/internal-scheduler"
-GH_WORKFLOW = "daily-update.yml"
+GH_WORKFLOW = "daily-update-team-platform.yml"
 GH_REF = "main"

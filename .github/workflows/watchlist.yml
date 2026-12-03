@@ -3,7 +3,7 @@ name: watchlist
 on:
   # Started at 06:00 IST every day by the Cloudflare Worker in cloudflare/ (workflow_dispatch), not by a GitHub cron.
   # It collects the previous day's posts into data/tasks.json. You can also run it by hand from the Actions tab.
-  # The daily "post your update" prompt is daily-update.yml in this repo (09:00 IST, same Worker).
+  # The daily "post your update" prompt is daily-update-team-*.yml in this repo (09:00 IST, own Workers).
   workflow_dispatch:
 
 permissions:

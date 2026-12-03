@@ -15,11 +15,11 @@ Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json 
 | When | Job | What it does |
 |---|---|---|
 | **06:00 IST**, every day | `collect` (`watchlist.yml`) | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
-| **09:00 IST**, every day | `post` (`daily-update.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK` webhook, with a link to this watchlist. |
-| **09:00 IST**, every day | `post` (`daily-update-team-ems.yml`) | Posts the same "Daily Updates" thread in the Team EMS channel through the `MM_TEAM_EMS_WEBHOOK` webhook, without the watchlist link. |
+| **09:00 IST**, every day | `post` (`daily-update-team-platform.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK_URL` webhook, with a link to this watchlist. |
+| **09:00 IST**, every day | `post` (`daily-update-team-ems.yml`) | Posts the same "Daily Updates" thread in the Team EMS channel through the `MM_TEAM_EMS_WEBHOOK_URL` webhook, without the watchlist link. |
 
 All run on **GitHub Actions**, each started on time by its own **Cloudflare Worker** (`cloudflare/`, same code):
-`watchlist-trigger` (`wrangler.toml`, 06:00 IST), `daily-update-trigger-team-platform` (`daily-update.wrangler.toml`, 09:00 IST)
+`watchlist-trigger` (`wrangler.toml`, 06:00 IST), `daily-update-trigger-team-platform` (`daily-update-team-platform.wrangler.toml`, 09:00 IST)
 and `daily-update-trigger-team-ems` (`daily-update-team-ems.wrangler.toml`, 09:00 IST). No server, no laptop.
 
 ---
@@ -30,9 +30,9 @@ and `daily-update-trigger-team-ems` (`daily-update-team-ems.wrangler.toml`, 09:0
 - It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
-- The workflows are `.github/workflows/watchlist.yml`, `daily-update.yml` and `daily-update-team-ems.yml`. None has a GitHub cron: Cloudflare Workers start them.
-- Repo secret `MM_TEAM_PLATFORM_WEBHOOK`: the "Platform daily update" incoming webhook URL (used by `daily-update.yml`).
-- Repo secret `MM_TEAM_EMS_WEBHOOK`: an incoming webhook URL locked to the Team EMS channel (used by `daily-update-team-ems.yml`).
+- The workflows are `.github/workflows/watchlist.yml`, `daily-update-team-platform.yml` and `daily-update-team-ems.yml`. None has a GitHub cron: Cloudflare Workers start them.
+- Repo secret `MM_TEAM_PLATFORM_WEBHOOK_URL`: the "Platform daily update" incoming webhook URL (used by `daily-update-team-platform.yml`).
+- Repo secret `MM_TEAM_EMS_WEBHOOK_URL`: an incoming webhook URL locked to the Team EMS channel (used by `daily-update-team-ems.yml`).
   - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
 - Create a fine-grained GitHub token: this repo only, permission **Actions: Read and write**.
 - Deploy the Workers (each calls GitHub's `workflow_dispatch` on its cron; the same token goes in each):
@@ -42,9 +42,9 @@ and `daily-update-trigger-team-ems` (`daily-update-team-ems.wrangler.toml`, 09:0
   # watchlist-trigger: 00:30 UTC = 06:00 IST → watchlist.yml
   npx wrangler deploy
   npx wrangler secret put GH_TOKEN                               # paste the token
-  # daily-update-trigger-team-platform: 03:30 UTC = 09:00 IST → daily-update.yml
-  npx wrangler deploy -c daily-update.wrangler.toml
-  npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml # same token
+  # daily-update-trigger-team-platform: 03:30 UTC = 09:00 IST → daily-update-team-platform.yml
+  npx wrangler deploy -c daily-update-team-platform.wrangler.toml
+  npx wrangler secret put GH_TOKEN -c daily-update-team-platform.wrangler.toml # same token
   # daily-update-trigger-team-ems: 03:30 UTC = 09:00 IST → daily-update-team-ems.yml
   npx wrangler deploy -c daily-update-team-ems.wrangler.toml
   npx wrangler secret put GH_TOKEN -c daily-update-team-ems.wrangler.toml # same token

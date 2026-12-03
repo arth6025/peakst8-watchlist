@@ -1,7 +1,7 @@
 # Worker that starts the watchlist workflow at 06:00 IST (GitHub's own cron runs hours late).
 # Deploy: cd cloudflare && npx wrangler deploy
 # Secret:  npx wrangler secret put GH_TOKEN   (fine-grained PAT with "Actions: Read and write" on this repo)
-# The daily-update Worker uses the same code: see daily-update.wrangler.toml.
+# The daily-update Workers use the same code: see daily-update-team-*.wrangler.toml.
 name = "watchlist-trigger"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
