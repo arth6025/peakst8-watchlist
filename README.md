@@ -16,10 +16,11 @@ Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json 
 |---|---|---|
 | **06:00 IST**, every day | `collect` (`watchlist.yml`) | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 | **09:00 IST**, every day | `post` (`daily-update.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK` webhook, with a link to this watchlist. |
+| **09:00 IST**, every day | `post` (`daily-update-team-ems.yml`) | Posts the same "Daily Updates" thread in the Team EMS channel through the `MM_TEAM_EMS_WEBHOOK` webhook, without the watchlist link. |
 
-Both run on **GitHub Actions**, each started on time by its own **Cloudflare Worker** (`cloudflare/`, same code):
-`watchlist-trigger` (`wrangler.toml`, 06:00 IST) and `daily-update-trigger-team-platform` (`daily-update.wrangler.toml`, 09:00 IST).
-No server, no laptop.
+All run on **GitHub Actions**, each started on time by its own **Cloudflare Worker** (`cloudflare/`, same code):
+`watchlist-trigger` (`wrangler.toml`, 06:00 IST), `daily-update-trigger-team-platform` (`daily-update.wrangler.toml`, 09:00 IST)
+and `daily-update-trigger-team-ems` (`daily-update-team-ems.wrangler.toml`, 09:00 IST). No server, no laptop.
 
 ---
 
@@ -29,11 +30,12 @@ No server, no laptop.
 - It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
-- The workflows are `.github/workflows/watchlist.yml` and `daily-update.yml`. Neither has a GitHub cron: a Cloudflare Worker starts them.
+- The workflows are `.github/workflows/watchlist.yml`, `daily-update.yml` and `daily-update-team-ems.yml`. None has a GitHub cron: Cloudflare Workers start them.
 - Repo secret `MM_TEAM_PLATFORM_WEBHOOK`: the "Platform daily update" incoming webhook URL (used by `daily-update.yml`).
+- Repo secret `MM_TEAM_EMS_WEBHOOK`: an incoming webhook URL locked to the Team EMS channel (used by `daily-update-team-ems.yml`).
   - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
 - Create a fine-grained GitHub token: this repo only, permission **Actions: Read and write**.
-- Deploy the two Workers (each calls GitHub's `workflow_dispatch` on its cron; the same token goes in both):
+- Deploy the Workers (each calls GitHub's `workflow_dispatch` on its cron; the same token goes in each):
   ```
   cd cloudflare
   npx wrangler login
@@ -43,6 +45,9 @@ No server, no laptop.
   # daily-update-trigger-team-platform: 03:30 UTC = 09:00 IST → daily-update.yml
   npx wrangler deploy -c daily-update.wrangler.toml
   npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml # same token
+  # daily-update-trigger-team-ems: 03:30 UTC = 09:00 IST → daily-update-team-ems.yml
+  npx wrangler deploy -c daily-update-team-ems.wrangler.toml
+  npx wrangler secret put GH_TOKEN -c daily-update-team-ems.wrangler.toml # same token
   ```
 - Check: Cloudflare dashboard → Workers → each Worker → Settings → Triggers shows its cron.
 
@@ -133,8 +138,8 @@ scripts/fetch.mjs        06:00 job, step 1: new posts → inbox/posts.json (reda
 claude/collect-prompt.md 06:00 job, step 2: Claude's instructions for updating tasks.json
 scripts/check.mjs        06:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
-.github/workflows/       GitHub Actions workflows (06:00 collect, 09:00 daily-update post)
-cloudflare/              two Workers (watchlist-trigger, daily-update-trigger-team-platform) whose crons start the workflows
+.github/workflows/       GitHub Actions workflows (06:00 collect, 09:00 daily-update posts)
+cloudflare/              Workers (watchlist-trigger, daily-update-trigger-team-platform, daily-update-trigger-team-ems) whose crons start the workflows
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 

@@ -1,0 +1,15 @@
+# Worker that starts the Team EMS daily-update workflow (Daily Updates post in the Team EMS channel) at 09:00 IST.
+# Deploy: cd cloudflare && npx wrangler deploy -c daily-update-team-ems.wrangler.toml
+# Secret:  npx wrangler secret put GH_TOKEN -c daily-update-team-ems.wrangler.toml   (same token as watchlist-trigger)
+name = "daily-update-trigger-team-ems"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Cron is in UTC. 03:30 UTC = 09:00 IST, every day.
+crons = ["30 3 * * *"]
+
+[vars]
+GH_REPO = "peakst8-Basecamp/internal-scheduler"
+GH_WORKFLOW = "daily-update-team-ems.yml"
+GH_REF = "main"
