@@ -1,16 +1,16 @@
-# Cloudflare Worker that starts this repo's GitHub workflows on time (GitHub's own cron runs hours late).
-# Which cron starts which workflow is in src/index.js (JOBS). Deploy: cd cloudflare && npx wrangler deploy
+# Worker that starts the watchlist workflow at 06:00 IST (GitHub's own cron runs hours late).
+# Deploy: cd cloudflare && npx wrangler deploy
 # Secret:  npx wrangler secret put GH_TOKEN   (fine-grained PAT with "Actions: Read and write" on this repo)
+# The daily-update Worker uses the same code: see daily-update.wrangler.toml.
 name = "watchlist-trigger"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
 [triggers]
-# Cron is in UTC (India has no daylight saving).
-#   00:30 UTC = 06:00 IST → watchlist.yml
-#   03:30 UTC = 09:00 IST → daily-update.yml
-crons = ["30 0 * * *", "30 3 * * *"]
+# Cron is in UTC. 00:30 UTC = 06:00 IST, every day.
+crons = ["30 0 * * *"]
 
 [vars]
 GH_REPO = "peakst8-Basecamp/internal-scheduler"
+GH_WORKFLOW = "watchlist.yml"
 GH_REF = "main"

@@ -17,8 +17,9 @@ Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json 
 | **06:00 IST**, every day | `collect` (`watchlist.yml`) | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 | **09:00 IST**, every day | `post` (`daily-update.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK` webhook, with a link to this watchlist. |
 
-Both run on **GitHub Actions**, started on time by one **Cloudflare Worker** (`cloudflare/`, `watchlist-trigger`)
-with two crons. Which cron starts which workflow is the `JOBS` map in `cloudflare/src/index.js`. No server, no laptop.
+Both run on **GitHub Actions**, each started on time by its own **Cloudflare Worker** (`cloudflare/`, same code):
+`watchlist-trigger` (`wrangler.toml`, 06:00 IST) and `daily-update-trigger` (`daily-update.wrangler.toml`, 09:00 IST).
+No server, no laptop.
 
 ---
 
@@ -32,14 +33,18 @@ with two crons. Which cron starts which workflow is the `JOBS` map in `cloudflar
 - Repo secret `MM_TEAM_PLATFORM_WEBHOOK`: the "Platform daily update" incoming webhook URL (used by `daily-update.yml`).
   - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
 - Create a fine-grained GitHub token: this repo only, permission **Actions: Read and write**.
-- Deploy the Worker (it calls GitHub's `workflow_dispatch` at 00:30 UTC = 06:00 IST and 03:30 UTC = 09:00 IST):
+- Deploy the two Workers (each calls GitHub's `workflow_dispatch` on its cron; the same token goes in both):
   ```
   cd cloudflare
   npx wrangler login
-  npx wrangler secret put GH_TOKEN   # paste the token
+  # watchlist-trigger: 00:30 UTC = 06:00 IST → watchlist.yml
   npx wrangler deploy
+  npx wrangler secret put GH_TOKEN                               # paste the token
+  # daily-update-trigger: 03:30 UTC = 09:00 IST → daily-update.yml
+  npx wrangler deploy -c daily-update.wrangler.toml
+  npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml # same token
   ```
-- Check: Cloudflare dashboard → Workers → `watchlist-trigger` → Settings → Triggers shows the cron.
+- Check: Cloudflare dashboard → Workers → each Worker → Settings → Triggers shows its cron.
 
 ### 3. Create the Mattermost bot
 - Go to System Console → **Integrations → Bot Accounts → Add Bot Account**.
@@ -129,7 +134,7 @@ claude/collect-prompt.md 06:00 job, step 2: Claude's instructions for updating t
 scripts/check.mjs        06:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
 .github/workflows/       GitHub Actions workflows (06:00 collect, 09:00 daily-update post)
-cloudflare/              Worker whose daily cron starts the workflow
+cloudflare/              two Workers (watchlist-trigger, daily-update-trigger) whose crons start the workflows
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 
