@@ -5,7 +5,7 @@ works out which project and task each one belongs to, and keeps the watchlist up
 stage, link and gap, in one place. Nobody updates it by hand.
 
 ```
-Mattermost posts ──► crawler (21:00 IST, daily) ──► data/tasks.json ──► watchlist page
+Mattermost posts ──► crawler (00:00 IST, daily) ──► data/tasks.json ──► watchlist page
 ```
 
 - **Always current:** it re-reads everything posted since its last run, so no update is missed, even if a run is skipped.
@@ -14,7 +14,7 @@ Mattermost posts ──► crawler (21:00 IST, daily) ──► data/tasks.json 
 
 | When | Job | What it does |
 |---|---|---|
-| **21:00 IST**, every day | `collect` | Reads the day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
+| **00:00 IST** (midnight), every day | `collect` | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 
 It runs on **GitHub Actions**. No server, no laptop.
 
@@ -115,11 +115,11 @@ Everything is in `data/tasks.json`:
 ```
 index.html               the page (static, no build)
 data/tasks.json          tasks + config: the only file the cron changes
-scripts/fetch.mjs        21:00 job, step 1: new posts → inbox/posts.json (redacted)
-claude/collect-prompt.md 21:00 job, step 2: Claude's instructions for updating tasks.json
-scripts/check.mjs        21:00 job, step 3: reject a bad edit, stamp `updated`
+scripts/fetch.mjs        00:00 job, step 1: new posts → inbox/posts.json (redacted)
+claude/collect-prompt.md 00:00 job, step 2: Claude's instructions for updating tasks.json
+scripts/check.mjs        00:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
-.github/workflows/       GitHub Actions workflow (21:00 collect)
+.github/workflows/       GitHub Actions workflow (00:00 collect)
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 

@@ -2,7 +2,7 @@ name: watchlist
 
 on:
   schedule:
-    - cron: "30 15 * * *"    # 21:00 IST, every day → collect the day's posts into data/tasks.json
+    - cron: "30 18 * * *"    # 00:00 IST (midnight), every day → collect the previous day's posts into data/tasks.json
   # The daily "post your update" prompt is owned by the peakst8-mattermost repo (daily-update.yml).
   workflow_dispatch:
 
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 21:00 IST: fetch every new post → Claude updates data/tasks.json → a script checks the edit → commit.
+  # 00:00 IST: fetch every new post → Claude updates data/tasks.json → a script checks the edit → commit.
   # If Claude isn't set up, fails, or its edit breaks a rule, the job fails and nothing is committed.
   collect:
     runs-on: ubuntu-latest
@@ -69,6 +69,6 @@ jobs:
           git config user.email "watchlist@users.noreply.github.com"
           git add data/tasks.json
           git diff --cached --quiet && echo "no changes" && exit 0
-          { echo "watch: $(TZ=Asia/Kolkata date +'%a %d %b') · $(head -1 inbox/commit.txt)"; tail -n +2 inbox/commit.txt; } > inbox/msg.txt
+          { echo "watch: $(TZ=Asia/Kolkata date -d yesterday +'%a %d %b') · $(head -1 inbox/commit.txt)"; tail -n +2 inbox/commit.txt; } > inbox/msg.txt
           git commit -F inbox/msg.txt
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:${GITHUB_REF_NAME}
