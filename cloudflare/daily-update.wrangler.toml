@@ -1,7 +1,7 @@
 # Worker that starts the daily-update workflow (Daily Updates post in #team-platform) at 09:00 IST.
 # Deploy: cd cloudflare && npx wrangler deploy -c daily-update.wrangler.toml
 # Secret:  npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml   (same token as watchlist-trigger)
-name = "daily-update-trigger"
+name = "daily-update-trigger-team-platform"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 

@@ -18,7 +18,7 @@ Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json 
 | **09:00 IST**, every day | `post` (`daily-update.yml`) | Posts the "Daily Updates" thread in #team-platform through the `MM_TEAM_PLATFORM_WEBHOOK` webhook, with a link to this watchlist. |
 
 Both run on **GitHub Actions**, each started on time by its own **Cloudflare Worker** (`cloudflare/`, same code):
-`watchlist-trigger` (`wrangler.toml`, 06:00 IST) and `daily-update-trigger` (`daily-update.wrangler.toml`, 09:00 IST).
+`watchlist-trigger` (`wrangler.toml`, 06:00 IST) and `daily-update-trigger-team-platform` (`daily-update.wrangler.toml`, 09:00 IST).
 No server, no laptop.
 
 ---
@@ -40,7 +40,7 @@ No server, no laptop.
   # watchlist-trigger: 00:30 UTC = 06:00 IST → watchlist.yml
   npx wrangler deploy
   npx wrangler secret put GH_TOKEN                               # paste the token
-  # daily-update-trigger: 03:30 UTC = 09:00 IST → daily-update.yml
+  # daily-update-trigger-team-platform: 03:30 UTC = 09:00 IST → daily-update.yml
   npx wrangler deploy -c daily-update.wrangler.toml
   npx wrangler secret put GH_TOKEN -c daily-update.wrangler.toml # same token
   ```
@@ -134,7 +134,7 @@ claude/collect-prompt.md 06:00 job, step 2: Claude's instructions for updating t
 scripts/check.mjs        06:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
 .github/workflows/       GitHub Actions workflows (06:00 collect, 09:00 daily-update post)
-cloudflare/              two Workers (watchlist-trigger, daily-update-trigger) whose crons start the workflows
+cloudflare/              two Workers (watchlist-trigger, daily-update-trigger-team-platform) whose crons start the workflows
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 

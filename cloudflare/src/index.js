@@ -2,7 +2,7 @@
 // The job itself still runs on GitHub Actions: this only decides *when* it starts.
 // Two Workers share this file, one per config:
 //   wrangler.toml              → watchlist-trigger     06:00 IST → watchlist.yml
-//   daily-update.wrangler.toml → daily-update-trigger  09:00 IST → daily-update.yml
+//   daily-update.wrangler.toml → daily-update-trigger-team-platform  09:00 IST → daily-update.yml
 
 const MAX_ATTEMPTS = 3;
 
