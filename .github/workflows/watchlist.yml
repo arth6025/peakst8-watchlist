@@ -1,8 +1,8 @@
 name: watchlist
 
 on:
-  schedule:
-    - cron: "30 18 * * *"    # 00:00 IST (midnight), every day → collect the previous day's posts into data/tasks.json
+  # Started at 06:00 IST every day by the Cloudflare Worker in cloudflare/ (workflow_dispatch), not by a GitHub cron.
+  # It collects the previous day's posts into data/tasks.json. You can also run it by hand from the Actions tab.
   # The daily "post your update" prompt is owned by the peakst8-mattermost repo (daily-update.yml).
   workflow_dispatch:
 
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 00:00 IST: fetch every new post → Claude updates data/tasks.json → a script checks the edit → commit.
+  # 06:00 IST: fetch every new post → Claude updates data/tasks.json → a script checks the edit → commit.
   # If Claude isn't set up, fails, or its edit breaks a rule, the job fails and nothing is committed.
   collect:
     runs-on: ubuntu-latest

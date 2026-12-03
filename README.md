@@ -5,7 +5,7 @@ works out which project and task each one belongs to, and keeps the watchlist up
 stage, link and gap, in one place. Nobody updates it by hand.
 
 ```
-Mattermost posts ──► crawler (00:00 IST, daily) ──► data/tasks.json ──► watchlist page
+Mattermost posts ──► crawler (06:00 IST, daily) ──► data/tasks.json ──► watchlist page
 ```
 
 - **Always current:** it re-reads everything posted since its last run, so no update is missed, even if a run is skipped.
@@ -14,9 +14,9 @@ Mattermost posts ──► crawler (00:00 IST, daily) ──► data/tasks.json 
 
 | When | Job | What it does |
 |---|---|---|
-| **00:00 IST** (midnight), every day | `collect` | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
+| **06:00 IST**, every day | `collect` | Reads the previous day's posts from the work channels and updates `data/tasks.json`. The page redeploys. |
 
-It runs on **GitHub Actions**. No server, no laptop.
+It runs on **GitHub Actions**, started each day by a **Cloudflare Worker** cron (`cloudflare/`). No server, no laptop.
 
 The morning "Daily Updates" prompt in #team-platform is not posted from here: it's owned by the
 `peakst8-mattermost` repo (`.github/workflows/daily-update.yml`), and its message links to this watchlist.
@@ -29,8 +29,17 @@ The morning "Daily Updates" prompt in #team-platform is not posted from here: it
 - It lives at `peakst8-Basecamp/internal-scheduler` (public). Move or rename it if you prefer.
 
 ### 2. Turn on the cron
-- The workflow is at `.github/workflows/watchlist.yml`. It starts running once it's pushed to `main`.
+- The workflow is at `.github/workflows/watchlist.yml`. It has no GitHub cron: a Cloudflare Worker starts it.
   - Pushing a workflow file needs a token with the `workflow` scope (`gh auth refresh -s workflow`).
+- Create a fine-grained GitHub token: this repo only, permission **Actions: Read and write**.
+- Deploy the Worker (it calls GitHub's `workflow_dispatch` at 00:30 UTC = 06:00 IST):
+  ```
+  cd cloudflare
+  npx wrangler login
+  npx wrangler secret put GH_TOKEN   # paste the token
+  npx wrangler deploy
+  ```
+- Check: Cloudflare dashboard → Workers → `watchlist-trigger` → Settings → Triggers shows the cron.
 
 ### 3. Create the Mattermost bot
 - Go to System Console → **Integrations → Bot Accounts → Add Bot Account**.
@@ -115,11 +124,12 @@ Everything is in `data/tasks.json`:
 ```
 index.html               the page (static, no build)
 data/tasks.json          tasks + config: the only file the cron changes
-scripts/fetch.mjs        00:00 job, step 1: new posts → inbox/posts.json (redacted)
-claude/collect-prompt.md 00:00 job, step 2: Claude's instructions for updating tasks.json
-scripts/check.mjs        00:00 job, step 3: reject a bad edit, stamp `updated`
+scripts/fetch.mjs        06:00 job, step 1: new posts → inbox/posts.json (redacted)
+claude/collect-prompt.md 06:00 job, step 2: Claude's instructions for updating tasks.json
+scripts/check.mjs        06:00 job, step 3: reject a bad edit, stamp `updated`
 scripts/lib.mjs          shared helpers (API, IST timestamp, redaction)
-.github/workflows/       GitHub Actions workflow (00:00 collect)
+.github/workflows/       GitHub Actions workflow (06:00 collect)
+cloudflare/              Worker whose daily cron starts the workflow
 claude/skill, scheduler  older versions of the jobs as Claude scheduled tasks
 ```
 

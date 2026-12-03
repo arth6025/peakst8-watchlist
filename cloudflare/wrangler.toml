@@ -1,0 +1,15 @@
+# Cloudflare Worker that starts the GitHub "watchlist" workflow once a day.
+# Deploy: cd cloudflare && npx wrangler deploy
+# Secret:  npx wrangler secret put GH_TOKEN   (fine-grained PAT, this repo only, "Actions: Read and write")
+name = "watchlist-trigger"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Cron is in UTC. 00:30 UTC = 06:00 IST, every day.
+crons = ["30 0 * * *"]
+
+[vars]
+GH_REPO = "peakst8-Basecamp/internal-scheduler"
+GH_WORKFLOW = "watchlist.yml"
+GH_REF = "main"
