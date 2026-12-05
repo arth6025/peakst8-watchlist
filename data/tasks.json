@@ -108,7 +108,7 @@
     },
     "watchlist_url": "https://watch.ps8.in"
   },
-  "updated": "2026-12-04T06:00:39+05:30",
+  "updated": "2026-12-05T06:00:19+05:30",
   "mm": "https://mattermost.ps8.in/peakst8/pl/",
   "stages": [
     "Requested",
@@ -278,8 +278,8 @@
       "target": "2026-11-26",
       "shipped": null,
       "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
-      "last_activity": "2026-12-03",
-      "next": "Shravan finalises the Ironman Amdavad and Chennai base packages and updates the Noida packages in USD.",
+      "last_activity": "2026-12-04",
+      "next": "Shravan shares the affiliate links with partners and finalises the Ironman packages with Goutham.",
       "gaps": [
         {
           "q": "The feature list landed on 19 Nov but the build started on 24 Nov for a 26 Nov launch. How do we give design and engineering more lead time on the next launch?",
@@ -385,6 +385,12 @@
           "who": "shravan",
           "text": "Today: share HYROX registration links with partners abroad, finalise Ironman base packages, write a corporate meetup concept note.",
           "link": "jehgjyxcctriteuwkhi9ziceww"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Lead-ID registration links ready for partners; Alun to help mobilise Middle East athletes for HYROX Noida; Ironman packages next.",
+          "link": "bfrkup7ekfbob85epzz7f49cba"
         }
       ],
       "keywords": [
@@ -417,16 +423,16 @@
       "target": null,
       "shipped": null,
       "product_note": "https://docs.google.com/document/d/1qnzkGiLLcJpk15_hM-SJD9obiMcwn9zdTLtc2aWQL_M/edit",
-      "last_activity": "2026-12-03",
-      "next": "Jijin confirms whether the admin panel can build these links, else shares one link (Race Week HQ + Heritage Day, USD default) with Shravan.",
+      "last_activity": "2026-12-04",
+      "next": "Jijin and Jithin propose how the marketed USD price and the link price (base vs total with charges) line up; Shravan confirms.",
       "gaps": [
         {
           "q": "Who owns the passport booking flow and by when?",
           "fix": "Shravan names the owner and date in the thread, as Arvind asked."
         },
         {
-          "q": "Is the admin panel ready to create passport links with preselected categories, add-ons and currency?",
-          "fix": "Jijin replies to Shravan in the Passport update thread and shares the combined link if the admin panel is not ready."
+          "q": "The USD price used in marketing differs from the price shown on the passport link. How should they match?",
+          "fix": "Jijin and Jithin share a pricing option (base vs total with charges, INR impact) with Shravan in the Passport update thread."
         }
       ],
       "timeline": [
@@ -595,6 +601,85 @@
           "text": "Asked if the admin panel supports this; if not, wants one link with Race Week HQ + Heritage Day preselected and USD as default.",
           "link": "8fi1so38atgr9gqz77wyfnh1ge",
           "flag": "gap"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "Asked Shravan for coupon details (code, discount, lead name, usage limit, expiry).",
+          "link": "8rqnozia4p85dfpqgit51hnbbr"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "Shared a link with lead ID, category, add-on and USD preselected; coupon ID is in the link but not yet saved in the DB.",
+          "link": "bok58wogttne8xs1h6deqxk6rc",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida?id=duaine&category-id=b4a3bc2f-0e21-4b77-9244-c610cc8f5fe7&add-on-ids=d275caa8-8351-486e-bed3-60999b4386d2&hide-category-ids=d0cb15e5-bef6-4c22-990f-bb6a924e7b73&hide-add-on-ids=49e6accb-12c9-4b20-8556-634e309c4d6a&currency=usd"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "No coupon needed for these links.",
+          "link": "346an5ohztyqdn4r9mwsfrkt4y"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "Shared the updated link with category, add-on and USD preselected (no coupon).",
+          "link": "aqkhjsi1jtyz9e1s8p3q873bfh",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida?category-id=b4a3bc2f-0e21-4b77-9244-c610cc8f5fe7&add-on-ids=d275caa8-8351-486e-bed3-60999b4386d2&hide-category-ids=d0cb15e5-bef6-4c22-990f-bb6a924e7b73&hide-add-on-ids=49e6accb-12c9-4b20-8556-634e309c4d6a&currency=usd"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "Coupon ID removed from the link.",
+          "link": "nhbopzsfwjf7mrti9fo53ditgc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Flagged an issue between the price used in marketing and the price shown on the link.",
+          "link": "khkn37bkbtybtmzu74w4b4cz6e",
+          "flag": "gap"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Marketing will quote a rounded USD price.",
+          "link": "nif1yth4ffruf8rp6poosfxysa"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "The link shows a higher, non-rounded USD amount.",
+          "link": "b6z4osd76tbr5g6xtebgbkrdxa"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Asked how to figure out and address the price mismatch.",
+          "link": "hj4whrckcbf6ix9qy51co9dfsh"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "Rounding the USD price down would also lower the INR price.",
+          "link": "8b5g8x1ujpb3bd6339boftntyh"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jijin_vj",
+          "text": "The link shows the base amount; the total includes all charges.",
+          "link": "ksjhdpwgcib3bjnu99fpkisybc"
         }
       ],
       "keywords": [
@@ -615,7 +700,7 @@
         },
         {
           "label": "Link",
-          "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida?category-id=b4a3bc2f-0e21-4b77-9244-c610cc8f5fe7"
+          "url": "https://app.peakst8.club/passport/shakeout-house-hyrox-noida?category-id=b4a3bc2f-0e21-4b77-9244-c610cc8f5fe7&add-on-ids=d275caa8-8351-486e-bed3-60999b4386d2&hide-category-ids=d0cb15e5-bef6-4c22-990f-bb6a924e7b73&hide-add-on-ids=49e6accb-12c9-4b20-8556-634e309c4d6a&currency=usd"
         }
       ]
     },
@@ -837,18 +922,28 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Requested",
+      "stage": "Product review",
       "status": "on-track",
       "requested": "2026-11-27",
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-11-27",
-      "next": "Write the product note.",
+      "last_activity": "2026-12-04",
+      "next": "Shoumik checks design compatibility with Hansel, then builds admin CRUD for activities and slots.",
+      "links": [
+        {
+          "label": "Artifact",
+          "url": "https://claude.ai/artifact/HNfdsjBFwLg9kbAfoqY5pT#page-dcb81aee8d83"
+        }
+      ],
       "gaps": [
         {
           "q": "Is there a product note for the festival admin tools?",
           "fix": "Shoumik drafts one in the product-notes repo."
+        },
+        {
+          "q": "Does the admin CRUD fit the festival design, and does this become a new team-based event type?",
+          "fix": "Shoumik checks design compatibility with Hansel and confirms the event type with Arvind in the thread."
         }
       ],
       "timeline": [
@@ -857,6 +952,24 @@
           "who": "arth",
           "text": "\"Let's productise this whole piece… CRUD across images/text/slots/capacity per slot.\"",
           "link": "pqngm8yespri3qj4qqkr9zdw7h"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shoumik",
+          "text": "Shared an artifact giving admins CRUD for festival activities and slots; asked Arvind to check.",
+          "link": "mkuuu9rhtfdcpnaaep1i5d9tso",
+          "refs": [
+            {
+              "label": "Artifact",
+              "url": "https://claude.ai/artifact/HNfdsjBFwLg9kbAfoqY5pT#page-dcb81aee8d83"
+            }
+          ]
+        },
+        {
+          "date": "2026-12-04",
+          "who": "arth",
+          "text": "Looks fine; check design compatibility with Hansel. Asked if this becomes another event type, e.g. team based.",
+          "link": "d7rp6fyhjj8w9ncf5dn9cd8raa"
         }
       ],
       "keywords": [
@@ -1167,8 +1280,8 @@
       "target": null,
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-12-03",
-      "next": "Shoumik builds the venue onboarding screens from Hansel's handover and edge-case notes, then starts the membership module backend.",
+      "last_activity": "2026-12-04",
+      "next": "Mahiyar and Shoumik share the master list of clubs and an action plan before the weekly HTC onboarding call.",
       "gaps": [
         {
           "q": "Which clubs do we reach out to first, and what do their current apps do that we do not?",
@@ -1304,6 +1417,12 @@
           "who": "hansel",
           "text": "Handing over the web and mobile club/gym/venue onboarding designs to Shoumik, with edge cases documented; moving to Discovery.",
           "link": "x1h599qwtibomnmq3z3rridw4c"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "arth",
+          "text": "Added Mahiyar and Shoumik to the weekly HTC onboarding call; needs the master club list and action plan before it (Arvind out 7 Dec).",
+          "link": "kqm7z3bbrtfotxtbsm4mq4ienc"
         }
       ],
       "keywords": [
@@ -1338,14 +1457,14 @@
         "shravan",
         "arth"
       ],
-      "stage": "Tech review",
+      "stage": "Building",
       "status": "on-track",
       "requested": "2026-11-09",
       "target": "2026-12-31",
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-03",
-      "next": "Jithin and Rohit (with Chandra) meet this afternoon on the training-module migration architecture and post the decisions.",
+      "last_activity": "2026-12-04",
+      "next": "Rohit adds the coach role, admin coach endpoints and scoping, and the script to import Yoska coaches and athlete assignments.",
       "links": [
         {
           "label": "Artifact",
@@ -1468,6 +1587,12 @@
           "who": "jithinksunil",
           "text": "Shared one more file from Rohit for the migration discussion.",
           "link": "srnebkfnfbgjxqa3wgbsdseh9y"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "rohitsharma",
+          "text": "Onboarding done. Next: COACH role + coach profile table, admin coach endpoints, coach scoping, import of Yoska coaches and athletes.",
+          "link": "xppznfpehbyxup4y4eecetaz3h"
         }
       ],
       "keywords": [
@@ -2026,14 +2151,14 @@
       "reviewers": [
         "arth"
       ],
-      "stage": "Tech review",
+      "stage": "Assigned",
       "status": "on-track",
       "requested": "2026-11-30",
       "target": "2026-12-07",
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/onboarding-clubs/",
-      "last_activity": "2026-12-03",
-      "next": "Team gives UX feedback on Hansel's revamped Discovery; Hansel defines default venues and the Venue Finder fields hosts enter at onboarding.",
+      "last_activity": "2026-12-04",
+      "next": "Hansel updates Discover with Arvind's UX feedback (approved by Shravan); Shoumik starts building it.",
       "keywords": [
         "training discovery",
         "training sessions",
@@ -2066,6 +2191,10 @@
         {
           "q": "Is Discover built in the app, or mobile web first? And can clubs create their own training plans?",
           "fix": "Arvind answers Hansel in the Discover thread so the design effort is scoped."
+        },
+        {
+          "q": "Will venue onboarding collect the Venue Finder details (timings, needs, tags), or is v1 sport and location only?",
+          "fix": "Hansel and Shoumik agree the v1 scope with Arvind in the Discover thread."
         }
       ],
       "timeline": [
@@ -2295,6 +2424,48 @@
           "who": "shoumik",
           "text": "If the finder asks users for this info, hosts should be able to enter it during onboarding.",
           "link": "zoesq9rczfbrfkdut7oegkthjc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "hansel",
+          "text": "Agreed: if we go with this flow, hosts will have to enter that info during onboarding.",
+          "link": "cfi8qwz16fbcdfkhgx81kdxkgc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shoumik",
+          "text": "Everything is clear from Shoumik's side.",
+          "link": "qb6yiurebbrczkpbh3xudaxzpy"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shoumik",
+          "text": "Will pick up the build once Arvind shares thoughts.",
+          "link": "z8woif6c9pb69b96ware815fzc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "hansel",
+          "text": "Waiting for feedback from Arvind.",
+          "link": "3a68nhmbrirr7yy6ekfoi3ji8c"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "hansel",
+          "text": "Asked Arvind whether the design has been reviewed.",
+          "link": "p9ota5oy4tb7tbrcce46st5xfo"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "arth",
+          "text": "UX feedback: distinct home section layouts, v1 Venue Finder by sport + location, \"Closest to you\", edge cases, wishlist for demand.",
+          "link": "keqy8e4rgifzpcy5s57wzusueh"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Good to go; asked the team to action it.",
+          "link": "x5fgewk77br6pd9hcddzbqcgic"
         }
       ]
     },
@@ -2830,7 +3001,7 @@
       "target": "2026-12-10",
       "shipped": null,
       "product_note": "https://peakst8-basecamp.github.io/product-notes/utm-links/",
-      "last_activity": "2026-12-03",
+      "last_activity": "2026-12-04",
       "next": "Jijin and Jithin build UTM + short links in Manage Event → Overview per the product note, for the 10 Dec switch off Dub.",
       "keywords": [
         "dub",
@@ -2842,7 +3013,7 @@
       "links": [
         {
           "label": "Link",
-          "url": "https://mattermost.ps8.in/peakst8/pl/kuj8ojyk1fgeddf5nqz4cbnfjw"
+          "url": "https://mattermost.ps8.in/peakst8/pl/etbuco753jy13jfd8xxwrk5n7a"
         },
         {
           "label": "Product note",
@@ -2929,6 +3100,18 @@
               "url": "https://peakst8-basecamp.github.io/product-notes/utm-links/prototype/"
             }
           ]
+        },
+        {
+          "date": "2026-12-04",
+          "who": "arth",
+          "text": "Daily: UTM + short link product spec shared; also clubs onboarding feedback, Circle items, Cava x Stride run-through with Mahiyar.",
+          "link": "4z7486k1zfbatrim3q4kqmnq1r",
+          "refs": [
+            {
+              "label": "Link",
+              "url": "https://mattermost.ps8.in/peakst8/pl/etbuco753jy13jfd8xxwrk5n7a"
+            }
+          ]
         }
       ]
     },
@@ -2996,8 +3179,8 @@
       "target": null,
       "shipped": null,
       "product_note": null,
-      "last_activity": "2026-12-03",
-      "next": "Shravan follows up with Motilal Oswal and lines up the next corporate discovery calls to validate the channel.",
+      "last_activity": "2026-12-04",
+      "next": "Shravan meets HR leaders to validate corporate cohorts, agreeing external POCs with Arvind, Raghav and Sagar.",
       "keywords": [
         "corporate",
         "motilal oswal",
@@ -3010,6 +3193,10 @@
         {
           "q": "Is there a product note for this?",
           "fix": "Shravan drafts one in the product-notes repo."
+        },
+        {
+          "q": "Who is the single point of contact for each external body in the Athlete OS GTM?",
+          "fix": "Shravan agrees POC ownership with Arvind, Raghav and Sagar and posts it in the Athlete OS thread."
         }
       ],
       "timeline": [
@@ -3018,6 +3205,156 @@
           "who": "shravan",
           "text": "MoM, Motilal Oswal discovery call: purpose-led training with timelines resonated; HRMS/MO Wellness asks are inputs, not commitments.",
           "link": "3te4igfuxfdt5yofnnrwa8rsbc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "sagar",
+          "text": "GTM: avoid many team members engaging external bodies; Arvind, Raghav and Sagar handle GTM and community relationships.",
+          "link": "xzhjzgmmmbr49nyr3di8o8sxzh"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "shravan",
+          "text": "Architecture is high level; Yoska Training is migrating; pilot went well, so testing corporate cohorts with HR leaders next.",
+          "link": "9y6b75ytyjrztqy1aa3japfidw"
+        }
+      ]
+    },
+    {
+      "id": "PS-32",
+      "title": "Circle Cava x Stride: post-event photo upload so attendees can see all photos",
+      "type": "feature",
+      "workstream": "circle",
+      "owners": [
+        "jithinksunil"
+      ],
+      "reviewers": [
+        "arth"
+      ],
+      "stage": "Requested",
+      "status": "on-track",
+      "requested": "2026-12-04",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-04",
+      "next": "Jithin sets Cava up to upload photos via the event edit page images section; Mahiyar confirms with Cava after the event.",
+      "keywords": [
+        "photos",
+        "cava",
+        "upload",
+        "images",
+        "post-event"
+      ],
+      "links": [],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Jithin drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-04",
+          "who": "mahiyar",
+          "text": "Asked Jithin for the fastest way for Cava to share event photos to upload post-event, as for No Parking Delhi.",
+          "link": "ow4ee34jd3g9tfngks1b9yxn9w"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Asked whether face recognition is needed.",
+          "link": "qco3ug195tfntyxb46p6swst7r"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Can be done in the admin panel photos tab: bulk upload plus featured images.",
+          "link": "ij83hsyddifdjnz8igw4sguxyc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "mahiyar",
+          "text": "Skip face recognition; simple access to all photos.",
+          "link": "xe7j3hurk7gd9fsufnmc7mq88o"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Asked how many photos there are.",
+          "link": "g3e6epjwbtremb8n8cj468d3py"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "mahiyar",
+          "text": "Event is tomorrow, so the count is known then; suggested Cava upload to a drive folder.",
+          "link": "6khe1acfdjnitrhfm4efq8siic"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Cava uploads to a drive for now; the team uploads to the backend afterwards, without face recognition.",
+          "link": "hqzzd8iiityx8f7pw8fbna3xxy"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "mahiyar",
+          "text": "Asked if Cava can upload directly to the backend; images will be on an SSD tomorrow night.",
+          "link": "k959iwmzwfbk8fxrek3949zsfo"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Direct backend upload is possible.",
+          "link": "xbat1i46binmix84uw61eapcsc"
+        },
+        {
+          "date": "2026-12-04",
+          "who": "jithinksunil",
+          "text": "Cava can update the images section from the event edit page.",
+          "link": "8pnunkemxjn3xfjbs5zjyyr6aa"
+        }
+      ]
+    },
+    {
+      "id": "PS-33",
+      "title": "Founders Peak: wall of love page showing past social mentions (e.g. peakst8.club/FP)",
+      "type": "feature",
+      "workstream": "fp",
+      "owners": [
+        "arth"
+      ],
+      "reviewers": [
+        "shravan"
+      ],
+      "stage": "Requested",
+      "status": "on-track",
+      "requested": "2026-12-04",
+      "target": null,
+      "shipped": null,
+      "product_note": null,
+      "last_activity": "2026-12-04",
+      "next": "Arvind scopes the Founders Peak wall of love page and collects past social mentions.",
+      "keywords": [
+        "wall of love",
+        "founders peak",
+        "mentions",
+        "testimonials",
+        "socials"
+      ],
+      "links": [],
+      "gaps": [
+        {
+          "q": "Is there a product note for this?",
+          "fix": "Arvind drafts one in the product-notes repo."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-04",
+          "who": "dilip",
+          "text": "Asked Arvind to create a Founders Peak wall of love showing past social mentions (e.g. LinkedIn), at a page like peakst8.club/FP.",
+          "link": "gj3unzf7qjnspyq3z61k98xh4r"
         }
       ]
     }
@@ -3049,6 +3386,11 @@
     "ixgnbuoibtbtbxqgszx8sjn48o": "PS-07",
     "xizzxhy8kbnymngpqs8coggk9a": "PS-07",
     "hb45j1576tgmzypcqdzptfhnpy": "PS-30",
-    "3te4igfuxfdt5yofnnrwa8rsbc": "PS-31"
+    "3te4igfuxfdt5yofnnrwa8rsbc": "PS-31",
+    "fg1w4xu6g7y9bdu64sb3x8wieo": "PS-29",
+    "xdr67nxss3neugj8ksfu5nmxoc": "PS-06",
+    "gxkujuj9wir8bnaiek4aqw357c": "PS-31",
+    "ow4ee34jd3g9tfngks1b9yxn9w": "PS-32",
+    "gj3unzf7qjnspyq3z61k98xh4r": "PS-33"
   }
 }
